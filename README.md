@@ -1,6 +1,6 @@
 # LibreYuriTuner
 
-[简体中文](README.zh-CN.md) · [FPGA and simulation](fpga/README.md) · [ReceiverLab](LibreYuriTuner/docs/README.md) · [Station Guide](LibreYuriTuner/station-guide/USAGE.md) · [Licenses](NOTICE)
+[简体中文](README.zh-CN.md) · [FPGA and simulation](fpga/README.md) · [Windows desktop adapter](software/windows-adapter/README.md) · [ReceiverLab](LibreYuriTuner/docs/README.md) · [Station Guide](LibreYuriTuner/station-guide/USAGE.md) · [Licenses](NOTICE)
 
 **A first-generation ISDB-S receiver for LibreSDR Rev.5.** The Zynq-7020 programmable logic takes complex samples at 40 MS/s through automatic frequency correction, symbol recovery, TMCC, TC8PSK, Viterbi and outer FEC. It selects a transport by TS_ID and writes 188-byte packets to a DDR ring over HP0. The ARM service controls tuning and streams the complete multiplex. A desktop client selects a programme by SID.
 
@@ -15,6 +15,7 @@
 - **Explore the receiver without hardware.** Extract the entire ReceiverLab ZIP or build it below. Open the English or Chinese notebook in Jupyter. Section 0 compares BS 161 and CS110 161. A–E demonstrate discovery, selection and packet analysis. F decodes an original synthetic Japanese caption with FFmpeg and libaribcaption. For the [Windows playback bench](tools/isdbs-b2/service/MEDIA.md), provide your own authorized local content.
 - **Simulate the hardware.** [Run the RTL tests and generate a tri-mux IQ vector](fpga/README.md). The frozen six HDL files and 90 memories do not require Python HDL generation. Amaranth sources and a pinned regeneration path are included.
 - **Build a network receiver client.** Run the Linux mock below. It does not need a radio, card, pre-recorded TS or elevated permissions. See [API v1](tools/isdbs-b2/service/README.md).
+- **Use the Windows desktop adapter.** [Build the standalone launcher and console](software/windows-adapter/README.md) for a paired Yuri receiver. It reuses LibreYuriDTV's interface for scanning, saved channels and optional TVTest playback. Supply your own TVTest and authorized card software; neither is distributed here.
 - **Connect hardware later.** Provide your own dish and LNB with a compatible BS-IF output. Use the actual oscillator and IF for your installation. The r5 base, operating system, matching handoff files and vendor tools are separate. This repository does not build a card image or install a service.
 
 ## Source and optional submodules

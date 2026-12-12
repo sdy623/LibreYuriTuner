@@ -19,3 +19,6 @@ fpga/tests/bs1_sample.rs -text whitespace=cr-at-eol
 tools/isdbs-lab/acquire.py -text whitespace=cr-at-eol
 tools/isdbs-lab/compact/fast_metric.py -text whitespace=cr-at-eol
 tools/isdbs-lab/compact/weak_acquire.py -text whitespace=cr-at-eol
+
+# Preserve unified diff context used by the Windows adapter builder.
+software/windows-adapter/*.patch -text whitespace=-blank-at-eol

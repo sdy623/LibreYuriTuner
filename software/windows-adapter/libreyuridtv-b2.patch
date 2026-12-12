@@ -1,0 +1,1698 @@
+diff --git a/src/GrIsdbtEvalSwitch/GrIsdbtEvalSwitch.csproj b/src/GrIsdbtEvalSwitch/GrIsdbtEvalSwitch.csproj
+--- a/src/GrIsdbtEvalSwitch/GrIsdbtEvalSwitch.csproj
++++ b/src/GrIsdbtEvalSwitch/GrIsdbtEvalSwitch.csproj
+@@ -9,7 +9,10 @@
+     <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+     <SelfContained>false</SelfContained>
+     <PublishSingleFile>false</PublishSingleFile>
+-    <AssemblyName>LibreYuriDTV.TVTest</AssemblyName>
++    <AssemblyName>LibreYuriTuner</AssemblyName>
++    <Product>LibreYuriTuner</Product>
++    <Description>LibreYuriTuner ISDB-S FPGA receiver console for Windows</Description>
++    <DefineConstants>$(DefineConstants);YURI_PORTABLE</DefineConstants>
+     <RootNamespace>GrIsdbtEvalSwitch</RootNamespace>
+     <ApplicationManifest>app.manifest</ApplicationManifest>
+     <ApplicationIcon>assets\app-icon\app-icon.ico</ApplicationIcon>
+@@ -21,10 +24,17 @@
+     <Compile Remove="Program.cs" />
+     <Compile Include="..\Runtime\ReceiverBackend.cs" Link="ReceiverBackend.cs" />
+     <Compile Include="..\Runtime\ScanProgressRpc.cs" Link="ScanProgressRpc.cs" />
++    <Compile Include="..\..\receiver\TvTestIpc.cs" Link="TvTestIpc.cs" />
+     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3650.58" />
+     <EmbeddedResource Include="ui\scheduler.html" />
+     <EmbeddedResource Include="ui\*.css;ui\*.js;ui\fonts\*.woff2" />
+     <EmbeddedResource Include="ui\assets\*.svg" />
++    <EmbeddedResource Include="..\..\station-reference\carriers.tsv"
++                      Condition="Exists('..\..\station-reference\carriers.tsv')"
++                      LogicalName="LibreYuriDTV.YuriB2.Carriers" />
++    <EmbeddedResource Include="..\..\station-reference\catalog.tsv"
++                      Condition="Exists('..\..\station-reference\catalog.tsv')"
++                      LogicalName="LibreYuriDTV.YuriB2.Catalog" />
+     <EmbeddedResource Include="assets\app-icon\app-icon.ico" LogicalName="LibreYuriDTV.AppIcon" />
+     <None Update="ui\fonts\OFL-*.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+     <None Include="..\Runtime\live_isdbt_udp.py" Link="live_isdbt_udp.py" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+diff --git a/src/GrIsdbtEvalSwitch/ReceiverConditionalAccess.cs b/src/GrIsdbtEvalSwitch/ReceiverConditionalAccess.cs
+--- a/src/GrIsdbtEvalSwitch/ReceiverConditionalAccess.cs
++++ b/src/GrIsdbtEvalSwitch/ReceiverConditionalAccess.cs
+@@ -11,6 +11,16 @@
+     private bool _casProbeRunning;
+     private readonly object _casSync = new();
+     private long _casRevision;
++    private PcscPresenceObservation? _yuriLastCardCheck;
++    private Task<PcscPresenceObservation>? _yuriActiveCardCheck;
++
++    private bool YuriTvTestInUse()
++    {
++        if (_yuriOperation == "watch") return true;
++        var processes = Process.GetProcessesByName("TVTest");
++        foreach (var process in processes) process.Dispose();
++        return processes.Length != 0;
++    }
+ 
+     private void ResetConditionalAccess()
+     {
+@@ -51,6 +61,33 @@
+                 _tunerTransportReadError is null && _phase == "running"
+                 ? new(interval.InputScrambledPackets, updated, source.ElapsedMilliseconds) : null;
+             var presence = await Task.Run(() => PcscPresenceProbe.Probe(DateTimeOffset.UtcNow));
++            if (_yuriB2 is not null)
++            {
++                if (_closing || IsDisposed) return;
++                if (!YuriTvTestInUse())
++                {
++                    _yuriActiveCardCheck = _bcasVerification.ObserveAsync(presence);
++                    presence = await _yuriActiveCardCheck;
++                    _yuriLastCardCheck = presence;
++                }
++                else if (presence.ReaderConnected == true && presence.CardPresent == true)
++                {
++                    // Keep a local detection for this exact card insertion; never open a card owned by TVTest.
++                    var cached = presence.SessionToken is not null && presence.SessionToken == _yuriLastCardCheck?.SessionToken
++                        ? _yuriLastCardCheck : null;
++                    presence = presence with { BcasRecognized = cached?.BcasRecognized, CardCheckCode =
++                        cached?.BcasRecognized is not null ? cached.CardCheckCode : "b2_card_paused" };
++                }
++                else _yuriLastCardCheck = null;
++
++                // B2 receiver snapshots are pre-descramble. Terrestrial viewer counters cannot certify B2 playback.
++                var unavailable = new TvTestConditionalAccessInterval(false, false, null, null, false, null, null, null, null, null, null);
++                if (_closing || IsDisposed || revision != Interlocked.Read(ref _casRevision)) return;
++                _conditionalAccessStatus = ConditionalAccessPolicy.Evaluate(unavailable, null, presence,
++                    DateTimeOffset.UtcNow, ConditionalAccessTelemetryMonitor.DefaultFreshness);
++                Publish();
++                return;
++            }
+             presence = await _bcasVerification.ObserveAsync(presence);
+             var report = await Task.Run(() => { lock (_casSync) return _casMonitor.Observe(pid, input, presence, DateTimeOffset.UtcNow); });
+             if (_closing || IsDisposed || revision != Interlocked.Read(ref _casRevision)) return;
+@@ -62,7 +99,7 @@
+             _conditionalAccessStatus = null;
+             if (!_closing && !IsDisposed) { Log("Card status unavailable: " + error.GetType().Name); Publish(); }
+         }
+-        finally { _casProbeRunning = false; }
++        finally { _yuriActiveCardCheck = null; _casProbeRunning = false; }
+     }
+ 
+     private object BuildConditionalAccessView()
+diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/SchedulerProgram.cs
+--- a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs
++++ b/src/GrIsdbtEvalSwitch/SchedulerProgram.cs
+@@ -15,6 +15,8 @@
+ internal static class SchedulerProgram
+ {
+     private const string InstanceMutexName = @"Local\LibreYuriDTV.TVTest";
++    internal const string TerrestrialWindowTitle = "LibreYuriDTV · ISDB-T Demodulation Console";
++    internal const string YuriWindowTitle = "LibreYuriTuner · ISDB-S FPGA";
+ 
+     [STAThread]
+     private static void Main(string[] args)
+@@ -26,16 +28,20 @@
+             return;
+         }
+         ApplicationConfiguration.Initialize();
+-        if (args.Length == 2 && args[0] == "--export-ui")
++        if ((args.Length == 2 || args is [_, _, "--yuri-b2"]) && args[0] == "--export-ui")
+         {
+             // Export the exact packaged UI without discovering or opening any receiver.
+             var destination = Path.GetFullPath(args[1]);
+             Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+-            File.WriteAllText(destination, SchedulerForm.LoadHtml(), new UTF8Encoding(false));
++            File.WriteAllText(destination, SchedulerForm.LoadHtml(args.Length == 3), new UTF8Encoding(false));
+             return;
+         }
++#if YURI_PORTABLE
++        if (args.Length == 0)
++            args = ["--yuri-b2", Path.Combine(AppContext.BaseDirectory, "receiver", "Start-YuriTV.ps1")];
++#endif
+         var options = SchedulerOptions.Parse(args);
+-        ReceiverBackend.Initialize();
++        if (options.YuriB2Launcher is null) ReceiverBackend.Initialize();
+         if (options.SelfTestReport is not null)
+         {
+             try
+@@ -65,13 +71,13 @@
+             }
+             return;
+         }
+-        using var instanceMutex = new Mutex(false, InstanceMutexName);
++        using var instanceMutex = new Mutex(false, options.YuriB2Launcher is null ? InstanceMutexName : InstanceMutexName + ".YuriB2");
+         var ownsInstance = false;
+         try { ownsInstance = instanceMutex.WaitOne(0); }
+         catch (AbandonedMutexException) { ownsInstance = true; }
+         if (!ownsInstance)
+         {
+-            var activated = TryActivateExistingInstance();
++            var activated = TryActivateExistingInstance(options.YuriB2Launcher is null ? TerrestrialWindowTitle : YuriWindowTitle);
+             if (options.Report is not null)
+             {
+                 var full = Path.GetFullPath(options.Report);
+@@ -90,6 +96,8 @@
+         try
+         {
+             var paths = SchedulerPaths.Discover();
++            if (options.YuriB2Launcher is not null)
++                paths = paths with { StateRoot = Path.Combine(paths.StateRoot, "yuri-b2") };
+             Application.Run(new SchedulerForm(paths, options));
+         }
+         catch (Exception ex)
+@@ -104,13 +112,14 @@
+                     timestamp = DateTimeOffset.Now
+                 }, SchedulerJson.Indented));
+             }
+-            MessageBox.Show(ex.Message, "LibreYuriDTV · ISDB-T Console", MessageBoxButtons.OK, MessageBoxIcon.Error);
++            MessageBox.Show(ex.Message, options.YuriB2Launcher is null ? "LibreYuriDTV · ISDB-T Console" : "LibreYuriTuner · ISDB-S FPGA",
++                MessageBoxButtons.OK, MessageBoxIcon.Error);
+             Environment.ExitCode = 1;
+         }
+         finally { instanceMutex.ReleaseMutex(); }
+     }
+ 
+-    private static bool TryActivateExistingInstance()
++    private static bool TryActivateExistingInstance(string title)
+     {
+         using var current = Process.GetCurrentProcess();
+         foreach (var process in Process.GetProcessesByName(current.ProcessName))
+@@ -118,6 +127,7 @@
+             try
+             {
+                 if (process.Id == current.Id || process.HasExited || process.MainWindowHandle == IntPtr.Zero) continue;
++                if (!string.Equals(process.MainWindowTitle, title, StringComparison.Ordinal)) continue;
+                 ShowWindow(process.MainWindowHandle, 9);
+                 return SetForegroundWindow(process.MainWindowHandle);
+             }
+@@ -137,7 +147,7 @@
+ }
+ 
+ internal sealed record SchedulerOptions(bool AutoStart, int AutoStopSeconds, string? Report, string? SelfTestReport, bool DemoMonitor,
+-    bool SkipRuntimeCheck = false)
++    bool SkipRuntimeCheck = false, string? YuriB2Launcher = null)
+ {
+     public static SchedulerOptions Parse(string[] args)
+     {
+@@ -147,6 +157,7 @@
+         string? selfTest = null;
+         var demoMonitor = false;
+         var skipRuntimeCheck = false;
++        string? yuriB2Launcher = null;
+         for (var i = 0; i < args.Length; i++)
+         {
+             string Next() => ++i < args.Length ? args[i] : throw new ArgumentException($"missing value after {args[i - 1]}");
+@@ -158,11 +169,14 @@
+                 case "--self-test-report": selfTest = Next(); break;
+                 case "--skip-runtime-check": skipRuntimeCheck = true; break;
+                 case "--demo-monitor": demoMonitor = true; break;
++                case "--yuri-b2": yuriB2Launcher = Path.GetFullPath(Next()); break;
+             }
+         }
+         if (skipRuntimeCheck && selfTest is null)
+             throw new ArgumentException("--skip-runtime-check requires --self-test-report");
+-        return new(autoStart, autoStop, report, selfTest, demoMonitor, skipRuntimeCheck);
++        if (yuriB2Launcher is not null && (autoStart || autoStop != 0 || selfTest is not null || demoMonitor || report is not null))
++            throw new ArgumentException("--yuri-b2 cannot be combined with terrestrial automation, preview or report options.");
++        return new(autoStart, autoStop, report, selfTest, demoMonitor, skipRuntimeCheck, yuriB2Launcher);
+     }
+ }
+ 
+@@ -190,6 +204,9 @@
+ {
+     public static SchedulerPaths Discover()
+     {
++#if YURI_PORTABLE
++        return CreatePortable(AppContext.BaseDirectory);
++#else
+         var configuredRoot = Environment.GetEnvironmentVariable("LIBRESDR_WORKSPACE_ROOT");
+         if (!string.IsNullOrWhiteSpace(configuredRoot))
+             return CreatePortable(Path.GetFullPath(configuredRoot));
+@@ -225,11 +242,19 @@
+                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "System32", "iio_readdev.exe"));
+         }
+         return CreatePortable(AppContext.BaseDirectory);
++#endif
+     }
+ 
+     private static SchedulerPaths CreatePortable(string workspace)
+     {
+         var baseDirectory = AppContext.BaseDirectory;
++#if YURI_PORTABLE
++        var localData = Environment.GetEnvironmentVariable("YURITUNER_DATA_ROOT");
++        var dataRoot = string.IsNullOrWhiteSpace(localData)
++            ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LibreYuriTuner")
++            : Path.GetFullPath(localData);
++        var tvDirectory = Path.Combine(baseDirectory, "receiver", "TVTest");
++#else
+         var localData = Environment.GetEnvironmentVariable("LIBRESDR_DATA_ROOT");
+         var dataRoot = string.IsNullOrWhiteSpace(localData)
+             ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LibreSDR-ISDBT")
+@@ -238,6 +263,7 @@
+         var tvDirectory = string.IsNullOrWhiteSpace(configuredTvTest)
+             ? Path.Combine(baseDirectory, "TVTest")
+             : Path.GetFullPath(configuredTvTest);
++#endif
+         var iioAttr = Environment.GetEnvironmentVariable("LIBRESDR_IIO_ATTR");
+         var iioReadDev = Environment.GetEnvironmentVariable("LIBRESDR_IIO_READDEV");
+         iioAttr = string.IsNullOrWhiteSpace(iioAttr)
+@@ -518,17 +544,41 @@
+     private bool _ofdmLock;
+     private bool _tsFlowing;
+     private IReadOnlyList<double[]> _constellationPoints = Array.Empty<double[]>();
+-    private string _planSummary;
++    private string _planSummary = "";
+ 
+     public SchedulerForm(SchedulerPaths paths, SchedulerOptions options)
+     {
+         _paths = paths;
+         _options = options;
+-        InitializeRegionControl();
+-        _planSummary = ReadPlanSummary(paths.InstalledScanPlan);
++        if (options.YuriB2Launcher is null)
++        {
++            InitializeRegionControl();
++            _planSummary = ReadPlanSummary(paths.InstalledScanPlan);
++        }
++        else
++        {
++            _yuriB2 = new YuriB2Receiver(options.YuriB2Launcher);
++            _yuriHostPath = Path.Combine(paths.StateRoot, "yuri-host.txt");
++            if (File.Exists(_yuriHostPath)) _yuriHost = YuriB2Receiver.NormalizeHost(File.ReadAllText(_yuriHostPath));
++            _yuriChannelLibrary = new YuriChannelLibrary(paths.StateRoot);
++#if YURI_PORTABLE
++            // The optional local seed is imported through the same cache validation as saved scans.
++            var seed = new YuriChannelLibrary(Path.Combine(AppContext.BaseDirectory, "initial-channels"));
++            try
++            {
++                if (_yuriChannelLibrary.Load(_yuriHost).Length == 0)
++                    _yuriChannelLibrary.Merge(_yuriHost, seed.Load(_yuriHost));
++            }
++            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
++            {
++                // A bad seed cannot block startup; the library reports a bad destination on load.
++            }
++#endif
++            LoadYuriChannelLibrary();
++        }
+         _casMonitor = new ConditionalAccessTelemetryMonitor(Path.Combine(paths.TvTestDirectory, "LibreSDR-scan-state", "receiver-status.json"));
+         _casTimer.Tick += async (_, _) => await RefreshConditionalAccessAsync();
+-        Text = "LibreYuriDTV · ISDB-T Demodulation Console";
++        Text = _yuriB2 is null ? SchedulerProgram.TerrestrialWindowTitle : SchedulerProgram.YuriWindowTitle;
+         using var iconStream = Assembly.GetExecutingAssembly().GetManifestResourceStream("LibreYuriDTV.AppIcon")!;
+         using var applicationIcon = new Icon(iconStream);
+         Icon = (Icon)applicationIcon.Clone();
+@@ -557,6 +607,7 @@
+             if (_options.DemoMonitor) LoadDemoMonitor();
+             Publish();
+             if (!_options.DemoMonitor) { _casTimer.Start(); await RefreshConditionalAccessAsync(); }
++            if (_yuriB2 is not null) return;
+             if (_options.AutoStart && !_options.DemoMonitor && _regionController?.Current is not null)
+             {
+                 await Task.Delay(250);
+@@ -568,10 +619,10 @@
+         try { if (File.Exists(localePath)) locale = File.ReadAllText(localePath).Trim(); }
+         catch (IOException) { }
+         if (locale is not ("en" or "ja" or "zh")) locale = "en";
+-        _web.NavigateToString(LoadHtml().Replace("<html lang=\"en\">", $"<html lang=\"en\" data-preferred-locale=\"{locale}\">", StringComparison.Ordinal));
+-    }
+-
+-    internal static string LoadHtml()
++        _web.NavigateToString(LoadHtml(_yuriB2 is not null).Replace("<html lang=\"en\">", $"<html lang=\"en\" data-preferred-locale=\"{locale}\">", StringComparison.Ordinal));
++    }
++
++    internal static string LoadHtml(bool yuriB2 = false)
+     {
+         var assembly = Assembly.GetExecutingAssembly();
+         var names = assembly.GetManifestResourceNames();
+@@ -583,6 +634,10 @@
+             return reader.ReadToEnd();
+         }
+         var html = ReadText("ui.scheduler.html");
++        if (yuriB2)
++            html = html.Replace("<body data-phase=\"off\">", "<body data-phase=\"off\" data-receiver=\"b2\">", StringComparison.Ordinal)
++                .Replace("<title>" + SchedulerProgram.TerrestrialWindowTitle + "</title>",
++                    "<title>" + SchedulerProgram.YuriWindowTitle + "</title>", StringComparison.Ordinal);
+         var css = ReadText("ui.console.css");
+         var setupCss = ReadText("ui.receiver-setup.css");
+         foreach (var fontName in names.Where(n => n.Contains(".ui.fonts.", StringComparison.Ordinal) && n.EndsWith(".woff2", StringComparison.Ordinal)))
+@@ -660,6 +715,7 @@
+                 File.Move(localePath + ".tmp", localePath, true);
+                 return;
+             }
++            if (_yuriB2 is not null) { await HandleYuriB2Async(action, json.RootElement); return; }
+             if (TryHandleRegionMessage(json.RootElement)) return;
+             if (action == "toggle")
+             {
+@@ -680,6 +736,13 @@
+         }
+         catch (Exception ex)
+         {
++            if (_yuriB2 is not null)
++            {
++                _yuriStatus = "b2Error";
++                _yuriDetail = ex.Message;
++                Publish();
++                return;
++            }
+             Log("UI: " + ex.Message);
+             SetState("error", ex.Message);
+         }
+@@ -2423,6 +2486,7 @@
+     private void Publish()
+     {
+         if (IsDisposed || _web.CoreWebView2 is null) return;
++        if (_yuriB2 is not null) { PublishYuriB2(); return; }
+         var recordingEnd = (_recordingActive ? DateTimeOffset.UtcNow : _recordingStoppedAtUtc) ?? DateTimeOffset.UtcNow;
+         var recordingElapsed = _recordingEpochUtc is null
+             ? 0.0
+@@ -2620,6 +2684,14 @@
+ 
+     private async void OnFormClosing(object? sender, FormClosingEventArgs e)
+     {
++        if (_yuriB2 is not null)
++        {
++            if (_yuriOperation == "scan") { e.Cancel = true; return; }
++            _closing = true;
++            _yuriClosing.Cancel(); // cancel short probes; never kill a viewer or scan
++            _casTimer.Dispose();
++            return;
++        }
+         if (_scanRunning)
+         {
+             e.Cancel = true;
+diff --git a/src/GrIsdbtEvalSwitch/ui/console.css b/src/GrIsdbtEvalSwitch/ui/console.css
+--- a/src/GrIsdbtEvalSwitch/ui/console.css
++++ b/src/GrIsdbtEvalSwitch/ui/console.css
+@@ -79,6 +79,42 @@
+ .device-config{border-top:1px solid var(--line);padding:14px 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 18px;align-items:center}
+ .device-config>label{font-size:12px;color:var(--muted)}.device-config-input{display:flex;gap:8px;min-width:0}.device-config input,.device-config select{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:3px;color:var(--text);font:400 12px var(--mono);padding:9px 11px}.device-config input{flex:1}.device-config .button{min-height:36px;padding:7px 12px;font-size:11px;white-space:nowrap}.device-config p{grid-column:2;margin:0;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.device-config select{grid-column:2;width:100%}
+ @media(max-width:740px){.device-config{grid-template-columns:1fr;gap:8px}.device-config p,.device-config select{grid-column:1}.device-config-input{flex-wrap:wrap}.device-config input{flex-basis:160px}}
++
++/* The B2 mode reuses this console, but it must never show terrestrial-only telemetry. */
++body[data-receiver=b2] :is(.analysis-grid,.transport-band,.continuity-line,.session-band,.diagnostics,#receiverSetup,#help,#advancedDebug,.reception-rates,.reception-offset,.quality-caption,#sampleReadout .unit,#inputRatio,.readout:nth-child(2) .unit,.readout:nth-child(2) .readout-note,.readout.quality .unit){display:none}
++body[data-receiver=b2] .readout strong{font-size:clamp(20px,3.5vw,34px);overflow-wrap:anywhere}
++body[data-receiver=b2] .command-actions{flex-wrap:wrap}
++#yuriNhkPolicy{margin:0 0 15px}
++#yuriFullConfirm .b2-plan-frequencies{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:6px 12px;margin:11px 0;padding:0;color:var(--text);font:400 11px/1.5 var(--mono)}
++#yuriFullConfirm .b2-plan-frequencies li{border-left:2px solid var(--line);padding-inline-start:8px}
++.scan-progress>.b2-confirm-actions{justify-content:flex-start;flex-wrap:wrap;gap:8px;margin-top:12px}
++.b2-scan-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:10px 16px;margin:12px 0}
++.b2-scan-summary>div{min-width:0}.b2-scan-summary dt{font-size:10px;color:var(--muted)}.b2-scan-summary dd{font:400 16px/1.5 var(--mono);margin:2px 0 0;overflow-wrap:anywhere}
++.scan-progress>.b2-table-scroll{display:block;overflow-x:auto;border-top:1px solid var(--line)}
++.b2-scan-table{width:100%;border-collapse:collapse;white-space:nowrap;font:400 12px/1.5 var(--mono);font-variant-numeric:tabular-nums}
++.b2-scan-table :is(th,td){border-bottom:1px solid var(--line-soft);padding:6px 8px;text-align:right}
++.b2-scan-table :is(th,td):is(:first-child,:nth-child(4)){text-align:left}
++.b2-scan-table th{font:600 11px/1.45 var(--ui);color:var(--muted)}
++.b2-scan-table tr[data-lock=locked] td:nth-child(4){color:var(--success)}
++.b2-scan-table tr[data-lock=unlocked] td:nth-child(4){color:var(--warning)}
++.b2-counters{margin:12px 0;font-size:11px;color:var(--muted)}.b2-counters>summary{cursor:pointer;width:fit-content}
++#yuriLibrary .b2-library-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
++#yuriLibrary h2{font:600 17px/1.3 var(--mono);margin:0}
++#yuriLibraryCount{margin-top:4px}
++.b2-library-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
++.b2-library-controls label{font-size:12px;color:var(--muted)}
++.b2-library-controls input{min-height:32px;max-width:100%;flex:1 1 min(215px,100%);padding:0 8px;border:1px solid var(--line);color:var(--text);background:var(--surface);font:inherit}
++.b2-table-scroll.b2-library-scroll{max-height:360px;overflow:auto}
++.b2-library-table thead{position:sticky;top:0;background:var(--bg);z-index:1}
++.b2-library-table small{display:block;color:var(--muted);margin-top:2px}
++.b2-library-table td:first-child{font:600 13px/1.4 var(--ui);white-space:normal;min-width:160px;text-align:left}
++.b2-library-table td:nth-child(6){font-size:11px;text-align:left}
++.b2-library-table td:last-child .button{min-height:28px;padding:3px 10px;white-space:nowrap}
++#yuriLibraryStatus[data-state=error]{color:var(--warning)}
++body[data-receiver=b2] .cas-status{margin-top:6px}
++#yuriNhkExcluded{font-size:11px;color:var(--muted);text-align:right}
++#yuriScanResults ul{margin:8px 0 0;padding-left:20px;color:var(--text);font-size:12px}
++#yuriScanResults li+li{margin-top:4px}
+ .header-links{display:flex;align-items:center;gap:4px}.header-links .text-button{white-space:nowrap;padding-inline:6px;font-size:10px}
+ .utility-dialog{width:min(1240px,calc(100vw - 36px));max-width:none;max-height:calc(100vh - 36px);padding:22px 26px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:var(--ui);overflow:auto}
+ .utility-dialog::backdrop{background:rgba(0,0,0,.78)}.dialog-header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;border-bottom:1px solid var(--line);padding-bottom:17px}.dialog-header h2{font-size:26px}.dialog-header p{margin-top:7px;line-height:1.5}.dialog-header form{margin:0;flex-shrink:0}
+diff --git a/src/GrIsdbtEvalSwitch/ui/console.js b/src/GrIsdbtEvalSwitch/ui/console.js
+--- a/src/GrIsdbtEvalSwitch/ui/console.js
++++ b/src/GrIsdbtEvalSwitch/ui/console.js
+@@ -2,6 +2,7 @@
+   'use strict';
+   const $=id=>document.getElementById(id), i18n=window.ReceiverI18n, t=(key,values)=>i18n.t(key,values);
+   const bridge=window.chrome?.webview;
++  const yuriMode=document.body.dataset.receiver==='b2';
+   const plot=new window.ReceiverConstellation.Plot($('constellation'));
+   const transport=new window.ReceiverTransportMetrics.Panel($('desPanel'));
+   const history=new window.ReceiverHistory.Panel($('debugDialog'),t);
+@@ -79,6 +80,203 @@
+     catch { actionPendingUntil=0;scanPendingAt=0;text('notice',t('disconnectedMessage'));$('notice').hidden=false; }
+     render();
+   }
++  function renderDevice(device,deviceBusy,yuri=false) {
++    if(deviceRevision!==device.configurationRevision){deviceRevision=device.configurationRevision;deviceDraftDirty=false;}
++    if(!deviceDraftDirty&&$('deviceUri').value!==(device.uri||''))$('deviceUri').value=device.uri||'';
++    for(const id of ['deviceUri','applyDevice','discoverDevices','deviceCandidates'])$(id).disabled=!snapshot||!bridge||deviceBusy;
++    const candidateSignature=JSON.stringify([i18n.locale,device.candidates||[]]);
++    if(candidateSignature!==deviceCandidatesSignature){
++      deviceCandidatesSignature=candidateSignature;$('deviceCandidates').replaceChildren();
++      const prompt=document.createElement('option');prompt.value='';prompt.textContent=t('deviceChoose');$('deviceCandidates').append(prompt);
++      for(const candidate of device.candidates||[]){const option=document.createElement('option');option.value=candidate.uri;const advertised=candidate.discoveredUri&&candidate.discoveredUri!==candidate.uri?' ('+candidate.discoveredUri+')':'';option.textContent=candidate.name+advertised+' · '+candidate.uri;$('deviceCandidates').append(option);}
++    }
++    $('deviceCandidates').hidden=!(device.candidates?.length>1||device.candidates?.length===1&&(yuri||device.status==='deviceAddressResolutionPartial'));
++    text('deviceStatus',t(device.status||(yuri?'b2Unchecked':'deviceNotConfigured'))+(device.detail?' · '+device.detail:''));
++  }
++  let yuriReportSignature='', yuriLibrarySignature='';
++  let yuriPlanSignature='';
++  function setupYuriLabels() {
++    const set=(selector,key)=>{const el=document.querySelector(selector);el.dataset.i18n=key;};
++    set('.brand > span','b2Title');
++    set('.channel-block > .eyebrow','b2Target');
++    set('.receiver-status > .eyebrow','b2Status');
++    set('.device-config > label','b2Device');
++    set('#discoverDevices','b2Find');
++    set('#focus span','b2Check');
++    set('.readout:nth-child(1) > .eyebrow','b2LastIf');
++    set('.readout:nth-child(1) .readout-note','b2LastIfNote');
++    set('.readout:nth-child(2) > .eyebrow','b2ReportedTs');
++    set('#sampleReadout > .eyebrow','b2ReportedSid');
++    set('.readout.quality > .eyebrow','b2LastStream');
++    set('footer > span:first-child','b2Footer');
++    document.querySelector('.brand-dtv').textContent='Tuner';
++    document.querySelector('.platform strong').textContent='LibreSDR · B2';
++    document.querySelector('.device-config').setAttribute('aria-label','Yuri');
++    $('deviceUri').placeholder='libresdr-yuri.local';
++    document.querySelector('.readout:nth-child(1) .unit').textContent='MHz';
++    $('toggle').querySelector('path').setAttribute('d','M7 4l10 6-10 6z');
++    $('focus').querySelector('path').setAttribute('d','M3 10l5 5 9-9');
++    $('scan').setAttribute('aria-controls','yuriScanConfirm');
++    $('scan').setAttribute('aria-expanded','false');
++    $('yuriFullScan').hidden=false;
++    $('yuriNhkPolicy').hidden=false;
++    $('yuriLibrary').hidden=false;
++  }
++  const b2Mhz=hz=>finite(hz)&&hz>0?number(hz/1e6,3):'—';
++  function renderYuriPlan(plan) {
++    const signature=JSON.stringify([i18n.locale,plan]);
++    if(yuriPlanSignature===signature)return;
++    yuriPlanSignature=signature;
++    if(plan.length)text('yuriPlanSummary',t('b2PlanRange',{n:plan.length,first:b2Mhz(plan[0].ifHz),last:b2Mhz(plan.at(-1).ifHz)}));
++    const list=$('yuriPlanFrequencies');list.replaceChildren();
++    for(const row of plan){const li=document.createElement('li');li.textContent=row.carrier+' · '+b2Mhz(row.ifHz);list.append(li);}
++  }
++  function renderYuriReport(report,plan) {
++    const signature=JSON.stringify([i18n.locale,report,plan]);
++    if(yuriReportSignature===signature)return;
++    yuriReportSignature=signature;
++    const attempts=report?.attempts||[], services=report?.channels||[], perf=report?.performance||{}, c=perf.counters||{};
++    const names=new Map(plan.map(row=>[row.ifHz,row.carrier]));
++    function renderMetrics(id,metrics){
++      const dl=$(id);dl.replaceChildren();
++      for(const [label,value] of metrics){
++        const box=document.createElement('div'), dt=document.createElement('dt'), dd=document.createElement('dd');
++        dt.textContent=t(label);dd.textContent=value;box.append(dt,dd);dl.append(box);
++      }
++    }
++    renderMetrics('yuriScanSummary',[
++      ['b2Completed',finite(perf.completed)?count(perf.completed)+' / '+attempts.length:'—'],
++      ['b2LockedCount',count(perf.locked)],['b2ServiceCount',count(services.length)],
++      ['b2Elapsed',finite(perf.elapsed_ms)?number(perf.elapsed_ms/1000,2)+' s':'—'],
++      ['b2Release',perf.drained===true?t('b2Drained'):perf.drained===false?t('b2NotDrained'):'—']
++    ]);
++    const body=$('yuriScanAttempts');body.replaceChildren();
++    for(const row of attempts){
++      const tr=document.createElement('tr');
++      tr.dataset.lock=row.locked===true?'locked':row.locked===false?'unlocked':'unreported';
++      for(const value of [names.get(row.if_hz)||'—',b2Mhz(row.if_hz),finite(row.actual_if_hz)&&row.actual_if_hz>0?number(row.actual_if_hz/1e6,6):'—',
++        t(row.locked===true?'locked':row.locked===false?'b2NoLock':'b2NoResult'),count(row.first_lock_ms),number(row.rssi_db,2),count(row.services),count(row.read_packets),count(row.rs_bad)]){
++        const td=document.createElement('td');td.textContent=value;tr.append(td);
++      }
++      body.append(tr);
++    }
++    $('yuriMonitorError').hidden=!perf.monitor_error;
++    text('yuriMonitorError',perf.monitor_error?t('b2MonitorUnavailable')+' · '+perf.monitor_error:'');
++    renderMetrics('yuriScanCounters',[
++      ['b2Cc',count(c.cc)],['b2Tei',count(c.tei)],['b2FifoDrops',count(c.fifo_drops)],['b2TsDrops',count(c.ts_drops)],
++      ['b2DdrWritten',count(c.ddr_written)],['b2DdrRead',count(c.ddr_read)],['b2AdcLosses',count(c.adc_losses)],
++      ['b2TmccErrors',count(c.tmcc_errors)],['b2BadRs',count(c.rs_bad)]
++    ]);
++    text('yuriNhkExcluded',report?.excluded_nhk_services>0?t('b2NhkExcluded',{n:report.excluded_nhk_services}):'');
++  }
++  const b2Hex=id=>Number.isSafeInteger(id)?'0x'+id.toString(16).toUpperCase().padStart(4,'0'):'—';
++  const b2Filter=value=>String(value??'').normalize('NFKC').toLocaleLowerCase();
++  function renderYuriLibrary(b,plan,canPlay) {
++    const channels=Array.isArray(b.channels)?b.channels:[];
++    const query=b2Filter($('yuriChannelFilter').value.trim());
++    const signature=JSON.stringify([i18n.locale,channels,plan,query,b.libraryStatus,b.libraryError,canPlay,b.operation]);
++    if(yuriLibrarySignature===signature)return;
++    yuriLibrarySignature=signature;
++    const names=new Map(plan.map(carrier=>[carrier.ifHz,carrier.carrier]));
++    const list=$('yuriServices');list.replaceChildren();
++    let shown=0;
++    for(const item of channels){
++      const service=item?.row;
++      if(!Number.isSafeInteger(service?.sid)||!Number.isSafeInteger(service.tsid))continue;
++      const carrier=names.get(service.if_hz)||(b2Mhz(service.if_hz)+' MHz');
++      const name=item.referenceName||service.name||'SID '+service.sid;
++      if(query&&![name,service.name,service.sid,'SID '+service.sid,service.tsid,b2Hex(service.tsid),service.onid,carrier,b2Mhz(service.if_hz)]
++        .some(value=>b2Filter(value).includes(query)))continue;
++      const row=document.createElement('tr');
++      const source=({scan:'b2LibraryScanSource',receipt:'b2LibraryReceiptSource',yuri_list:'b2LibraryYuriSource'})[service.source];
++      const time=new Date(service.received_at);
++      const cells=[name,carrier,b2Hex(service.tsid),service.sid,service.onid??'—',source?t(source):'—'];
++      for(const [index,value] of cells.entries()){
++        const cell=document.createElement('td');cell.textContent=String(value);
++        const label=index===0&&item.referenceName?t('b2LibraryReference'):index===5&&Number.isFinite(time.getTime())
++          ?time.toLocaleString(i18n.locale,{dateStyle:'medium',timeStyle:'short'}):null;
++        if(label){const detail=document.createElement('small');detail.textContent=label;cell.append(detail);}
++        row.append(cell);
++      }
++      const select=document.createElement('td'), play=document.createElement('button');
++      play.type='button';play.className='button';
++      play.textContent=t(b.operation==='watch'?'b2SwitchChannel':'b2PlayChannel');
++      play.setAttribute('aria-label',play.textContent+' · '+name);
++      play.disabled=!canPlay||item.playable!==true;
++      play.addEventListener('click',()=>post('yuriPlayChannel',{ifHz:service.if_hz,tsid:service.tsid,sid:service.sid}));
++      select.append(play);row.append(select);
++      list.append(row);shown++;
++    }
++    text('yuriLibraryCount',t(query?'b2LibraryFiltered':'b2LibrarySaved',{shown,n:channels.length}));
++    $('yuriChannelScroll').hidden=!shown;
++    $('yuriLibraryEmpty').hidden=!!shown;
++    text('yuriLibraryEmpty',t(channels.length?'b2LibraryNoMatch':'b2LibraryEmpty'));
++    $('yuriLibraryStatus').hidden=!b.libraryStatus;
++    $('yuriLibraryStatus').dataset.state=b.libraryError?'error':'';
++    text('yuriLibraryStatus',b.libraryStatus?t(b.libraryStatus)+(b.libraryError?' · '+b.libraryError:''):'');
++  }
++  function renderCard(report, options, yuri=false) {
++    let cas=window.ReceiverTransportMetrics.assessCas(report,options);
++    if(yuri&&report?.readerConnected===true&&report?.cardPresent===true&&cas.label!=='casStale'){
++      if(report.code==='b2_card_paused')cas={state:'warning',label:'b2CardInserted',hint:'b2CardPaused'};
++      else if(report.code==='bcas_response_invalid')cas={state:'warning',label:'b2CardInserted',hint:'b2CardUnidentified'};
++      else if(cas.label==='casCardReady')cas={...cas,hint:'b2CardReadyHelp'};
++    }
++    $('casState').dataset.state=cas.state;text('casLabel',t(cas.label));
++    $('casState').setAttribute('aria-label','B-CAS · '+t(cas.label));$('casStatus').title=t(cas.hint);
++  }
++  function renderYuri(s) {
++    const b=s.yuriB2||{}, status=b.status||'b2Unchecked', operation=b.operation;
++    const syncing=b.libraryStatus==='b2LibrarySyncing';
++    const commandBusy=Date.now()<actionPendingUntil, busy=!!operation||commandBusy||syncing;
++    const ready=status==='b2Ready', commandable=!!(snapshot&&bridge&&!busy);
++    const current=b.telemetry||{}, watch=operation==='watch', allowNhk=b.allowNhk===true;
++    const requested=b.requestedChannel||{};
++    const plan=Array.isArray(b.bsPlan)?b.bsPlan:[];
++    const statusKey=({probe:'b2Checking',discover:'b2Discovering',watch:'b2Watching',scan:'b2Scanning'})[operation]||status;
++    document.body.dataset.phase=s.phase;
++    $('connection').className='connection '+(status==='b2Error'?'error':ready&&!operation?'live':'');
++    text('connectionText',t(!snapshot?'connecting':operation==='scan'?'scanning':watch?'running':ready?'ready':status==='b2Error'?'error':'off'));
++    text('channel',watch&&requested.name?requested.name:t('b2IdleChannel'));
++    text('message',watch&&b.switching?t('b2Switching'):t(ready&&!operation&&!b.canOpenTv?'b2LibraryEmpty':statusKey));
++    $('receptionSummary').dataset.state=status==='b2Error'?'error':ready&&!operation?'good':'unknown';
++    text('receptionState',t(watch?'running':current.locked===true&&!operation?'locked':ready&&!operation?'ready':'pending'));
++    renderCard(s.conditionalAccess,{running:watch},true);
++    text('toggleLabel',t('b2Watch'));text('scanLabel',t('b2Scan'));
++    $('focus').classList.toggle('primary',!ready&&!busy);
++    $('toggle').classList.toggle('primary',ready&&!!b.canOpenTv);
++    for(const id of ['focus','toggle','scan'])$(id).disabled=!commandable||(id!=='focus'&&!ready);
++    $('toggle').disabled||=!b.canOpenTv;
++    $('yuriFullScan').disabled=!commandable||!ready||!plan.length;
++    $('yuriConfirmPlan').disabled=$('yuriFullScan').disabled;
++    $('yuriAllowNhk').disabled=!commandable;
++    $('yuriAllowNhk').checked=allowNhk;
++    $('yuriSyncChannels').disabled=!(snapshot&&bridge)||commandBusy||syncing||!!operation&&!watch;
++    renderYuriPlan(plan);
++    renderYuriLibrary(b,plan,commandable&&ready||watch&&b.watchReady&&!b.switching&&!commandBusy);
++    renderDevice(s.device||{},busy,true);
++    $('notice').hidden=status!=='b2Error'&&!b.playbackError;
++    $('notice').className='notice error';
++    text('notice',b.playbackError||(status==='b2Error'?b.detail||t(status):''));
++    const positive=value=>Number.isSafeInteger(value)&&value>0;
++    text('mer',positive(current.requested_if_hz)?number(current.requested_if_hz/1e6,3):'—');
++    text('evm',positive(current.tsid)?'0x'+current.tsid.toString(16).toUpperCase().padStart(4,'0'):'—');
++    text('inputRate',positive(current.sid)?String(current.sid):'—');
++    text('qualityScore',Number.isSafeInteger(current.stream?.payload_bytes_sent)?count(current.stream.payload_bytes_sent):'—');
++    text('dataAge',typeof current.sampled_at==='string'?new Date(current.sampled_at).toLocaleTimeString(i18n.locale):'—');
++
++    const scan=window.ReceiverScanProgress.view(s,scanPendingAt);
++    const report=b.scanReport, scanned=operation==='scan'||scan.visible||!!report;
++    $('scanProgress').hidden=!scanned;$('scanProgress').dataset.state=scan.state;
++    $('scanProgress').setAttribute('aria-busy',String(scan.busy));
++    $('scanBar').hidden=!scan.busy;$('scanBar').removeAttribute('value');
++    text('scanCount',finite(s.scan?.centerHz)?b2Mhz(s.scan.centerHz)+' MHz':b.planCount>1?t('b2CarrierCount',{n:b.planCount}):'—');
++    text('scanStage',t(scan.busy?'scanBusy':report&&!report.failure?'scanComplete':'error'));
++    text('scanMessage',scan.busy?t('b2Scanning'):report?(report.failure||t('b2ReportReady')):b.detail||t(status));
++    $('scanDetail').hidden=true;
++    $('yuriScanResults').hidden=!report||scan.busy;
++    renderYuriReport(report,plan);
++  }
+   function renderPlot(s,tm,hasData) {
+     const con=s.constellation||{};
+     const stopped=s.phase==='off'||s.phase==='scanning';
+@@ -107,6 +305,7 @@
+   }
+   function render() {
+     const s=snapshot||{phase:'off'}, phase=validPhases.has(s.phase)?s.phase:'error';
++    if(yuriMode){renderYuri(s);return;}
+     const demo=isDemo(s),tm=timing(s),q=s.quality||{},sig=s.signal||{},sync=s.synchronization||{},response=s.channelResponse||{};
+     const rt=s.realtime||{},tuner=s.tunerTransport||{},interval=tuner.interval||{},rec=s.recording||{},fault=s.fault||{},timeline=s.qualityTimeline||{};
+     const hasData=!['off','scanning'].includes(phase)&&(demo||tm.age!==null||finite(sig.adcRmsDbfs)||finite(q.merDb));
+@@ -137,26 +336,14 @@
+       document.getElementById('reception'+metric).parentElement.dataset.state=rate===null?'unknown':rate===0?'ok':metric==='S'||rate<rapidRate?'warning':'error';
+     }
+     text('receptionCfo',number(hasData?sync.frequencyErrorHz:null,1));
+-    const cas=window.ReceiverTransportMetrics.assessCas(s.conditionalAccess,{preview:demo,running:phase==='running',disconnected:tm.disconnected});
+-    $('casState').dataset.state=cas.state;text('casLabel',t(cas.label));
+-    $('casState').setAttribute('aria-label','B-CAS · '+t(cas.label));$('casStatus').title=t(cas.hint);
++    renderCard(s.conditionalAccess,{preview:demo,running:phase==='running',disconnected:tm.disconnected});
+     $('casNotice').hidden=!(reception.rates.S>0);text('casNotice',t('casAttention'));
+     $('antennaNotice').hidden=reception.label!=='healthErrors';text('antennaNotice',t('antennaAttention'));
+     text('toggleLabel',t(phase==='stopping'?'stopping':service?'stop':'start'));
+     $('toggle').classList.toggle('active',service&&!demo);
+     const scanState=window.ReceiverScanProgress.view(s,scanPendingAt),commandBusy=Date.now()<actionPendingUntil,scanPending=scanState.pending;
+     const device=s.device||{},deviceBusy=service||s.scanRunning===true||device.discovering===true||commandBusy;
+-    if(deviceRevision!==device.configurationRevision){deviceRevision=device.configurationRevision;deviceDraftDirty=false;}
+-    if(!deviceDraftDirty&&$('deviceUri').value!==(device.uri||''))$('deviceUri').value=device.uri||'';
+-    for(const id of ['deviceUri','applyDevice','discoverDevices','deviceCandidates'])$(id).disabled=!snapshot||!bridge||demo||deviceBusy;
+-    const candidateSignature=JSON.stringify(device.candidates||[]);
+-    if(candidateSignature!==deviceCandidatesSignature){
+-      deviceCandidatesSignature=candidateSignature;$('deviceCandidates').replaceChildren();
+-      const prompt=document.createElement('option');prompt.value='';prompt.textContent=t('deviceChoose');$('deviceCandidates').append(prompt);
+-      for(const candidate of device.candidates||[]){const option=document.createElement('option');option.value=candidate.uri;const advertised=candidate.discoveredUri&&candidate.discoveredUri!==candidate.uri?` (${candidate.discoveredUri})`:'';option.textContent=`${candidate.name}${advertised} · ${candidate.uri}`;$('deviceCandidates').append(option);}
+-    }
+-    $('deviceCandidates').hidden=!(device.candidates?.length>1||device.candidates?.length===1&&device.status==='deviceAddressResolutionPartial');
+-    text('deviceStatus',t(device.status||'deviceNotConfigured')+(device.detail?' · '+device.detail:''));
++    renderDevice(device,deviceBusy||demo);
+     $('toggle').disabled=!snapshot||!bridge||demo||s.scanRunning===true||scanPending||phase==='stopping'||commandBusy||!service&&device.configured!==true;
+     $('focus').disabled=!snapshot||!bridge||demo||commandBusy;
+     $('open').disabled=!snapshot||!bridge||demo||commandBusy;
+@@ -225,9 +412,40 @@
+     if(channelKey!==nextKey||s.phase==='off'||s.phase==='tuning'||s.phase==='scanning')held=null;
+     channelKey=nextKey;snapshot=s;receivedAt=Date.now();actionPendingUntil=0;
+     if(window.ReceiverScanProgress.acknowledges(s,scanPendingAt))scanPendingAt=0;
+-    history.observe(s,{preview:isDemo(s),now:receivedAt});render();
+-  }
+-  for(const [id,action] of [['toggle','toggle'],['focus','focusTv'],['record','toggleRecording'],['open','openOutput'],['scan','scanChannels']])$(id).addEventListener('click',()=>post(action));
++    if(!yuriMode)history.observe(s,{preview:isDemo(s),now:receivedAt});
++    render();
++  }
++  for(const [id,action] of [['toggle','toggle'],['focus','focusTv'],['record','toggleRecording'],['open','openOutput'],['scan','scanChannels']])$(id).addEventListener('click',()=>{
++    if(id==='scan'&&yuriMode){openYuriScan('single');return;}
++    post(action);
++  });
++  function hideYuriScan(mode,restore=false){
++    const full=mode==='bs', form=$(full?'yuriFullConfirm':'yuriScanConfirm'), button=$(full?'yuriFullScan':'scan');
++    form.hidden=true;button.setAttribute('aria-expanded','false');if(restore)button.focus();
++  }
++  function openYuriScan(mode){
++    const full=mode==='bs';hideYuriScan(full?'single':'bs');
++    $(full?'yuriFullConfirm':'yuriScanConfirm').hidden=false;
++    $(full?'yuriFullScan':'scan').setAttribute('aria-expanded','true');
++    $(full?'yuriConfirmPlan':'yuriScanIf').focus();
++  }
++  if(yuriMode){
++    setupYuriLabels();
++    $('yuriSyncChannels').addEventListener('click',()=>post('syncYuriChannels'));
++    $('yuriChannelFilter').addEventListener('input',()=>render());
++    $('yuriAllowNhk').addEventListener('change',()=>post('setB2Nhk',{allowNhk:$('yuriAllowNhk').checked}));
++    $('yuriFullScan').addEventListener('click',()=>openYuriScan('bs'));
++    for(const [mode,form,button,cancel] of [['single','yuriScanConfirm','scan','yuriScanCancel'],['bs','yuriFullConfirm','yuriFullScan','yuriPlanCancel']]){
++      $(cancel).addEventListener('click',()=>hideYuriScan(mode,true));
++      $(form).addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();hideYuriScan(mode,true);}});
++      $(form).addEventListener('submit',event=>{
++        event.preventDefault();
++        if($(button).disabled||$(form).hidden)return;
++        hideYuriScan(mode,true);
++        post('scanChannels',{mode,confirmed:true,...(mode==='single'?{ifMhz:$('yuriScanIf').value}:{})});
++      });
++    }
++  }
+   $('deviceUri').addEventListener('input',()=>{deviceDraftDirty=true;});
+   $('deviceUri').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();post('setDeviceUri',{uri:$('deviceUri').value});}});
+   $('applyDevice').addEventListener('click',()=>post('setDeviceUri',{uri:$('deviceUri').value}));
+diff --git a/src/GrIsdbtEvalSwitch/ui/i18n.js b/src/GrIsdbtEvalSwitch/ui/i18n.js
+--- a/src/GrIsdbtEvalSwitch/ui/i18n.js
++++ b/src/GrIsdbtEvalSwitch/ui/i18n.js
+@@ -227,6 +227,108 @@
+   Object.assign(en,{controllerLive:'Live demodulation · {lock} · {quality} {score} · Layer B {packets} packets',endpointReachable:'IIOD endpoint reachable'});
+   Object.assign(zh,{controllerLive:'实时解调 · {lock} · {quality} {score} · B 层 {packets} 包',endpointReachable:'IIOD 端点可达'});
+   Object.assign(ja,{controllerLive:'リアルタイム復調 · {lock} · {quality} {score} · B階層 {packets}パケット',endpointReachable:'IIOD エンドポイントに到達可能'});
++  Object.assign(en,{
++    b2Title:'ISDB-S FPGA Receiver',b2Device:'Yuri endpoint',b2Find:'Find Yuri',b2Check:'Check receiver',
++    b2Watch:'Open TVTest',b2PlayChannel:'Watch',b2SwitchChannel:'Switch',b2Switching:'Sending channel to TVTest…',b2Scan:'Scan one IF',b2IdleChannel:'Saved channels',
++    b2Target:'TVTEST CHANNELS',b2Status:'YURI STATUS',b2Checking:'Checking Yuri…',b2Watching:'Choose another channel below or in TVTest. Exit TVTest to release the tuner.',
++    b2Unchecked:'Check the paired tuner before opening TVTest or scanning.',b2Ready:'Paired tuner is idle and ready.',
++    b2Busy:'Tuner is busy or has not drained. Close other reception tasks first.',
++    b2Discovered:'Yuri address found. Select and apply it, or check the current endpoint.',b2NoDiscovery:'Yuri not found by name. Enter its IPv4 address.',
++    b2Discovering:'Resolving Yuri on this network…',b2Error:'Receiver check or operation failed.',
++    b2IfLabel:'Receive IF (MHz)',b2ConfirmScan:'Scan this IF',b2ScanNote:'Tunes only the entered BS-IF. TVTest loads the saved channels next time it opens.',
++    b2Scanning:'Measuring the confirmed IF plan. Leave the receiver free until the scan finishes.',b2ScanResults:'Detected services',
++    b2NhkToWatch:'Tuner ready. Select “Receive NHK broadcasts” to enable the BS-15 preset.',b2NhkExcluded:'{n} NHK services excluded',
++    b2FullScan:'Scan BS-IF band',b2PlanTitle:'First-generation BS · right-hand polarization',b2ConfirmPlan:'Start BS-IF scan',
++    b2PlanRange:'{n} carriers · {first}–{last} MHz',b2CarrierCount:'{n} carriers',
++    b2PlanNote:'For BS-IF from a 10,678 MHz LNB; excludes 4K/8K and CS. This is a tuning plan, not a reception result.',
++    b2Performance:'Scan performance',b2CarrierPerformance:'Per-carrier performance',b2ReportReady:'See the carrier measurements below.',
++    b2LibraryTitle:'Saved channels',b2LibrarySync:'Sync from Yuri',b2LibraryFilter:'Find channel',b2LibraryChannel:'Channel',b2LibrarySource:'Saved from',
++    b2LibrarySaved:'{n} channels on this PC · last received, not live status',b2LibraryFiltered:'Showing {shown} of {n} saved channels',
++    b2LibraryEmpty:'Sync Yuri’s channel list or scan to save channels on this PC.',b2LibraryNoMatch:'No saved channels match this search.',
++    b2LibraryReference:'Reference name',b2LibraryScanSource:'Scan',b2LibraryReceiptSource:'Earlier scan',b2LibraryYuriSource:'Yuri list',
++    b2LibrarySyncing:'Reading Yuri’s saved list…',b2LibrarySynced:'Yuri’s list was merged into this PC’s saved channels.',
++    b2LibraryRemoteEmpty:'Yuri returned no channels. Saved channels on this PC were kept.',
++    b2LibraryReadFailed:'Could not read the saved channel list.',b2LibrarySaveFailed:'Could not save the channel list. The previous list was kept.',
++    b2LibrarySyncFailed:'Could not sync from Yuri. Saved channels on this PC were kept.',
++    b2CardInserted:'CARD INSERTED',b2CardPaused:'A card is present. Identification waits until TVTest closes.',
++    b2CardUnidentified:'A card is present, but its response did not identify it as B-CAS.',b2CardReadyHelp:'B-CAS card recognized. This is separate from program entitlement and TVTest descrambling.',
++    b2Completed:'Carriers reported',b2LockedCount:'Locked',b2Elapsed:'Elapsed',b2Release:'Tuner release',b2Drained:'Drained',b2NotDrained:'Not confirmed',
++    b2Carrier:'Carrier',b2RequestedShort:'IF (MHz)',b2ActualShort:'Readback (MHz)',b2LockState:'Reception',b2FirstLock:'First lock (ms)',
++    b2ServiceCount:'Services',b2Packets:'TS packets',b2BadRs:'RS bad',b2MonitorUnavailable:'Some status samples are unavailable',
++    b2MonitorNote:'First lock is estimated from Windows status polls. RSSI is an IIO reading, not SNR. — means unavailable.',
++    b2Counters:'Counter changes during the scan',b2Cc:'CC errors',b2Tei:'TEI',b2FifoDrops:'FIFO drops',b2TsDrops:'TS drops',b2DdrWritten:'DDR written',b2DdrRead:'DDR read',b2AdcLosses:'ADC losses',b2TmccErrors:'TMCC errors',
++    b2NoLock:'Not locked',b2NoResult:'No carrier readback',b2NoServices:'No services from a verified locked carrier.',
++    b2LastIf:'LAST REQUESTED IF',b2LastIfNote:'At last status check',b2ReportedTs:'TS_ID',b2ReportedSid:'SID',b2LastStream:'TS bytes in session',
++    b2Footer:'Status is a point-in-time check. Use TVTest for live playback and local B-CAS.'
++  });
++  Object.assign(zh,{
++    b2Title:'ISDB-S FPGA 接收机',b2Device:'Yuri 地址',b2Find:'查找 Yuri',b2Check:'检查接收机',
++    b2Watch:'打开 TVTest',b2PlayChannel:'观看',b2SwitchChannel:'换台',b2Switching:'正在向 TVTest 发送换台指令…',b2Scan:'单频搜台',b2IdleChannel:'已保存频道',
++    b2Target:'TVTEST 频道',b2Status:'YURI 状态',b2Checking:'正在检查 Yuri…',b2Watching:'可在下方或 TVTest 中换台。退出 TVTest 后释放接收机。',
++    b2Unchecked:'请先检查配对的接收机，再打开 TVTest 或搜台。',b2Ready:'已配对，接收机空闲。',
++    b2Busy:'接收机占用中或尚未排空。请先停止其他接收任务。',
++    b2Discovered:'找到 Yuri 地址。可选择并应用该地址，或检查当前地址。',b2NoDiscovery:'未按名称找到 Yuri。可输入板子的 IPv4 地址。',
++    b2Discovering:'正在本地网络查找 Yuri…',b2Error:'接收机检查或操作失败。',
++    b2IfLabel:'接收中频（MHz）',b2ConfirmScan:'确认扫这个频点',b2ScanNote:'只调到输入的 BS-IF。下次打开 TVTest 时加载已保存的频道。',
++    b2Scanning:'正在测量已确认的中频计划。搜台结束前，请勿启动其他接收任务。',b2ScanResults:'实测节目',
++    b2NhkToWatch:'接收机空闲。勾选「接收 NHK 节目」后可观看 BS-15 预设。',b2NhkExcluded:'已排除 {n} 个 NHK 节目',
++    b2FullScan:'BS-IF 全段搜台',b2PlanTitle:'第一代 BS · 右旋',b2ConfirmPlan:'开始 BS-IF 搜台',
++    b2PlanRange:'{n} 个载波 · {first}–{last} MHz',b2CarrierCount:'{n} 个载波',
++    b2PlanNote:'适用于本振为 10,678 MHz 的 LNB 输出；不含 4K/8K 和 CS。这是搜台计划，不是实收结果。',
++    b2Performance:'搜台性能',b2CarrierPerformance:'逐载波性能',b2ReportReady:'下方显示各载波的实测结果。',
++    b2LibraryTitle:'已保存频道',b2LibrarySync:'从 Yuri 同步',b2LibraryFilter:'查找频道',b2LibraryChannel:'频道',b2LibrarySource:'保存来源',
++    b2LibrarySaved:'本机保存 {n} 个频道 · 最近接收记录，不代表当前锁定',b2LibraryFiltered:'显示 {shown} / {n} 个已保存频道',
++    b2LibraryEmpty:'从 Yuri 同步或搜台，频道会保存在这台电脑。',b2LibraryNoMatch:'没有符合条件的已保存频道。',
++    b2LibraryReference:'参考台名',b2LibraryScanSource:'搜台',b2LibraryReceiptSource:'历史搜台',b2LibraryYuriSource:'Yuri 频道列表',
++    b2LibrarySyncing:'正在读取 Yuri 的节目列表…',b2LibrarySynced:'已将 Yuri 的列表合并到本机频道。',
++    b2LibraryRemoteEmpty:'Yuri 未返回频道。本机原有频道已保留。',
++    b2LibraryReadFailed:'无法读取本机频道。',b2LibrarySaveFailed:'无法保存频道，已保留原有列表。',
++    b2LibrarySyncFailed:'未能从 Yuri 同步，本机原有频道已保留。',
++    b2CardInserted:'已插卡',b2CardPaused:'读卡器检测到卡片。识别等 TVTest 退出后再进行。',
++    b2CardUnidentified:'读卡器检测到卡片，但响应不足以确认它是 B-CAS。',b2CardReadyHelp:'已识别 B-CAS 卡。节目授权和 TVTest 是否成功解扰需另行确认。',
++    b2Completed:'有回执载波',b2LockedCount:'锁定载波',b2Elapsed:'总耗时',b2Release:'接收机释放',b2Drained:'已排空',b2NotDrained:'未确认排空',
++    b2Carrier:'载波',b2RequestedShort:'请求 IF (MHz)',b2ActualShort:'回读 IF (MHz)',b2LockState:'接收状态',b2FirstLock:'首次锁定 (ms)',
++    b2ServiceCount:'节目',b2Packets:'TS 包',b2BadRs:'RS 坏包',b2MonitorUnavailable:'部分状态采样不可用',
++    b2MonitorNote:'首次锁定耗时由 Windows 状态轮询估算。RSSI 是 IIO 读数，不是信噪比。— 表示无测量值。',
++    b2Counters:'本次搜台的计数增量',b2Cc:'CC 错误',b2Tei:'TEI',b2FifoDrops:'FIFO 丢包',b2TsDrops:'TS 丢包',b2DdrWritten:'DDR 写入',b2DdrRead:'DDR 读出',b2AdcLosses:'ADC 丢样',b2TmccErrors:'TMCC 错误',
++    b2NoLock:'未锁定',b2NoResult:'无载波读回',b2NoServices:'没有从已确认锁定的载波得到节目。',
++    b2LastIf:'最近请求的中频',b2LastIfNote:'以最近一次状态检查为准',b2ReportedTs:'TS_ID',b2ReportedSid:'SID',b2LastStream:'会话 TS 字节数',
++    b2Footer:'此处显示检查时的状态；实时观看和本地 B-CAS 由 TVTest 负责。'
++  });
++  Object.assign(ja,{
++    b2Title:'ISDB-S FPGA 受信機',b2Device:'Yuri のアドレス',b2Find:'Yuri を検索',b2Check:'受信機を確認',
++    b2Watch:'TVTest を開く',b2PlayChannel:'視聴',b2SwitchChannel:'選局',b2Switching:'TVTest に選局を指示しています…',b2Scan:'1 周波数をスキャン',b2IdleChannel:'保存済みチャンネル',
++    b2Target:'TVTEST チャンネル',b2Status:'YURI の状態',b2Checking:'Yuri を確認中…',b2Watching:'下の一覧でも TVTest でも選局できます。TVTest を終了すると受信機が解放されます。',
++    b2Unchecked:'視聴またはスキャンの前に、ペアリング済みの受信機を確認してください。',b2Ready:'ペアリング済みの受信機を利用できます。',
++    b2Busy:'受信機が使用中、または終了処理中です。他の受信処理を終了してください。',
++    b2Discovered:'Yuri が見つかりました。選択して適用するか、現在のアドレスを確認してください。',b2NoDiscovery:'名前から Yuri を検出できません。IPv4 アドレスを入力してください。',
++    b2Discovering:'ローカルネットワークで Yuri を検索中…',b2Error:'受信機の確認または操作に失敗しました。',
++    b2IfLabel:'受信 IF（MHz）',b2ConfirmScan:'この IF をスキャン',b2ScanNote:'指定した BS-IF のみ選局します。保存したチャンネルは次回 TVTest 起動時に読み込みます。',
++    b2Scanning:'確認した IF を測定中です。完了まで他の受信操作は行わないでください。',b2ScanResults:'検出サービス',
++    b2NhkToWatch:'受信機は待機中です。「NHKの放送を受信する」を選ぶと、BS-15 を視聴できます。',b2NhkExcluded:'NHK の {n} サービスを除外',
++    b2FullScan:'BS-IF 全帯域スキャン',b2PlanTitle:'第1世代 BS · 右旋',b2ConfirmPlan:'BS-IF スキャン開始',
++    b2PlanRange:'{n} 搬送波 · {first}–{last} MHz',b2CarrierCount:'{n} 搬送波',
++    b2PlanNote:'局部発振周波数 10,678 MHz の LNB 出力用。4K/8K と CS は対象外です。この一覧は受信結果ではありません。',
++    b2Performance:'スキャン性能',b2CarrierPerformance:'搬送波ごとの測定結果',b2ReportReady:'搬送波ごとの測定結果を以下に表示します。',
++    b2LibraryTitle:'保存済みチャンネル',b2LibrarySync:'Yuri から同期',b2LibraryFilter:'チャンネルを検索',b2LibraryChannel:'チャンネル',b2LibrarySource:'保存元',
++    b2LibrarySaved:'{n} 件をこの PC に保存 · 現在の受信状態ではありません',b2LibraryFiltered:'保存済み {n} 件のうち {shown} 件を表示',
++    b2LibraryEmpty:'Yuri から同期するかスキャンすると、この PC に保存します。',b2LibraryNoMatch:'一致するチャンネルがありません。',
++    b2LibraryReference:'参考局名',b2LibraryScanSource:'スキャン',b2LibraryReceiptSource:'以前のスキャン',b2LibraryYuriSource:'Yuri の一覧',
++    b2LibrarySyncing:'Yuri の保存済み一覧を取得中…',b2LibrarySynced:'Yuri の一覧をこの PC の保存済みチャンネルに追加しました。',
++    b2LibraryRemoteEmpty:'Yuri にチャンネルがありません。この PC の一覧は保持されています。',
++    b2LibraryReadFailed:'この PC の一覧を読み込めません。',b2LibrarySaveFailed:'チャンネルを保存できませんでした。以前の一覧は保持されています。',
++    b2LibrarySyncFailed:'Yuri と同期できませんでした。この PC の一覧は保持されています。',
++    b2CardInserted:'カード挿入済み',b2CardPaused:'カード挿入を検知しました。TVTest の終了後に確認します。',
++    b2CardUnidentified:'カード挿入を検知しましたが、応答から B-CAS と確認できませんでした。',b2CardReadyHelp:'B-CAS カードを確認しました。番組の視聴権限や TVTest のデスクランブルとは別です。',
++    b2Completed:'応答あり',b2LockedCount:'ロック',b2Elapsed:'所要時間',b2Release:'受信機の解放',b2Drained:'排出完了',b2NotDrained:'未確認',
++    b2Carrier:'搬送波',b2RequestedShort:'指定 IF (MHz)',b2ActualShort:'実測 IF (MHz)',b2LockState:'受信状態',b2FirstLock:'初回ロック (ms)',
++    b2ServiceCount:'サービス',b2Packets:'TS パケット',b2BadRs:'RS 訂正不可',b2MonitorUnavailable:'一部のステータス値を取得できませんでした',
++    b2MonitorNote:'初回ロック時間は Windows のステータス取得による推定値です。RSSI は IIO の値で、SNR ではありません。— は未測定。',
++    b2Counters:'スキャン中のカウンター増分',b2Cc:'CC エラー',b2Tei:'TEI',b2FifoDrops:'FIFO 欠落',b2TsDrops:'TS 欠落',b2DdrWritten:'DDR 書き込み',b2DdrRead:'DDR 読み出し',b2AdcLosses:'ADC 欠落',b2TmccErrors:'TMCC エラー',
++    b2NoLock:'未ロック',b2NoResult:'搬送波の応答なし',b2NoServices:'ロックを確認できた搬送波からサービスを取得できませんでした。',
++    b2LastIf:'最後に指定した IF',b2LastIfNote:'前回のステータス確認時点',b2ReportedTs:'TS_ID',b2ReportedSid:'SID',b2LastStream:'セッションの TS バイト数',
++    b2Footer:'ステータスは確認時点の値です。ライブ視聴とローカル B-CAS は TVTest で行います。'
++  });
+   const dictionaries={en,zh,ja}, languages={en:'en',zh:'zh-CN',ja:'ja'};
+   const normalize=value=>Object.prototype.hasOwnProperty.call(dictionaries,value)?value:'en';
+   const sourceKeys = {'无IQ输入':'noSignal','搜索同步':'searching','交织器预热':'warmup','OFDM已锁定':'ofdmLocked','OFDM锁定':'ofdmLocked','TS流正常':'flowing','优秀':'excellent','良好':'good','可用':'usable','偏弱':'weak','等待实时数据':'waitingData','等待同步':'searching','等待质量评估':'waitingData','等待启动':'pending','等待 IQ':'pending','调谐器 TS 异常':'tunerFault','尚无异常事件':'noEvents','尚未探测 IIOD':'notChecked','频点表尚未部署':'planMissing'};
+diff --git a/src/GrIsdbtEvalSwitch/ui/scheduler.html b/src/GrIsdbtEvalSwitch/ui/scheduler.html
+--- a/src/GrIsdbtEvalSwitch/ui/scheduler.html
++++ b/src/GrIsdbtEvalSwitch/ui/scheduler.html
+@@ -27,8 +27,10 @@
+       <button type="button" id="toggle" class="button primary" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v8M5.2 4.8a7 7 0 1 0 9.6 0"/></svg><span id="toggleLabel" data-i18n="start">Start receiver</span></button>
+       <button type="button" id="focus" class="button" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4H3v13h13v-5M11 3h6v6M8 12l9-9"/></svg><span data-i18n="openTv">Open TVTest</span></button>
+       <button type="button" id="scan" class="button" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="m12 12 5 5M8 5v6M5 8h6"/></svg><span id="scanLabel" data-i18n="scanChannels">Scan & import</span></button>
+-    </div>
+-  </section>
++      <button type="button" id="yuriFullScan" class="button" aria-controls="yuriFullConfirm" aria-expanded="false" disabled hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 17h16M4 14v-4m4 4V6m4 8V3m4 11V8"/></svg><span data-i18n="b2FullScan">Scan BS-IF band</span></button>
++    </div>
++  </section>
++  <label class="receiver-nhk-policy" id="yuriNhkPolicy" hidden><input id="yuriAllowNhk" type="checkbox" disabled aria-describedby="yuriNhkNote"><span><strong data-i18n="regionNhkEnable">Receive NHK broadcasts</strong><small id="yuriNhkNote" data-i18n="regionNhkWarning">Before selecting this option, please review NHK’s information on reception contracts and reception fees. This app does not handle reception-contract procedures.</small></span></label>
+   <section class="device-config" aria-label="IIO device">
+     <label for="deviceUri" data-i18n="iioDevice">IIO device address</label>
+     <div class="device-config-input"><input id="deviceUri" type="text" spellcheck="false" autocomplete="off" placeholder="ip:192.0.2.10" aria-describedby="deviceStatus"><button id="applyDevice" type="button" class="button" data-i18n="deviceApply" disabled>Apply</button><button id="discoverDevices" type="button" class="button" data-i18n="deviceDiscover" disabled>Scan IIO devices</button></div>
+@@ -39,6 +41,46 @@
+   <div class="notice" id="casNotice" role="status" hidden></div>
+   <div class="notice error" id="antennaNotice" role="status" hidden></div>
+   <section id="scanProgress" class="scan-progress" role="status" aria-live="polite" aria-busy="false" aria-label="Channel scan progress" data-i18n-aria="scanProgressLabel" hidden><div><strong id="scanStage">Preparing scan</strong><span id="scanCount" class="mono">—</span></div><progress id="scanBar" max="100" aria-label="Overall scan progress" data-i18n-aria="scanProgressTotal"></progress><p id="scanMessage" class="scan-message">Preparing scan</p><p id="scanDetail">—</p></section>
++  <form id="yuriScanConfirm" class="device-config" hidden>
++    <label for="yuriScanIf" data-i18n="b2IfLabel">Receive IF (MHz)</label>
++    <div class="device-config-input"><input id="yuriScanIf" type="text" inputmode="decimal" pattern="[0-9]{2,4}(\.[0-9]{1,6})?" placeholder="1318.000" required aria-describedby="yuriScanNote"><button class="button primary" type="submit" data-i18n="b2ConfirmScan">Scan this IF</button><button class="button" type="button" id="yuriScanCancel" data-i18n="close">Close</button></div>
++    <p id="yuriScanNote" data-i18n="b2ScanNote">Tunes only the entered BS-IF. Results are staged separately from TVTest.</p>
++  </form>
++  <form id="yuriFullConfirm" class="scan-progress b2-full-confirm" aria-labelledby="yuriPlanTitle" hidden>
++    <strong id="yuriPlanTitle" data-i18n="b2PlanTitle">First-generation BS · right-hand polarization</strong>
++    <p id="yuriPlanSummary"></p><ul id="yuriPlanFrequencies" class="b2-plan-frequencies"></ul>
++    <p data-i18n="b2PlanNote">For BS-IF from a 10,678 MHz LNB; excludes 4K/8K and CS. This is a tuning plan, not a reception result.</p>
++    <div class="b2-confirm-actions"><button class="button primary" id="yuriConfirmPlan" type="submit" data-i18n="b2ConfirmPlan">Start BS-IF scan</button><button class="button" type="button" id="yuriPlanCancel" data-i18n="close">Close</button></div>
++  </form>
++  <section id="yuriScanResults" class="scan-progress" aria-labelledby="yuriScanResultsTitle" hidden>
++    <strong id="yuriScanResultsTitle" data-i18n="b2Performance">Scan performance</strong>
++    <dl id="yuriScanSummary" class="b2-scan-summary"></dl>
++    <div class="b2-table-scroll" tabindex="0" role="region" aria-label="Per-carrier performance" data-i18n-aria="b2CarrierPerformance">
++      <table class="b2-scan-table"><thead><tr><th scope="col" data-i18n="b2Carrier">Carrier</th><th scope="col" data-i18n="b2RequestedShort">IF (MHz)</th><th scope="col" data-i18n="b2ActualShort">Readback (MHz)</th><th scope="col" data-i18n="b2LockState">Reception</th><th scope="col" data-i18n="b2FirstLock">First lock (ms)</th><th scope="col">RSSI (dB)</th><th scope="col" data-i18n="b2ServiceCount">Services</th><th scope="col" data-i18n="b2Packets">TS packets</th><th scope="col" data-i18n="b2BadRs">RS bad</th></tr></thead><tbody id="yuriScanAttempts"></tbody></table>
++    </div>
++    <p id="yuriMonitorNote" data-i18n="b2MonitorNote">First lock is estimated from Windows status polls. RSSI is an IIO reading, not SNR. — means unavailable.</p>
++    <p id="yuriMonitorError" hidden></p>
++    <details class="b2-counters"><summary data-i18n="b2Counters">Counter changes during the scan</summary><dl id="yuriScanCounters" class="b2-scan-summary"></dl></details>
++    <p id="yuriNhkExcluded"></p>
++  </section>
++  <section id="yuriLibrary" class="scan-progress" aria-labelledby="yuriLibraryTitle" hidden>
++    <div class="b2-library-head">
++      <div><h2 id="yuriLibraryTitle" data-i18n="b2LibraryTitle">Saved channels</h2><p id="yuriLibraryCount"></p></div>
++      <button type="button" id="yuriSyncChannels" class="button" disabled data-i18n="b2LibrarySync">Sync from Yuri</button>
++    </div>
++    <div class="b2-library-controls">
++      <label for="yuriChannelFilter" data-i18n="b2LibraryFilter">Find channel</label>
++      <input type="search" id="yuriChannelFilter" spellcheck="false" autocomplete="off">
++    </div>
++    <p id="yuriLibraryStatus" role="status" hidden></p>
++    <p id="yuriLibraryEmpty" hidden></p>
++    <div id="yuriChannelScroll" class="b2-table-scroll b2-library-scroll" tabindex="0" role="region" aria-labelledby="yuriLibraryTitle">
++      <table class="b2-scan-table b2-library-table">
++        <thead><tr><th scope="col" data-i18n="b2LibraryChannel">Channel</th><th scope="col" data-i18n="b2Carrier">Carrier</th><th scope="col">TS_ID</th><th scope="col">SID</th><th scope="col">ONID</th><th scope="col" data-i18n="b2LibrarySource">Saved from</th><th scope="col">TVTest</th></tr></thead>
++        <tbody id="yuriServices"></tbody>
++      </table>
++    </div>
++  </section>
+ 
+   <section class="readout-band" aria-label="Primary signal measurements" data-i18n-aria="primaryMeasurements">
+     <div class="readout"><span class="eyebrow">MER</span><div><strong id="mer">—</strong><span class="unit">dB</span></div><span class="readout-note" data-i18n="merNote">Modulation error ratio</span></div>
+diff --git a/src/GrIsdbtEvalSwitch/YuriB2Receiver.cs b/src/GrIsdbtEvalSwitch/YuriB2Receiver.cs
+new file mode 100644
+--- /dev/null
++++ b/src/GrIsdbtEvalSwitch/YuriB2Receiver.cs
+@@ -0,0 +1,558 @@
++using System.Diagnostics;
++using System.Globalization;
++using System.Net;
++using System.Net.Sockets;
++using System.Text;
++using System.Text.Json;
++using LibreYuriDTV.Runtime;
++
++namespace GrIsdbtEvalSwitch;
++
++internal sealed class YuriB2Receiver
++{
++    internal const string DefaultHost = "libresdr-yuri.local";
++    internal sealed record Carrier(string carrier, long ifHz);
++    internal static IReadOnlyList<Carrier> LoadBsPlan()
++    {
++        using var stream = typeof(YuriB2Receiver).Assembly.GetManifestResourceStream("LibreYuriDTV.YuriB2.Carriers");
++        if (stream is null) return [];
++        using var reader = new StreamReader(stream, Encoding.UTF8);
++        if (reader.ReadLine() != "carrier\tband\torbital_east_deg\tpolarization\trf_hz\tlo_hz\tif_hz\tsource\tlocator") return [];
++        var plan = new List<Carrier>();
++        while (reader.ReadLine() is { } line)
++        {
++            var row = line.Split('\t');
++            if (row.Length != 9 || row[1] != "BS") continue;
++            if (row[2] != "110" || row[3] != "RHCP" || !row[0].StartsWith("BS-", StringComparison.Ordinal) ||
++                !long.TryParse(row[4], NumberStyles.None, CultureInfo.InvariantCulture, out var rf) ||
++                row[5] != "10678000000" ||
++                !long.TryParse(row[6], NumberStyles.None, CultureInfo.InvariantCulture, out var hz) ||
++                hz != rf - 10_678_000_000 || hz is < 70_000_000 or > 6_000_000_000 ||
++                plan.Any(c => c.ifHz == hz || c.carrier == row[0])) return [];
++            plan.Add(new(row[0], hz));
++        }
++        return plan.OrderBy(c => c.ifHz).ToArray();
++    }
++
++    private readonly string _launcher;
++    private readonly string _directory;
++    private string Sessions => Path.Combine(_directory, "sessions");
++
++    internal YuriB2Receiver(string launcher)
++    {
++        _launcher = Path.GetFullPath(launcher);
++        if (!Path.GetExtension(_launcher).Equals(".ps1", StringComparison.OrdinalIgnoreCase) || !File.Exists(_launcher))
++            throw new FileNotFoundException("Choose the installed Yuri PowerShell launcher.", _launcher);
++        _directory = Path.GetDirectoryName(_launcher)!;
++    }
++
++    internal static string NormalizeHost(string value)
++    {
++        var host = value.Trim();
++        if (host.StartsWith("ip:", StringComparison.OrdinalIgnoreCase)) host = host[3..];
++        if (host.Equals(DefaultHost, StringComparison.OrdinalIgnoreCase)) return DefaultHost;
++        if (IPAddress.TryParse(host, out var ip) && ip.AddressFamily == AddressFamily.InterNetwork &&
++            ip.ToString() == host && ip.GetAddressBytes()[0] is > 0 and < 224)
++            return host;
++        throw new ArgumentException("Use libresdr-yuri.local or the paired tuner's IPv4 address.");
++    }
++
++    internal static long ScanIfHz(string value)
++    {
++        if (!decimal.TryParse(value.Trim(), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var mhz) ||
++            mhz is < 70m or > 6000m || decimal.Truncate(mhz * 1_000_000m) != mhz * 1_000_000m)
++            throw new ArgumentException("Enter one BS-IF in MHz, between 70 and 6000 MHz, with up to six decimal places.");
++        return decimal.ToInt64(mhz * 1_000_000m);
++    }
++
++    private ProcessStartInfo Command(string host, bool capture, params string[] arguments)
++    {
++        var info = new ProcessStartInfo
++        {
++            FileName = "pwsh.exe", WorkingDirectory = _directory, UseShellExecute = false, CreateNoWindow = true,
++            RedirectStandardOutput = capture, RedirectStandardError = capture
++        };
++        if (capture)
++        {
++            info.StandardOutputEncoding = Encoding.UTF8;
++            info.StandardErrorEncoding = Encoding.UTF8;
++        }
++        foreach (var value in new[] { "-NoLogo", "-NoProfile", "-NonInteractive", "-File", _launcher, "-YuriHost", NormalizeHost(host) }.Concat(arguments))
++            info.ArgumentList.Add(value);
++        return info;
++    }
++
++    internal static string StatusKey(JsonElement status)
++    {
++        if (status.ValueKind != JsonValueKind.Object || !status.TryGetProperty("project", out var project) ||
++            project.ValueKind != JsonValueKind.String || project.GetString() != "LibreYuriTuner" ||
++            !status.TryGetProperty("version", out var version) || version.ValueKind != JsonValueKind.Number ||
++            !version.TryGetInt32(out var apiVersion) || apiVersion != 1 ||
++            !status.TryGetProperty("backend", out var backend) || backend.ValueKind != JsonValueKind.String || backend.GetString() != "b2" ||
++            !status.TryGetProperty("launcher_ready", out var ready) || ready.ValueKind is not (JsonValueKind.True or JsonValueKind.False))
++            throw new InvalidDataException("The launcher did not verify a LibreYuriTuner v1 / b2 receiver.");
++        return ready.GetBoolean() ? "b2Ready" : "b2Busy";
++    }
++
++    internal async Task<JsonElement> ProbeAsync(string host, CancellationToken cancellationToken)
++    {
++        var reply = await ReceiverBackend.RunAsync(Command(host, true, "-Probe"), TimeSpan.FromSeconds(22), cancellationToken);
++        if (reply.TimedOut) throw new TimeoutException("The Yuri status check timed out.");
++        if (reply.ExitCode != 0) throw new IOException(Failed(reply.Stdout, reply.Stderr, "The paired Yuri status check failed."));
++        // The paired launcher writes one JSON status between human-readable progress lines.
++        var start = reply.Stdout.IndexOf('{');
++        var end = reply.Stdout.LastIndexOf('}');
++        if (start < 0 || end < start) throw new InvalidDataException("The Yuri launcher returned no status.");
++        using var json = JsonDocument.Parse(reply.Stdout[start..(end + 1)]);
++        _ = StatusKey(json.RootElement);
++        return json.RootElement.Clone();
++    }
++
++    internal async Task WatchAsync(string host, bool allowNhk)
++    {
++        if (!allowNhk) throw new InvalidOperationException("Enable NHK reception before opening the BS-15 preset.");
++        // The detached launcher waits for TVTest to exit and owns its own relay/drain.
++        // No redirected pipes or cancellation: closing this console will not close TVTest.
++        using var process = Process.Start(Command(host, false, "-AllowNhk")) ?? throw new IOException("Could not open TVTest.");
++        await process.WaitForExitAsync();
++        if (process.ExitCode != 0) throw new IOException("TVTest exited without a verified drain. Check Yuri before trying again.");
++    }
++
++    internal YuriPlayback CreatePlayback(string stateRoot, YuriChannel[] channels, YuriChannel first, bool allowNhk) =>
++        new(stateRoot, Path.Combine(_directory, "TVTest-catalog"), channels, first, allowNhk);
++
++    internal async Task WatchCatalogueAsync(string host, YuriPlayback viewing)
++    {
++        using var process = Process.Start(Command(host, false, "-ViewingRequest", viewing.Request))
++            ?? throw new IOException("Could not open TVTest.");
++        await process.WaitForExitAsync();
++        if (process.ExitCode != 0)
++            throw new IOException(viewing.Failure() ?? "TVTest exited without a verified drain. Check Yuri before trying again.");
++    }
++
++    internal async Task<JsonElement> ListChannelsAsync(string host, bool allowNhk, CancellationToken cancellationToken)
++    {
++        var arguments = allowNhk ? new[] { "-ListServices", "-AllowNhk" } : new[] { "-ListServices" };
++        var reply = await ReceiverBackend.RunAsync(Command(host, true, arguments), TimeSpan.FromSeconds(25), cancellationToken);
++        if (reply.TimedOut) throw new TimeoutException("The Yuri channel list request timed out.");
++        if (reply.ExitCode != 0) throw new IOException(Failed(reply.Stdout, reply.Stderr, "Yuri did not return a channel list."));
++        var path = ReceiptPath(reply.Stdout, reply.Stderr, "YURI_CHANNEL_LIST=", "channel-list.json");
++        using var json = JsonDocument.Parse(await File.ReadAllTextAsync(path, cancellationToken));
++        var value = json.RootElement;
++        if (value.GetProperty("version").GetInt32() != 1 || value.GetProperty("backend").GetString() != "b2" ||
++            value.GetProperty("source").GetString() != "yuri_list" ||
++            value.GetProperty("meaning").GetString() != "last_nonempty_catalog_not_current_scan" ||
++            value.GetProperty("allow_nhk").GetBoolean() != allowNhk ||
++            value.GetProperty("channels").ValueKind != JsonValueKind.Array)
++            throw new InvalidDataException("Yuri returned an incompatible channel list.");
++        return value.GetProperty("channels").Clone();
++    }
++
++    private static bool At(JsonElement obj, string key, string value) =>
++        obj.TryGetProperty(key, out var actual) && actual.ValueKind == JsonValueKind.String && actual.GetString() == value;
++
++    private static bool Flag(JsonElement obj, string key) =>
++        obj.TryGetProperty(key, out var value) && value.ValueKind == JsonValueKind.True;
++
++    internal static YuriChannel[] ChannelsFromScan(JsonElement value, DateTimeOffset at, string source)
++    {
++        if (value.ValueKind != JsonValueKind.Object || !value.TryGetProperty("failure", out var failure) ||
++            failure.ValueKind != JsonValueKind.Null ||
++            !value.TryGetProperty("performance", out var perf) || !Flag(perf, "drained") ||
++            !value.TryGetProperty("attempts", out var attempts) || attempts.ValueKind != JsonValueKind.Array ||
++            !perf.TryGetProperty("completed", out var completed) || completed.GetInt32() != attempts.GetArrayLength())
++            return [];
++
++        var locked = attempts.EnumerateArray().Where(row => Flag(row, "locked")).Select(row => row.GetProperty("if_hz").GetInt64()).ToHashSet();
++        var rows = value.TryGetProperty("channels", out var direct) ? direct : value.GetProperty("scan_response").GetProperty("channels");
++        return YuriChannelLibrary.ReadChannels(rows, at, source, Flag(value, "allow_nhk"))
++            .Where(ch => locked.Contains(ch.IfHz)).ToArray();
++    }
++
++    internal YuriChannel[] ReadLastCompletedScan(string host, DateTimeOffset newerThan)
++    {
++        if (!Directory.Exists(Sessions)) return [];
++        foreach (var directory in Directory.EnumerateDirectories(Sessions).OrderByDescending(x => x, StringComparer.Ordinal))
++        {
++            // Production receipts use yyyyMMdd-HHmmss-GUID, never fixture names or fallback report scans.
++            var name = Path.GetFileName(directory);
++            if (name.Length != 22 || !DateTime.TryParseExact(name[..15], "yyyyMMdd-HHmmss", CultureInfo.InvariantCulture,
++                    DateTimeStyles.None, out _) || name[15] != '-') continue;
++            var receipt = Path.Combine(directory, "result.json");
++            if (!File.Exists(receipt)) continue;
++            try
++            {
++                using var result = JsonDocument.Parse(File.ReadAllText(receipt));
++                var run = result.RootElement;
++                if (!At(run, "state", "SCANNER_EXITED") || !At(run, "yuri_host", host) ||
++                    !run.TryGetProperty("scan_exit", out var exit) || exit.GetInt32() != 0 ||
++                    !run.GetProperty("started_at").TryGetDateTimeOffset(out var at) || at <= newerThan ||
++                    !At(run.GetProperty("before"), "project", "LibreYuriTuner") ||
++                    !At(run.GetProperty("before"), "backend", "b2") ||
++                    !At(run.GetProperty("after"), "state", "idle") || !Flag(run.GetProperty("after"), "drained"))
++                    continue;
++                var reportPath = run.GetProperty("scan_report_path").GetString();
++                if (string.IsNullOrWhiteSpace(reportPath)) continue;
++                var report = Path.GetFullPath(reportPath);
++                var expected = Path.GetFullPath(Path.Combine(directory, "scan")) + Path.DirectorySeparatorChar;
++                if (!report.StartsWith(expected, StringComparison.OrdinalIgnoreCase) ||
++                    Path.GetFileName(report) != "scan.json" || !File.Exists(report)) continue;
++                using var json = JsonDocument.Parse(File.ReadAllText(report));
++                if (!At(json.RootElement, "backend", "b2")) continue;
++                var channels = ChannelsFromScan(json.RootElement, at, "receipt");
++                if (channels.Length != 0) return channels;
++            }
++            catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException or InvalidDataException
++                or ArgumentException or InvalidOperationException or KeyNotFoundException or FormatException) { /* Older sessions may be incomplete. */ }
++        }
++        return [];
++    }
++
++    private string ReceiptPath(string stdout, string stderr, string prefix, string fileName)
++    {
++        var receipt = stdout.Split('\n').Select(x => x.Trim()).SingleOrDefault(x => x.StartsWith(prefix, StringComparison.Ordinal))
++            ?? throw new IOException(Failed(stdout, stderr, "Yuri returned no receipt."));
++        var path = Path.GetFullPath(receipt[prefix.Length..]);
++        if (!path.StartsWith(Sessions + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) ||
++            Path.GetFileName(path) != fileName || !File.Exists(path))
++            throw new InvalidDataException("The receipt is outside the launcher's sessions directory.");
++        return path;
++    }
++
++    internal async Task<JsonElement> ScanAsync(string host, long[] plan, bool allowNhk)
++    {
++        if (plan.Length is < 1 or > 64 || plan.Distinct().Count() != plan.Length || plan.Any(hz => hz is < 70_000_000 or > 6_000_000_000))
++            throw new ArgumentException("The B2 scan requires an explicit list of 1 to 64 distinct IFs in Hz.");
++        var args = new List<string> { "-ScanIfHz", string.Join(',', plan.Select(hz => hz.ToString(CultureInfo.InvariantCulture))), "-ConfirmScan" };
++        if (allowNhk) args.Add("-AllowNhk");
++        using var process = Process.Start(Command(host, true, args.ToArray()))
++            ?? throw new IOException("Could not open the Yuri scanner.");
++        var stdout = process.StandardOutput.ReadToEndAsync();
++        var stderr = process.StandardError.ReadToEndAsync();
++        await process.WaitForExitAsync();
++        var output = await stdout;
++        var errors = await stderr;
++        var path = ReceiptPath(output, errors, "YURI_SCAN_REPORT=", "scan.json");
++        using var json = JsonDocument.Parse(await File.ReadAllTextAsync(path));
++        var value = json.RootElement;
++        if (value.GetProperty("backend").GetString() != "b2" ||
++            !value.GetProperty("requested_if_hz").EnumerateArray().Select(x => x.GetInt64()).SequenceEqual(plan) ||
++            value.GetProperty("allow_nhk").GetBoolean() != allowNhk ||
++            !value.GetProperty("attempts").EnumerateArray().Select(x => x.GetProperty("if_hz").GetInt64()).SequenceEqual(plan))
++            throw new InvalidDataException("The report does not match the confirmed B2 scan.");
++        var failure = value.GetProperty("failure").GetString();
++        // The file retains raw service diagnostics/EIT; the WebView only needs the sanitized display list.
++        return JsonSerializer.SerializeToElement(new
++        {
++            attempts = value.GetProperty("attempts"), channels = value.GetProperty("channels"),
++            excluded_nhk_services = value.GetProperty("excluded_nhk_services"),
++            performance = value.GetProperty("performance"), allow_nhk = allowNhk,
++            failure = failure ?? (process.ExitCode == 0 ? null : Failed(output, errors, "Yuri scan did not complete."))
++        });
++    }
++
++    private static string Failed(string output, string errors, string fallback)
++    {
++        var line = errors.Split('\n').Concat(output.Split('\n').Reverse()).Select(x => x.Trim())
++            .FirstOrDefault(x => x.Length != 0 && !x.StartsWith("Session:", StringComparison.Ordinal));
++        return line is null ? fallback : line[..Math.Min(line.Length, 300)];
++    }
++}
++
++internal sealed partial class SchedulerForm
++{
++    private readonly YuriB2Receiver? _yuriB2;
++    private readonly CancellationTokenSource _yuriClosing = new();
++    private readonly string? _yuriHostPath;
++    private string _yuriHost = YuriB2Receiver.DefaultHost, _yuriStatus = "b2Unchecked";
++    private string? _yuriOperation, _yuriDetail;
++    private int _yuriConfigurationRevision;
++    private JsonElement? _yuriTelemetry, _yuriScanReport;
++    private readonly IReadOnlyList<YuriB2Receiver.Carrier> _yuriBsPlan = YuriB2Receiver.LoadBsPlan();
++    private readonly YuriChannelLibrary? _yuriChannelLibrary;
++    private YuriChannelReference? _yuriChannelReference;
++    private IReadOnlyList<YuriChannel> _yuriChannels = [];
++    private string? _yuriLibraryStatus, _yuriLibraryError;
++    private bool _yuriNhkAllowed;
++    private YuriPlayback? _yuriPlayback;
++    private YuriChannel? _yuriLastRequestedChannel;
++    private string? _yuriPlaybackError;
++    private bool _yuriSwitching;
++    private long[] _yuriScanPlan = [];
++    private DateTimeOffset? _yuriScanUpdatedAt;
++    private IReadOnlyList<IioDiscoveredDevice> _yuriCandidates = [];
++
++    private async Task HandleYuriB2Async(string? action, JsonElement request)
++    {
++        if (_closing || _yuriB2 is null) return;
++        // LIST uses its own read-only connection; playback need not be stopped to refresh a channel list.
++        if (action == "syncYuriChannels")
++        {
++            if (_yuriOperation is null or "watch") await SyncYuriChannelsAsync();
++            return;
++        }
++        YuriChannel? selected = null;
++        if (action is "yuriPlayChannel" or "toggle")
++        {
++            var visible = YuriPlayback.Catalogue(_yuriChannels, _yuriNhkAllowed);
++            if (action == "yuriPlayChannel")
++            {
++                long hz = request.GetProperty("ifHz").GetInt64();
++                int tsid = request.GetProperty("tsid").GetInt32(), sid = request.GetProperty("sid").GetInt32();
++                selected = visible.FirstOrDefault(ch => ch.TransportService == (hz, tsid, sid));
++            }
++            else selected = visible.FirstOrDefault();
++            if (selected is null) return;
++            if (_yuriOperation == "watch" && _yuriPlayback is { } playback && action == "yuriPlayChannel" && !_yuriSwitching)
++            {
++                _yuriSwitching = true;
++                _yuriPlaybackError = null;
++                Publish();
++                try
++                {
++                    await Task.Run(() => playback.Select(selected));
++                    if (ReferenceEquals(_yuriPlayback, playback)) _yuriLastRequestedChannel = selected;
++                }
++                catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException)
++                { _yuriPlaybackError = ex.Message; }
++                finally { _yuriSwitching = false; if (!_closing) Publish(); }
++                return;
++            }
++        }
++        if (_yuriOperation is not null || _yuriLibraryStatus == "b2LibrarySyncing") return;
++        if (action == "setB2Nhk")
++        {
++            if (!request.TryGetProperty("allowNhk", out var allow) || allow.ValueKind is not (JsonValueKind.True or JsonValueKind.False)) return;
++            _yuriNhkAllowed = allow.GetBoolean();
++            if (!_yuriNhkAllowed && _yuriScanReport is { } report && report.GetProperty("allow_nhk").GetBoolean())
++            {
++                _yuriScanReport = null;
++                _yuriScanUpdatedAt = null;
++            }
++            Publish();
++            return;
++        }
++        if (action is not ("setDeviceUri" or "discoverDevices" or "focusTv" or "toggle" or "yuriPlayChannel" or "scanChannels")) return;
++        if (action == "setDeviceUri")
++        {
++            var next = YuriB2Receiver.NormalizeHost(request.GetProperty("uri").GetString() ?? "");
++            Directory.CreateDirectory(_paths.StateRoot);
++            File.WriteAllText(_yuriHostPath! + ".tmp", next);
++            File.Move(_yuriHostPath! + ".tmp", _yuriHostPath!, overwrite: true);
++            SetYuriHost(next);
++            Publish();
++            return;
++        }
++        var scan = action == "scanChannels";
++        if (scan)
++        {
++            if (!request.TryGetProperty("confirmed", out var confirmed) || confirmed.ValueKind != JsonValueKind.True) return;
++            var mode = request.TryGetProperty("mode", out var value) ? value.GetString() : "single";
++            _yuriScanPlan = mode switch
++            {
++                "single" => [YuriB2Receiver.ScanIfHz(request.GetProperty("ifMhz").GetString() ?? "")],
++                "bs" when _yuriBsPlan.Count > 0 => _yuriBsPlan.Select(c => c.ifHz).ToArray(),
++                _ => throw new ArgumentException("The selected B2 scan plan is unavailable.")
++            };
++            _yuriScanUpdatedAt = null;
++            _yuriScanReport = null;
++        }
++        try
++        {
++            _yuriOperation = action == "discoverDevices" ? "discover" : "probe";
++            _yuriDetail = null;
++            _yuriTelemetry = null;
++            Publish();
++            if (action == "discoverDevices")
++            {
++                var resolution = await IioDiscovery.ResolveAsync([new("ip:" + YuriB2Receiver.DefaultHost, "LibreYuriTuner")],
++                    ResolveYuriAsync, _yuriClosing.Token);
++                _yuriCandidates = resolution.Devices;
++                if (resolution.AutoSelectedDevice is not { } device)
++                {
++                    _yuriStatus = "b2NoDiscovery";
++                    return;
++                }
++                // Present the discovered endpoint; only Apply changes the saved preference.
++                _yuriStatus = "b2Discovered";
++                _yuriDetail = device.Uri;
++                return;
++            }
++            await RefreshYuriAsync();
++            if (_yuriStatus != "b2Ready" || _closing) return;
++            if (selected is not null)
++            {
++                _yuriOperation = "watch";
++                _yuriPlaybackError = null;
++                Publish();
++                if (_yuriActiveCardCheck is not null) await _yuriActiveCardCheck;
++                if (_closing) return;
++                var playerRows = YuriPlayback.Catalogue(_yuriChannels, _yuriNhkAllowed)
++                    .Select(ch => _yuriChannelReference?.NameFor(ch) is { } name ? ch with { Name = name } : ch).ToArray();
++                _yuriPlayback = _yuriB2.CreatePlayback(_paths.StateRoot, playerRows, selected, _yuriNhkAllowed);
++                _yuriLastRequestedChannel = selected;
++                Publish();
++                await _yuriB2.WatchCatalogueAsync(_yuriHost, _yuriPlayback);
++                if (!_closing) await RefreshYuriAsync();
++            }
++            if (scan)
++            {
++                _yuriOperation = "scan";
++                _yuriScanUpdatedAt = DateTimeOffset.UtcNow;
++                Publish();
++                _yuriScanReport = await _yuriB2.ScanAsync(_yuriHost, _yuriScanPlan, _yuriNhkAllowed);
++                var channels = YuriB2Receiver.ChannelsFromScan(_yuriScanReport.Value, DateTimeOffset.UtcNow, "scan");
++                SaveYuriChannels(channels);
++                await RefreshYuriAsync();
++            }
++        }
++        catch (OperationCanceledException) when (_closing) { }
++        catch (Exception ex)
++        {
++            _yuriStatus = "b2Error";
++            _yuriDetail = ex.Message;
++        }
++        finally
++        {
++            if (scan) _yuriScanUpdatedAt = DateTimeOffset.UtcNow;
++            if (selected is not null)
++            {
++                _yuriPlayback = null;
++                _yuriLastRequestedChannel = null;
++                _yuriPlaybackError = null;
++            }
++            _yuriOperation = null;
++            if (!_closing) Publish();
++        }
++    }
++
++    private void SetYuriHost(string host)
++    {
++        _yuriHost = host;
++        _yuriConfigurationRevision++;
++        _yuriStatus = "b2Unchecked";
++        _yuriDetail = null;
++        _yuriTelemetry = _yuriScanReport = null;
++        _yuriScanPlan = [];
++        _yuriScanUpdatedAt = null;
++        LoadYuriChannelLibrary();
++    }
++
++    private void LoadYuriChannelLibrary()
++    {
++        _yuriChannelReference ??= YuriChannelReference.Load(_yuriBsPlan);
++        _yuriLibraryStatus = _yuriLibraryError = null;
++        _yuriChannels = [];
++        try
++        {
++            _yuriChannels = _yuriChannelLibrary!.Load(_yuriHost);
++            var newestScan = _yuriChannels.Where(row => row.Source is "scan" or "receipt")
++                .Select(row => row.ReceivedAt).DefaultIfEmpty(DateTimeOffset.MinValue).Max();
++            SaveYuriChannels(_yuriB2!.ReadLastCompletedScan(_yuriHost, newestScan));
++        }
++        catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
++        {
++            _yuriLibraryStatus = "b2LibraryReadFailed";
++            _yuriLibraryError = error.Message;
++        }
++    }
++
++    private void SaveYuriChannels(IReadOnlyList<YuriChannel> channels)
++    {
++        if (channels.Count == 0) return;
++        try { _yuriChannels = _yuriChannelLibrary!.Merge(_yuriHost, channels); }
++        catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
++        {
++            _yuriLibraryStatus = "b2LibrarySaveFailed";
++            _yuriLibraryError = error.Message;
++        }
++    }
++
++    private async Task SyncYuriChannelsAsync()
++    {
++        if (_yuriLibraryStatus == "b2LibrarySyncing") return;
++        var host = _yuriHost;
++        var allowNhk = _yuriNhkAllowed;
++        var revision = _yuriConfigurationRevision;
++        _yuriLibraryStatus = "b2LibrarySyncing";
++        _yuriLibraryError = null;
++        Publish();
++        try
++        {
++            var data = await _yuriB2!.ListChannelsAsync(host, allowNhk, _yuriClosing.Token);
++            if (_closing || revision != _yuriConfigurationRevision) return;
++            var channels = YuriChannelLibrary.ReadChannels(data, DateTimeOffset.UtcNow, "yuri_list", allowNhk);
++            _yuriLibraryStatus = channels.Length > 0 ? "b2LibrarySynced" : "b2LibraryRemoteEmpty";
++            SaveYuriChannels(channels);
++        }
++        catch (OperationCanceledException) when (_closing) { }
++        catch (Exception error)
++        {
++            if (!_closing && revision == _yuriConfigurationRevision)
++            {
++                _yuriLibraryStatus = "b2LibrarySyncFailed";
++                _yuriLibraryError = error.Message;
++            }
++        }
++        finally { if (!_closing) Publish(); }
++    }
++
++    private async Task RefreshYuriAsync()
++    {
++        _yuriTelemetry = await _yuriB2!.ProbeAsync(_yuriHost, _yuriClosing.Token);
++        _yuriStatus = YuriB2Receiver.StatusKey(_yuriTelemetry.Value);
++    }
++
++    private static async Task<ReceiverCommandResult> ResolveYuriAsync(string host, int protocol, CancellationToken token)
++    {
++        if (protocol != 0) return new(1, "", "", false);
++        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
++        deadline.CancelAfter(TimeSpan.FromSeconds(5));
++        try
++        {
++            var addresses = await Dns.GetHostAddressesAsync(host, AddressFamily.InterNetwork, deadline.Token);
++            if (addresses.Length == 1)
++                return new(0, JsonSerializer.Serialize(new { type = "iisisu", data = new object[] { -1, 0, host, 0, addresses[0].ToString(), 0 } }), "", false);
++        }
++        catch (SocketException) { }
++        catch (OperationCanceledException) when (!token.IsCancellationRequested) { return new(1, "", "", true); }
++        return new(1, "", "", false);
++    }
++
++    private void PublishYuriB2()
++    {
++        var scanning = _yuriOperation == "scan";
++        var watchReady = _yuriPlayback?.Ready() == true;
++        var playable = YuriPlayback.Catalogue(_yuriChannels, _yuriNhkAllowed).Select(ch => ch.TransportService).ToHashSet();
++        var complete = _yuriScanReport is { } report && report.GetProperty("failure").ValueKind == JsonValueKind.Null;
++        var scanStage = scanning ? "demod" : complete ? "complete" : _yuriScanUpdatedAt is not null ? "failed" : null;
++        _web.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new
++        {
++            phase = scanning ? "scanning" : _yuriStatus == "b2Error" ? "error" : "off",
++            conditionalAccess = BuildConditionalAccessView(),
++            serviceActive = _yuriOperation == "watch",
++            scanRunning = scanning,
++            scan = new { stage = scanStage, centerHz = _yuriScanPlan.Length == 1 ? (long?)_yuriScanPlan[0] : null, updatedAt = _yuriScanUpdatedAt,
++                visibleUntil = _yuriScanUpdatedAt?.AddSeconds(15) },
++            device = new
++            {
++                uri = _yuriHost, configured = true, configurationRevision = _yuriConfigurationRevision,
++                discovering = _yuriOperation == "discover", status = _yuriStatus, detail = _yuriDetail,
++                candidates = _yuriCandidates.Select(x => new { uri = x.Uri, name = x.Name, discoveredUri = x.DiscoveredUri })
++            },
++            yuriB2 = new
++            {
++                operation = _yuriOperation, status = _yuriStatus, detail = _yuriDetail, telemetry = _yuriTelemetry,
++                scanReport = _yuriScanReport, bsPlan = _yuriBsPlan, planCount = _yuriScanPlan.Length, allowNhk = _yuriNhkAllowed,
++                watchReady, canOpenTv = playable.Count > 0, switching = _yuriSwitching, playbackError = _yuriPlaybackError,
++                requestedChannel = _yuriLastRequestedChannel,
++                libraryStatus = _yuriLibraryStatus, libraryError = _yuriLibraryError,
++                channels = _yuriChannels.Where(row => _yuriNhkAllowed || !row.Nhk)
++                    .Select(row => new {
++                        row, referenceName = _yuriChannelReference?.NameFor(row),
++                        playable = playable.Contains(row.TransportService) && (_yuriPlayback is null || _yuriPlayback.Contains(row))
++                    })
++            }
++        }));
++    }
++}
+diff --git a/src/GrIsdbtEvalSwitch/YuriChannelLibrary.cs b/src/GrIsdbtEvalSwitch/YuriChannelLibrary.cs
+new file mode 100644
+--- /dev/null
++++ b/src/GrIsdbtEvalSwitch/YuriChannelLibrary.cs
+@@ -0,0 +1,160 @@
++using System.Globalization;
++using System.Text;
++using System.Text.Json;
++using System.Text.Json.Serialization;
++using System.Text.RegularExpressions;
++
++namespace GrIsdbtEvalSwitch;
++
++internal sealed record YuriChannel(
++    [property: JsonPropertyName("if_hz")] long IfHz,
++    [property: JsonPropertyName("tsid")] int Tsid,
++    [property: JsonPropertyName("sid")] int Sid,
++    [property: JsonPropertyName("onid")] int? Onid,
++    [property: JsonPropertyName("name")] string Name,
++    [property: JsonPropertyName("received_at")] DateTimeOffset ReceivedAt,
++    [property: JsonPropertyName("source")] string Source)
++{
++    internal (long, int, int) TransportService => (IfHz, Tsid, Sid);
++    internal bool Nhk
++    {
++        get
++        {
++            if (Tsid == 0x40f1 && Sid is >= 101 and <= 103) return true;
++            var name = Name.Normalize(NormalizationForm.FormKC).Trim().ToUpperInvariant();
++            return name is "NHK" || new[] { "NHK ", "NHKBS", "NHK総合", "NHK教育", "NHKEテレ" }.Any(name.StartsWith);
++        }
++    }
++    internal bool HasName => !string.IsNullOrWhiteSpace(Name) &&
++        !Regex.IsMatch(Name.Trim(), @"^(?:SID|Service)\s+\d+$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
++    internal bool Valid => IfHz is >= 70_000_000 and <= 6_000_000_000 && Tsid is >= 1 and <= 65535 &&
++        Sid is >= 1 and <= 65535 && (Onid is null or >= 1 and <= 65535) && Name is { Length: <= 160 } &&
++        ReceivedAt != default && Source is "scan" or "receipt" or "yuri_list";
++}
++
++internal sealed class YuriChannelLibrary(string stateRoot)
++{
++    private sealed record Cache(int Version, string Host, YuriChannel[] Channels);
++    private string FileFor(string host) => Path.Combine(stateRoot, "channels-" + YuriB2Receiver.NormalizeHost(host) + ".json");
++
++    internal YuriChannel[] Load(string host)
++    {
++        var file = FileFor(host);
++        if (!File.Exists(file)) return [];
++        using var source = File.OpenRead(file);
++        var cache = JsonSerializer.Deserialize<Cache>(source);
++        if (cache is not { Version: 1 } || cache.Host != host || cache.Channels is null || cache.Channels.Any(row => row is null || !row.Valid))
++            throw new InvalidDataException("The saved Yuri channel list is invalid.");
++        return cache.Channels;
++    }
++
++    internal YuriChannel[] Merge(string host, IEnumerable<YuriChannel> incoming)
++    {
++        var current = Load(host);
++        var channels = current.ToList();
++        foreach (var row in incoming.Where(r => r.Valid))
++        {
++            var group = channels.Where(old => old.TransportService == row.TransportService).ToArray();
++            var same = group.FirstOrDefault(old => old.Onid == row.Onid);
++            if (row.Onid is null && same is null && group.Length != 0) continue;
++
++            if (same is not null)
++            {
++                var latest = (same.Source, row.Source) switch
++                {
++                    (not "yuri_list", "yuri_list") => same, // A LIST read time isn't a new observation.
++                    ("yuri_list", not "yuri_list") => row,
++                    _ => row.ReceivedAt > same.ReceivedAt ? row : same
++                };
++                var other = latest == same ? row : same;
++                channels[channels.IndexOf(same)] = !latest.HasName && other.HasName ? latest with { Name = other.Name } : latest;
++            }
++            else
++            {
++                // Replace an unconfirmed network with an identified one; never combine two different confirmed ONIDs.
++                var unknown = group.FirstOrDefault(old => old.Onid is null);
++                if (unknown is not null && row.Onid is not null) channels.Remove(unknown);
++                channels.Add(row);
++            }
++        }
++        var sorted = channels.OrderBy(x => x.IfHz).ThenBy(x => x.Tsid).ThenBy(x => x.Sid).ThenBy(x => x.Onid).ToArray();
++        if (current.SequenceEqual(sorted)) return current;
++
++        Directory.CreateDirectory(stateRoot);
++        var target = FileFor(host);
++        var temp = target + "." + Guid.NewGuid().ToString("N") + ".tmp";
++        try
++        {
++            using (var stream = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
++                JsonSerializer.Serialize(stream, new Cache(1, host, sorted));
++            File.Move(temp, target, overwrite: true);
++        }
++        finally { File.Delete(temp); }
++        return sorted;
++    }
++
++    internal static YuriChannel[] ReadChannels(JsonElement rows, DateTimeOffset at, string source, bool allowNhk)
++    {
++        if (rows.ValueKind != JsonValueKind.Array) throw new InvalidDataException("The device did not return a channel list.");
++        var channels = new List<YuriChannel>();
++        foreach (var row in rows.EnumerateArray())
++        {
++            if (row.ValueKind != JsonValueKind.Object || !row.TryGetProperty("if_hz", out var hz) ||
++                hz.ValueKind != JsonValueKind.Number || !hz.TryGetInt64(out var ifHz) ||
++                !TryNumber(row, "sid", out var sid) || !TryNumber(row, "tsid", out var tsid)) continue;
++            int? onid = null;
++            if (row.TryGetProperty("onid", out var network) && network.ValueKind != JsonValueKind.Null)
++            {
++                if (!TryNumber(row, "onid", out var id)) continue;
++                if (id != 0) onid = id; // Existing API's zero is also unconfirmed.
++            }
++            var name = row.TryGetProperty("name", out var label) && label.ValueKind == JsonValueKind.String
++                ? label.GetString()!.Trim() : "";
++            if (name.Length > 160 || name.Any(char.IsControl)) name = "";
++            var rowValue = new YuriChannel(ifHz, tsid, sid, onid, name.Length == 0 ? $"SID {sid}" : name, at, source);
++            if (rowValue.Valid && (allowNhk || !rowValue.Nhk)) channels.Add(rowValue);
++        }
++        return channels.DistinctBy(row => (row.TransportService, row.Onid)).ToArray();
++    }
++
++    private static bool TryNumber(JsonElement row, string property, out int value)
++    {
++        value = 0;
++        return row.TryGetProperty(property, out var raw) && raw.ValueKind == JsonValueKind.Number && raw.TryGetInt32(out value);
++    }
++}
++
++internal sealed class YuriChannelReference
++{
++    private readonly Dictionary<(long, int, int), (int Onid, string Name)[]> _labels;
++
++    private YuriChannelReference(Dictionary<(long, int, int), (int Onid, string Name)[]> labels) => _labels = labels;
++
++    internal static YuriChannelReference Load(IReadOnlyList<YuriB2Receiver.Carrier> plan)
++    {
++        using var input = typeof(YuriChannelReference).Assembly.GetManifestResourceStream("LibreYuriDTV.YuriB2.Catalog");
++        if (input is null) return new([]);
++        using var reader = new StreamReader(input, Encoding.UTF8);
++        var id = plan.ToDictionary(x => x.carrier, x => x.ifHz, StringComparer.Ordinal);
++        var entries = new List<((long, int, int) Key, (int, string) Value)>();
++        if (reader.ReadLine() is not "system\tonid\ttsid\tsid\tname\tcarrier\tsource\tlocator\tnumber_source\tnumber_locator\tvalid_from\tvalid_until\tevidence") return new([]);
++        while (reader.ReadLine() is { } line)
++        {
++            var cols = line.Split('\t');
++            if (cols.Length != 13 || cols[0] != "ISDB-S" || !id.TryGetValue(cols[5], out var ifHz) ||
++                !int.TryParse(cols[1], NumberStyles.None, CultureInfo.InvariantCulture, out var onid) ||
++                !int.TryParse(cols[2], NumberStyles.None, CultureInfo.InvariantCulture, out var tsid) ||
++                !int.TryParse(cols[3], NumberStyles.None, CultureInfo.InvariantCulture, out var sid) || cols[4].Length == 0)
++                continue;
++            entries.Add(((ifHz, tsid, sid), (onid, cols[4])));
++        }
++        return new(entries.GroupBy(x => x.Key).ToDictionary(g => g.Key, g => g.Select(x => x.Value).Distinct().ToArray()));
++    }
++
++    internal string? NameFor(YuriChannel row)
++    {
++        if (row.HasName || !_labels.TryGetValue(row.TransportService, out var entries)) return null;
++        var matches = entries.Where(e => row.Onid is null || row.Onid == e.Onid).Take(2).ToArray();
++        return matches.Length == 1 ? matches[0].Name : null;
++    }
++}
+diff --git a/src/GrIsdbtEvalSwitch/YuriPlayback.cs b/src/GrIsdbtEvalSwitch/YuriPlayback.cs
+new file mode 100644
+--- /dev/null
++++ b/src/GrIsdbtEvalSwitch/YuriPlayback.cs
+@@ -0,0 +1,70 @@
++using System.Text.Json;
++using LibreYuriDTV.Runtime;
++
++namespace GrIsdbtEvalSwitch;
++
++internal sealed class YuriPlayback
++{
++    private readonly string _profile;
++    private readonly IReadOnlyDictionary<(long, int, int), int> _index;
++    internal string Request { get; }
++
++    internal static YuriChannel[] Catalogue(IEnumerable<YuriChannel> rows, bool allowNhk) => rows
++        .Where(row => row.Valid && (allowNhk || !row.Nhk))
++        .GroupBy(row => row.TransportService).Where(group => group.Count() == 1).Select(group => group.Single()).ToArray();
++
++    internal YuriPlayback(string stateRoot, string profile, YuriChannel[] rows, YuriChannel first, bool allowNhk)
++    {
++        _profile = profile;
++        _index = rows.Select((row, index) => (row.TransportService, index)).ToDictionary(x => x.TransportService, x => x.index);
++        if (!_index.ContainsKey(first.TransportService)) throw new InvalidDataException("The selected channel is not in this catalogue.");
++        var control = Path.Combine(stateRoot, "viewers", Guid.NewGuid().ToString("N"));
++        Directory.CreateDirectory(control);
++        Request = Path.Combine(control, "request.json");
++        File.WriteAllText(Request, JsonSerializer.Serialize(new
++        {
++            version = 1, allow_nhk = allowNhk, channels = rows,
++            start = new long[] { first.IfHz, first.Tsid, first.Sid }
++        }));
++    }
++
++    internal bool Contains(YuriChannel row) => _index.ContainsKey(row.TransportService);
++    private string InControl(string name) => Path.Combine(Path.GetDirectoryName(Request)!, name);
++
++    internal string? Failure()
++    {
++        try
++        {
++            using var data = JsonDocument.Parse(File.ReadAllText(InControl("result.json")));
++            return data.RootElement.GetProperty("failure").GetString() ?? data.RootElement.GetProperty("state").GetString();
++        }
++        catch (Exception e) when (e is IOException or JsonException) { return null; }
++    }
++
++    internal bool Ready() => BoundWindow().Window != IntPtr.Zero;
++
++    internal void Select(YuriChannel row)
++    {
++        if (!_index.TryGetValue(row.TransportService, out var index))
++            throw new InvalidOperationException("This channel was saved after TVTest opened. Reopen TVTest to load the updated list.");
++        var (window, pid) = BoundWindow();
++        if (window == IntPtr.Zero)
++            throw new InvalidOperationException("The TVTest window for this catalogue is not ready.");
++        if (!YuriTvTestIpc.SendOwnedChannel(window, pid, index, row.Sid, InControl("manual-selection"), retry: false))
++            throw new InvalidOperationException("The TVTest window did not accept the channel command.");
++    }
++
++    private (IntPtr Window, int Owner) BoundWindow()
++    {
++        try
++        {
++            using var ready = JsonDocument.Parse(File.ReadAllText(InControl("ready.json")));
++            var record = ready.RootElement;
++            int pid = record.GetProperty("pid").GetInt32();
++            return (YuriTvTestIpc.FindWindow(Path.Combine(_profile, "TVTest.exe"), pid,
++                record.GetProperty("started_utc_ticks").GetInt64()), pid);
++        }
++        catch (Exception e) when (e is IOException or InvalidOperationException or JsonException)
++        { return (IntPtr.Zero, 0); }
++    }
++}

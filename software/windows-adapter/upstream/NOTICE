@@ -1,0 +1,16 @@
+LibreYuriDTV
+Copyright (c) 2026 LibreYuriDTV contributors
+
+This source distribution includes interfaces, references, and patches for
+independent third-party projects. Those projects are not bundled as binaries.
+Their names and trademarks belong to their respective owners.
+
+The commercial terrestrial RF seed is adapted from tvstation-lod
+`channel_minpo.ttl`, Copyright 2023 yufiny, under CC BY-SA 4.0. The adapted
+TSV and derived regional hints remain under that license; attribution and
+change details are in `src/BonDriver_LibreSDR/OPEN_DATA_NOTICE.md`.
+
+Reception, recording, and conditional-access use must comply with applicable
+law, broadcaster terms, and the user's authorization. This project does not
+include decryption keys, card identifiers, or any method for bypassing access
+controls without an authorized card.
