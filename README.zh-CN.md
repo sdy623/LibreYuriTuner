@@ -6,6 +6,10 @@
 
 ![可编程逻辑接收链](tools/isdbs-b2/service/LibreYuriTuner-PL-en.png)
 
+**[下载英文 ReceiverLab · v0.1.0-rc.1](https://github.com/sdy623/LibreYuriTuner/releases/download/v0.1.0-rc.1/ReceiverLab-en-v0.1.0-rc.1.zip)**。完整解压后打开 `ReceiverLab-en.ipynb`，默认离线实验无需硬件或子模块。
+
+[按需获取基础模块](README.md#source-and-optional-submodules)：生成合成 IQ 用 `vendor/isdb-rs`，系统基座用 `vendor/PYNQ-LibreSDR`，r5 HDL 使用其嵌套的 `vendor/hdl`。GitHub 源码压缩包不含子模块内容。保留本项目带 START 复位修订的定点前端。
+
 ## 从仿真到接收
 
 - [FPGA 复现](fpga/README.md)：先运行 `python -B fpga/check.py`，再运行 `bash fpga/simulate.sh "$PWD/sim"`。可使用自生成的三路测试向量从 IQ 一直验到模拟 DDR。生成器需固定的 isdb-rs 源与 Rust 工具链；直接仿真随附的 6 份 RTL 和 90 份存储器文件不需要重新生成 HDL。

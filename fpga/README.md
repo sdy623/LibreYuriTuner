@@ -15,9 +15,13 @@ The script tests packet boundaries, stalls and aborts in the FIFO, then independ
 
 ## 2. Make the inputs yourself
 
-Use a disposable, separate source copy of [isdb-rs at 5ddbf99](https://github.com/a1678991/isdb-rs/tree/5ddbf99d1a5a191f7631b427b653cdbf2fb2f23c) and its locked Rust toolchain. Set ISDB_RS to its absolute path. No transmitter device, broadcast video or recording is used.
+Use a disposable, separate source copy of [isdb-rs at 5ddbf99](https://github.com/a1678991/isdb-rs/tree/5ddbf99d1a5a191f7631b427b653cdbf2fb2f23c) and its locked Rust toolchain. The commands below use the [pinned submodule](../README.md#source-and-optional-submodules). No transmitter device, broadcast video or recording is used.
 
 ```sh
+# With the [optional] vendor/isdb-rs submodule initialized, copy its pinned tree
+# to a new directory so the example does not modify the submodule.
+ISDB_RS="$(mktemp -d)"
+git -C vendor/isdb-rs archive HEAD | tar -x -C "$ISDB_RS"
 example="$ISDB_RS/crates/isdbs-phy/examples/bs1_sample.rs"
 test ! -e "$example" && cp fpga/tests/bs1_sample.rs "$example" || exit 1
 cargo build --manifest-path "$ISDB_RS/Cargo.toml" --locked --release --target-dir "$PWD/rust-target" -p isdbs-phy --example bs1_sample
@@ -51,7 +55,7 @@ python -B fpga/check.py analysis/isdbs-next/stable/radio
 
 ## 4. Optional Rev.5 integration
 
-Provide an independently prepared **r5** HDL tree with generated project includes and the board constraints used by Yuri, not another board’s XSA. See [pins](../LibreYuriTuner/dependencies.lock.json). The gitlink alone does not supply the generated board project. The staging script copies only the required r5 HDL into a fresh directory. With Vivado/Vitis 2022.2 and ADI prerequisites configured on Linux:
+Provide an independently prepared **r5** HDL tree with generated project includes and the board constraints used by Yuri, not another board’s XSA. The board sources are under `vendor/PYNQ-LibreSDR/vendor/hdl`; prepare the generated includes in a separate build directory. See [pins](../LibreYuriTuner/dependencies.lock.json). The gitlink alone does not supply the generated board project. The staging script copies only the required r5 HDL into a fresh directory. With Vivado/Vitis 2022.2 and ADI prerequisites configured on Linux:
 
 ```sh
 python3 -B fpga/stage_r5.py /path/to/prepared/r5/hdl ../r5-test

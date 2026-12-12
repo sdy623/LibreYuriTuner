@@ -1,0 +1,6 @@
+[submodule "vendor/PYNQ-LibreSDR"]
+	path = vendor/PYNQ-LibreSDR
+	url = https://github.com/sdy623/PYNQ-LibreSDR.git
+[submodule "vendor/isdb-rs"]
+	path = vendor/isdb-rs
+	url = https://github.com/a1678991/isdb-rs.git

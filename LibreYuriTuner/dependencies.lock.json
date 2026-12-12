@@ -7,12 +7,14 @@
     "hdl": {
       "path": "vendor/hdl",
       "commit": "c3ed3038d5b35158a2f0009c1538cdb7fe8a7014"
-    }
+    },
+    "path": "vendor/PYNQ-LibreSDR"
   },
   "reference": {
     "url": "https://github.com/a1678991/isdb-rs.git",
     "commit": "5ddbf99d1a5a191f7631b427b653cdbf2fb2f23c",
-    "frontend": "fpga/reference/isdb_fpga/frontend.py"
+    "frontend": "fpga/reference/isdb_fpga/frontend.py",
+    "path": "vendor/isdb-rs"
   },
   "rollback": {
     "profile": "B2b-CFO-03",

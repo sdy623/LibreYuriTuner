@@ -39,6 +39,7 @@ def collect(client_only=False, english=False):
     files["yurituner/_psi.py"] = SRC.parent / "tuner/psi.py"
     if english:
         docs = SRC.parents[2] / "LibreYuriTuner/docs"
+        files["LICENSE"] = docs.parents[1] / "LICENSE"
         for name in ("README.md", "LibreYuriTuner-PL-en.drawio", "LibreYuriTuner-PL-en.pdf"):
             files[name] = docs / name
     for src in files.values():

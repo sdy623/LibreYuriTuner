@@ -8,12 +8,30 @@
 
 [Diagram PDF](LibreYuriTuner/docs/LibreYuriTuner-PL-en.pdf) · [Editable draw.io](LibreYuriTuner/docs/LibreYuriTuner-PL-en.drawio)
 
+**[Download ReceiverLab in English · v0.1.0-rc.1](https://github.com/sdy623/LibreYuriTuner/releases/download/v0.1.0-rc.1/ReceiverLab-en-v0.1.0-rc.1.zip)** — extract the whole ZIP, open `ReceiverLab-en.ipynb` and run all cells with Python 3.10+, NumPy and Jupyter. The default lesson needs no hardware, submodules or recordings.
+
 ## Choose a starting point
 
 - **Explore the receiver without hardware.** Extract the entire ReceiverLab ZIP or build it below. Open the English or Chinese notebook in Jupyter. Section 0 compares BS 161 and CS110 161. A–E demonstrate discovery, selection and packet analysis. F decodes an original synthetic Japanese caption with FFmpeg and libaribcaption. For the [Windows playback bench](tools/isdbs-b2/service/MEDIA.md), provide your own authorized local content.
 - **Simulate the hardware.** [Run the RTL tests and generate a tri-mux IQ vector](fpga/README.md). The frozen six HDL files and 90 memories do not require Python HDL generation. Amaranth sources and a pinned regeneration path are included.
 - **Build a network receiver client.** Run the Linux mock below. It does not need a radio, card, pre-recorded TS or elevated permissions. See [API v1](tools/isdbs-b2/service/README.md).
 - **Connect hardware later.** Provide your own dish and LNB with a compatible BS-IF output. Use the actual oscillator and IF for your installation. The r5 base, operating system, matching handoff files and vendor tools are separate. This repository does not build a card image or install a service.
+
+## Source and optional submodules
+
+The checked-in RTL, memories, mock service and notebooks work without a recursive clone. For development, start with the exact release:
+
+```sh
+git clone --branch v0.1.0-rc.1 https://github.com/sdy623/LibreYuriTuner.git
+cd LibreYuriTuner
+# For the Rust IQ vector generator:
+git submodule update --init -- vendor/isdb-rs
+# For the optional platform and its pinned r5 HDL only:
+git submodule update --init -- vendor/PYNQ-LibreSDR
+git -C vendor/PYNQ-LibreSDR submodule update --init -- vendor/hdl
+```
+
+See [the pinned commits](LibreYuriTuner/dependencies.lock.json). The platform owns the OS and board HDL. The local frontend contains a START reset modification; do not replace it with the unmodified reference. GitHub source archives omit submodule contents. To regenerate the English kit, run `python -B tools/isdbs-b2/service/package_lab.py --english ReceiverLab-en-v0.1.0-rc.1.zip` with the packaging environment below.
 
 ## ReceiverLab and reference data
 
