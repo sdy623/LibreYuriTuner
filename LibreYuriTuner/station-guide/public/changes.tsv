@@ -1,0 +1,39 @@
+version	effective_jst	subject	before_value	after_value	evidence
+2026-12-12	2026-12-01T06:00:00+09:00	BS:255	日本映画専門チャンネル	時代劇専門チャンネル	mic23/section 2-(2), printed p.20, BS-21, TV cell 2 + ja112096408 HD:13,36; https://www.nihon-eiga.com/bscschange/
+2026-12-12	2026-12-01T06:00:00+09:00	CS2:292	時代劇専門チャンネル	日本映画専門チャンネル	mic25/section 2-(4), printed p.22, ND04, TV cell 3 + ja112096408 HD:13,36; https://www.nihon-eiga.com/bscschange/
+2026-12-12-bs		BS:141:TSID		16592	mkch:L42
+2026-12-12-bs		BS:142:TSID		16592	mkch:L43
+2026-12-12-bs		BS:143:TSID		16592	pen2025:TS7/service3 + pen2022:TS9/service3
+2026-12-12-bs		BS:151:TSID		16400	mkch:L30
+2026-12-12-bs		BS:152:TSID		16400	pen2025:TS1/service2 + pen2022:TS1/service2
+2026-12-12-bs		BS:153:TSID		16400	pen2025:TS1/service3 + pen2022:TS1/service3
+2026-12-12-bs		BS:161:TSID		16401	mkch:L31
+2026-12-12-bs		BS:162:TSID		16401	mkch:L32
+2026-12-12-bs		BS:163:TSID		16401	pen2025:TS2/service3 + pen2022:TS2/service3
+2026-12-12-bs		BS:171:TSID		16402	mkch:L33
+2026-12-12-bs		BS:172:TSID		16402	mkch:L34
+2026-12-12-bs		BS:173:TSID		16402	pen2025:TS3/service3 + pen2022:TS3/service3
+2026-12-12-bs		BS:181:TSID		16593	mkch:L44
+2026-12-12-bs		BS:182:TSID		16593	mkch:L45
+2026-12-12-bs		BS:183:TSID		16593	pen2025:TS8/service3 + pen2022:TS10/service3
+2026-12-12-bs		BS:191:TSID		16432	mkch:L35
+2026-12-12-bs		BS:192:TSID		17488	mkch:L38
+2026-12-12-bs		BS:193:TSID		17489	mkch:L39
+2026-12-12-bs		BS:200:TSID		18675	mkch:L52
+2026-12-12-bs		BS:201:TSID		16626	mkch:L51
+2026-12-12-bs		BS:211:TSID		16528	mkch:L40
+2026-12-12-bs		BS:222:TSID		16530	mkch:L41
+2026-12-12-bs		BS:231:TSID		18130	mkch:L46
+2026-12-12-bs		BS:232:TSID		18130	mkch:L47
+2026-12-12-bs		BS:234:TSID		18258	mkch:L59
+2026-12-12-bs		BS:236:TSID		17969	mkch:L36
+2026-12-12-bs		BS:242:TSID		18225	mkch:L54
+2026-12-12-bs		BS:243:TSID		18226	mkch:L55
+2026-12-12-bs		BS:244:TSID		18227	mkch:L56
+2026-12-12-bs		BS:245:TSID		18224	mkch:L53
+2026-12-12-bs		BS:251:TSID		17970	mkch:L37
+2026-12-12-bs		BS:252:TSID		18256	mkch:L57
+2026-12-12-bs		BS:255:TSID		18257	mkch:L58
+2026-12-12-bs		BS:256:TSID		18288	mkch:L60
+2026-12-12-bs		BS:260:TSID		18803	mkch:L62
+2026-12-12-bs		BS:265:TSID		18801	mkch:L61

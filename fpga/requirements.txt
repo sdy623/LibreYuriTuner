@@ -1,0 +1,2 @@
+amaranth==0.5.10
+yowasp-yosys==0.70.0.0.post1259

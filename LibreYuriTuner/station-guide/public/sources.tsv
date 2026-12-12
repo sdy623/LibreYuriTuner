@@ -1,0 +1,20 @@
+id	title	url	retrieved	license	terms
+ja111556979	BS日テレ	https://ja.wikipedia.org/w/index.php?oldid=111556979	2026-12-12T03:51:52+00:00	CC-BY-SA-4.0	https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+ja111619618	日本BS放送	https://ja.wikipedia.org/w/index.php?oldid=111619618	2026-12-12T03:52:00+00:00	CC-BY-SA-4.0	https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+ja111722897	BS-TBS	https://ja.wikipedia.org/w/index.php?oldid=111722897	2026-12-12T03:51:55+00:00	CC-BY-SA-4.0	https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+ja111934441	BS朝日	https://ja.wikipedia.org/w/index.php?oldid=111934441	2026-12-12T03:51:54+00:00	CC-BY-SA-4.0	https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+ja111986961	ワールド・ハイビジョン・チャンネル	https://ja.wikipedia.org/w/index.php?oldid=111986961	2026-12-12T03:52:01+00:00	CC-BY-SA-4.0	https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+ja112028842	JCOM_BS	https://ja.wikipedia.org/w/index.php?oldid=112028842	2026-12-12T03:52:03+00:00	CC-BY-SA-4.0	https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+ja112052177	BSテレビ東京	https://ja.wikipedia.org/w/index.php?oldid=112052177	2026-12-12T03:51:56+00:00	CC-BY-SA-4.0	https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+ja112063440	放送大学	https://ja.wikipedia.org/w/index.php?oldid=112063440	2026-12-12T03:51:58+00:00	CC-BY-SA-4.0	https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+ja112071595	BSよしもと	https://ja.wikipedia.org/w/index.php?oldid=112071595	2026-12-12T03:52:04+00:00	CC-BY-SA-4.0	https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+ja112096408	スカパー!_(東経110度BS・CSデジタル放送)	https://ja.wikipedia.org/w/index.php?oldid=112096408	2026-12-12T03:51:51+00:00	CC-BY-SA-4.0	https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+ja112110610	BSフジ	https://ja.wikipedia.org/w/index.php?oldid=112110610	2026-12-12T03:51:57+00:00	CC-BY-SA-4.0	https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+ja112111077	BS10	https://ja.wikipedia.org/w/index.php?oldid=112111077	2026-12-12T03:52:02+00:00	CC-BY-SA-4.0	https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+lo	isdb-rs docs/receiving.md	https://raw.githubusercontent.com/a1678991/isdb-rs/5ddbf99d1a5a191f7631b427b653cdbf2fb2f23c/docs/receiving.md	2026-12-12T03:52:06+00:00	Apache-2.0	https://www.apache.org/licenses/LICENSE-2.0
+mic23	総務省 衛星放送の現状 2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=23	2026-12-12T12:48:26.7028356+09:00	PDL-1.0	https://www.digital.go.jp/resources/open_data/public_data_license_v1.0
+mic25	総務省 衛星放送の現状 2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=25	2026-12-12T12:48:26.7028356+09:00	PDL-1.0	https://www.digital.go.jp/resources/open_data/public_data_license_v1.0
+mkch	kaikoma-soft / mkChConvTable DVB 2026-12-01 18:10:26 JST	https://raw.githubusercontent.com/kaikoma-soft/mkChConvTable/eae6a167f3511cce92a9fddf1e424d64793f597e/Output/ch_conv_table_dvb.h	2026-12-12T04:23:34+00:00	Apache-2.0	https://raw.githubusercontent.com/kaikoma-soft/mkChConvTable/eae6a167f3511cce92a9fddf1e424d64793f597e/LICENSE
+pen2022	BSトラポンデータ作成WEB SDT 2022-03-10	https://codepen.io/ppsrbn/pen/KKZPapG	2026-12-12T13:20+09:00	MIT	https://blog.codepen.io/documentation/licensing/
+pen2025	BSトラポンデータ作成WEB SDT 2025-03-01	https://codepen.io/dygafsct-the-sasster/pen/ExqNpbp	2026-12-12T13:20+09:00	MIT	https://blog.codepen.io/documentation/licensing/
+tmcc	isdb-rs VERIFICATION.md	https://raw.githubusercontent.com/a1678991/isdb-rs/5ddbf99d1a5a191f7631b427b653cdbf2fb2f23c/VERIFICATION.md	2026-12-12T03:52:06+00:00	Apache-2.0	https://www.apache.org/licenses/LICENSE-2.0

@@ -1,0 +1,21 @@
+* text=auto eol=lf
+*.png binary
+# Reviewed inputs, license files and generated tables are byte-sensitive.
+LibreYuriTuner/station-guide/sources/** -text
+LibreYuriTuner/station-guide/public/** -text
+*.db binary
+*.pdf binary
+*.drawio -text
+tools/isdbs-b2/service/yurituner/player/hls.light.min.js -text
+tools/isdbs-b2/service/yurituner/player/hls.LICENSE -text
+tools/isdbs-b2/service/yurituner/player/LICENSE.APACHE -text
+
+# Empty trailing TSV columns are fields. The bilingual guide uses Markdown hard breaks.
+LibreYuriTuner/station-guide/public/bs_bindings.tsv whitespace=-blank-at-eol
+tools/isdbs-b2/service/TRANSPORT.md whitespace=-blank-at-eol
+
+# Preserve reviewed generator sources and the Rust example verbatim.
+fpga/tests/bs1_sample.rs -text whitespace=cr-at-eol
+tools/isdbs-lab/acquire.py -text whitespace=cr-at-eol
+tools/isdbs-lab/compact/fast_metric.py -text whitespace=cr-at-eol
+tools/isdbs-lab/compact/weak_acquire.py -text whitespace=cr-at-eol

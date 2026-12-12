@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ReceiverLab · TV</title>
+  <link rel="stylesheet" href="player.css">
+  <script src="hls.light.min.js" defer></script>
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 13h4l3-9 6 18 3-9h6"/></svg>
+      <strong>ReceiverLab</strong><span id="source"></span><span class="pill" id="state">…</span>
+    </header>
+    <section>
+      <div class="screen">
+        <video controls muted playsinline autoplay></video>
+        <div id="wait" role="status">HLS ···</div>
+      </div>
+      <aside>
+        <div class="over" id="channel"></div>
+        <div class="measure"><b id="rate">—</b> Mb/s</div>
+        <div class="sub" id="meter"></div>
+        <svg viewBox="0 0 240 45" preserveAspectRatio="none" aria-hidden="true" id="chart"><path id="area"/><path id="line"/></svg>
+        <div id="summary"></div>
+      </aside>
+    </section>
+    <nav aria-label="Telemetry">
+      <button id="stream" aria-pressed="true"></button>
+      <button id="hardware" aria-pressed="false"></button>
+      <button id="playback" aria-pressed="false"></button>
+    </nav>
+    <div id="metrics"></div>
+    <footer id="hint"></footer>
+  </main>
+</body>
+</html>

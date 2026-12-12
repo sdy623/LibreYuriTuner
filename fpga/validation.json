@@ -1,0 +1,91 @@
+{
+  "profile": "B2b-CFO-03",
+  "device": "xc7z020clg400-2",
+  "historical_implementation": {
+    "vivado": "2022.2",
+    "lut": 45492,
+    "ff": 39267,
+    "bram36_equivalent": 90,
+    "dsp": 168,
+    "setup_slack_ns": 0.292,
+    "hold_slack_ns": 0.059,
+    "rx_clock_mhz": 80,
+    "rx_setup_slack_ns": 0.492,
+    "inherited_cdc_warnings": 134,
+    "external_io_delays_complete": false
+  },
+  "replay": [
+    {
+      "input": "synthetic",
+      "samples": 3155070,
+      "output_packets": 1920,
+      "startup_prefix_per_id": 128,
+      "sequence_gaps": 0,
+      "counters": {
+        "epoch": 1,
+        "flags": 3,
+        "adc_losses": 4,
+        "errors": 0,
+        "tmcc_errors": 0,
+        "rs_bad": 0,
+        "packets_or_tmcc": 1920,
+        "head": 1920,
+        "tail": 1920,
+        "dropped": 0,
+        "malformed": 0,
+        "peak": 1,
+        "level": 0,
+        "accepted": 1920,
+        "filtered": 0,
+        "ts_drops": 0,
+        "ts_errors": 0,
+        "rx_overruns": 0,
+        "adc_restarts": 1,
+        "cycles": 7000437,
+        "generation": 1
+      },
+      "simulated_axi": {
+        "bursts": 7680,
+        "words": 94080,
+        "aw_stalls": 2529,
+        "w_stalls": 23635
+      }
+    },
+    {
+      "input": "private recording",
+      "samples": 4000000,
+      "output_packets": 2688,
+      "startup_prefix_per_id": 128,
+      "sequence_gaps": 0,
+      "counters": {
+        "epoch": 1,
+        "flags": 3,
+        "adc_losses": 4,
+        "errors": 1,
+        "tmcc_errors": 0,
+        "rs_bad": 0,
+        "packets_or_tmcc": 2688,
+        "head": 2688,
+        "tail": 2688,
+        "dropped": 0,
+        "malformed": 0,
+        "peak": 1,
+        "level": 0,
+        "accepted": 2688,
+        "filtered": 0,
+        "ts_drops": 0,
+        "ts_errors": 0,
+        "rx_overruns": 0,
+        "adc_restarts": 1,
+        "cycles": 9000540,
+        "generation": 1
+      },
+      "simulated_axi": {
+        "bursts": 10752,
+        "words": 131712,
+        "aw_stalls": 3594,
+        "w_stalls": 33067
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+*.mem -text
+*.v -text
+*.sv -text
+# Yosys terminates escaped identifiers with spaces.
+top-s/radio.v whitespace=-blank-at-eol

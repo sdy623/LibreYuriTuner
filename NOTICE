@@ -1,0 +1,19 @@
+LibreYuriTuner Preview — receiver source only
+
+The parent integration project's BSD-3-Clause license in LICENSE applies to
+original integration work. See NOTICE.platform for the parent project scope.
+It does not relicense upstream code, reference data or third-party assets.
+
+The fixed-point frontend in fpga/reference/isdb_fpga/frontend.py is adapted
+from a1678991/isdb-rs (5ddbf99d1a5a191f7631b427b653cdbf2fb2f23c).
+Changes: flush on START; compact/fast_front.py specializes the feedback path.
+The generated fpga/top-s/radio.v includes this derived logic. Source-location
+attributes were made relative. See fpga/LICENSE.isdb-rs and fpga/NOTICE.isdb-rs.
+Related receiver models and test vectors use this reference.
+
+Station and carrier data: retain LibreYuriTuner/station-guide/public/NOTICE.md
+and the adjacent source records, data terms and license copies. The adapted
+compilation is under CC BY-SA 4.0. Player: bundled hls.js light distribution
+under tools/isdbs-b2/service/yurituner/player with hls.LICENSE and LICENSE.APACHE.
+No third-party board tree, BonDriver SDK, vendor tools, TV recordings, private
+schedules, keys, card middleware binaries or boot images are included.

@@ -1,0 +1,32 @@
+{
+  "name": "LibreYuriTuner",
+  "platform": {
+    "url": "https://github.com/sdy623/PYNQ-LibreSDR.git",
+    "commit": "170d4c19b8dbc99a244d54b75bad7790942c894d",
+    "baseline_rc1": "f00d8fbd5aafd62e70741ff52f785f54ceb4adb3",
+    "hdl": {
+      "path": "vendor/hdl",
+      "commit": "c3ed3038d5b35158a2f0009c1538cdb7fe8a7014"
+    }
+  },
+  "reference": {
+    "url": "https://github.com/a1678991/isdb-rs.git",
+    "commit": "5ddbf99d1a5a191f7631b427b653cdbf2fb2f23c",
+    "frontend": "fpga/reference/isdb_fpga/frontend.py"
+  },
+  "rollback": {
+    "profile": "B2b-CFO-03",
+    "scope": "local-only",
+    "branch": "isdbs-b2-yuri",
+    "commit": "aead719229331d287b4c5f94d01dda644ed263ba",
+    "rtl": "integrations/isdbs-b2/first-live-tv/b2b-cfo-03",
+    "bindings": "integrations/isdbs-b2/first-picture"
+  },
+  "rtl": {
+    "top": "isdb_pynq",
+    "sources": "fpga/top-s/sources.f",
+    "IS_S": 1,
+    "ENABLE_AUTO_CFO": 1,
+    "STREAM_VERSION": 2
+  }
+}

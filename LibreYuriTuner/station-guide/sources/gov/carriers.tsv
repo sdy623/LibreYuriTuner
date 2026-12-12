@@ -1,0 +1,22 @@
+system	band	carrier	orbital_east_deg	polarization	rf_hz	lnb_lo_hz	if_hz	as_of	source_url	source_locator
+ISDB-S	BS	BS-01	110	RHCP	11727480000	10678000000	1049480000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=23	section 2-(2), printed p.20, BS-01
+ISDB-S	BS	BS-03	110	RHCP	11765840000	10678000000	1087840000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=23	section 2-(2), printed p.20, BS-03
+ISDB-S	BS	BS-05	110	RHCP	11804200000	10678000000	1126200000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=23	section 2-(2), printed p.20, BS-05
+ISDB-S	BS	BS-09	110	RHCP	11880920000	10678000000	1202920000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=23	section 2-(2), printed p.20, BS-09
+ISDB-S	BS	BS-13	110	RHCP	11957640000	10678000000	1279640000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=23	section 2-(2), printed p.20, BS-13
+ISDB-S	BS	BS-15	110	RHCP	11996000000	10678000000	1318000000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=23	section 2-(2), printed p.20, BS-15
+ISDB-S	BS	BS-19	110	RHCP	12072720000	10678000000	1394720000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=23	section 2-(2), printed p.20, BS-19
+ISDB-S	BS	BS-21	110	RHCP	12111080000	10678000000	1433080000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=23	section 2-(2), printed p.20, BS-21
+ISDB-S	BS	BS-23	110	RHCP	12149440000	10678000000	1471440000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=23	section 2-(2), printed p.20, BS-23
+ISDB-S	CS110	ND02	110	RHCP	12291000000	10678000000	1613000000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=25	section 2-(4), printed p.22, ND02
+ISDB-S	CS110	ND04	110	RHCP	12331000000	10678000000	1653000000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=25	section 2-(4), printed p.22, ND04
+ISDB-S	CS110	ND06	110	RHCP	12371000000	10678000000	1693000000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=25	section 2-(4), printed p.22, ND06
+ISDB-S	CS110	ND08	110	RHCP	12411000000	10678000000	1733000000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=25	section 2-(4), printed p.22, ND08
+ISDB-S	CS110	ND10	110	RHCP	12451000000	10678000000	1773000000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=25	section 2-(4), printed p.22, ND10
+ISDB-S	CS110	ND12	110	RHCP	12491000000	10678000000	1813000000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=25	section 2-(4), printed p.22, ND12
+ISDB-S	CS110	ND14	110	RHCP	12531000000	10678000000	1853000000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=25	section 2-(4), printed p.22, ND14
+ISDB-S	CS110	ND16	110	RHCP	12571000000	10678000000	1893000000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=25	section 2-(4), printed p.22, ND16
+ISDB-S	CS110	ND18	110	RHCP	12611000000	10678000000	1933000000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=25	section 2-(4), printed p.22, ND18
+ISDB-S	CS110	ND20	110	RHCP	12651000000	10678000000	1973000000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=25	section 2-(4), printed p.22, ND20
+ISDB-S	CS110	ND22	110	RHCP	12691000000	10678000000	2013000000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=25	section 2-(4), printed p.22, ND22
+ISDB-S	CS110	ND24	110	RHCP	12731000000	10678000000	2053000000	2026-12-01	https://www.soumu.go.jp/main_content/001104019.pdf#page=25	section 2-(4), printed p.22, ND24

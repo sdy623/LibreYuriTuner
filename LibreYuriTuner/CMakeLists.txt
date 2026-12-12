@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.20)
+project(LibreYuriTuner LANGUAGES CXX)
+# One implementation per component. Hardware builds remain separate and explicit.
+set(service "${CMAKE_CURRENT_LIST_DIR}/../tools/isdbs-b2/service")
+if(WIN32)
+    add_subdirectory("${service}/windows" bon)
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    add_executable(yuritunerd "${service}/receiver.cpp")
+    target_compile_features(yuritunerd PRIVATE cxx_std_17)
+    target_compile_options(yuritunerd PRIVATE -Wall -Wextra -Wpedantic)
+else()
+    message(FATAL_ERROR "Use Linux for yuritunerd or Windows x64 for BonDriver")
+endif()

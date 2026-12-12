@@ -1,0 +1,9 @@
+private/
+local/
+__pycache__/
+*.sqlite-*
+*.db-*
+epg.db
+*.ts
+*.log
+.candidate*/
