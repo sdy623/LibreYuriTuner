@@ -1,4 +1,4 @@
-"""Check the B2b file list, ROM closure and optionally the generated radio."""
+"""Check the Monitor-02 file list, ROM closure and optionally the generated radio."""
 from pathlib import Path
 import re
 import subprocess
@@ -13,7 +13,7 @@ def logic(p):
 
 def verify():
     names=(rtl/"sources.f").read_text().splitlines()
-    if len(names)!=6 or set(names)!={p.name for p in rtl.glob("*.*v")}:
+    if len(names)!=7 or set(names)!={p.name for p in rtl.glob("*.*v")}:
         raise ValueError("Unexpected RTL inventory")
     used=set()
     for name in names:
@@ -25,13 +25,19 @@ def verify():
         for name in sorted(used):
             if name.startswith("b2cfo_") and (Path(folder)/name).read_bytes()!=(rtl/name).read_bytes():
                 raise ValueError(name)
-    print("6 HDL inputs, 90 referenced memories, four regenerated CFO ROMs OK")
+    print("7 HDL inputs, 90 referenced memories, four regenerated CFO ROMs OK")
     if len(sys.argv)==2:
         gen=Path(sys.argv[1])
         for name in sorted(used):
             if name.startswith("radio-") and (gen/name).read_bytes()!=(rtl/name).read_bytes():
                 raise ValueError(name)
-        if logic(gen/"radio.v")!=logic(rtl/"radio.v"):
+        from monitor import lift
+        with tempfile.TemporaryDirectory() as tmp:
+            candidate=Path(tmp)/"radio.v"
+            candidate.write_bytes((gen/"radio.v").read_bytes())
+            lift(candidate)
+            rebuilt=logic(candidate)
+        if rebuilt!=logic(rtl/"radio.v"):
             raise ValueError("radio logic mismatch; use the documented versions and PYTHONHASHSEED=0")
         print("86 regenerated radio memories and RTL match (source location attributes excluded)")
 

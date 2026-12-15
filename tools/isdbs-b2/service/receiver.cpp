@@ -1,4 +1,5 @@
 #include "mux.hpp"
+#include "symbols.hpp"
 #include <chrono>
 #include <csignal>
 #include <cerrno>
@@ -26,12 +27,14 @@ int check(int n,const char* err) {
 }
 struct Options {
     string python="/usr/bin/python3", worker, stations;
-    bool hardware=false, nhk=false;
+    bool hardware=false, nhk=false, fast=false, symbols=false;
     int port=21520, dwell=1800;
     Options(int argc,char**argv) {
         for(int i=1;i<argc;i++) {
             string flag=argv[i];
             if(flag=="--nhk-opt-in") {nhk=true;continue;}
+            if(flag=="--fast-switch") {fast=true;continue;}
+            if(flag=="--symbols") {symbols=true;continue;}
             if(++i==argc) throw std::invalid_argument("missing argument");
             string v=argv[i];
             if(flag=="--port") port=number(v,65535);
@@ -59,7 +62,7 @@ struct Child {
         if(!pid) {
             if(dup2(to[0],0)<0 || dup2(from[1],1)<0) _exit(126);
             execl(opt.python.c_str(),opt.python.c_str(),"-I","-B",opt.worker.c_str(),
-                  opt.hardware?"--hardware":nullptr,(char*)nullptr);
+                  opt.hardware?"--hardware":nullptr,opt.symbols?"--symbols":nullptr,(char*)nullptr);
             _exit(127);
         }
         close(to[0]); close(from[1]); cmd=to[1]; input=from[0];
@@ -98,6 +101,23 @@ constexpr size_t backlog=4*1024*1024;
 enum Phase {Idle, Starting, Discover, Playing, Stopping};
 const char *phases[]={"idle","starting","acquiring","playing","stopping"};
 
+// Times are offsets on the daemon's monotonic clock. They say nothing
+// about Windows presentation or A/V decode. Keep the last attempt on STOP.
+struct SwitchTrace {
+    u64 begin=0, ack=0, locked=0, packet=0, pat=0, ready=0, sent=0, skipped=0;
+    unsigned old_ts=0, epoch=0;
+    bool requested=false, hot=false;
+    string json(unsigned target) const {
+        auto elapsed=[&](u64 t){return t ? to_string(t-begin) : "null";};
+        string path=hot ? (old_ts==target ? "sid" : "tsid") :
+                    requested && ack ? "reacquire" : "tune";
+        return "{\"path\":"+quote(path)+",\"worker_ack_ms\":"+elapsed(ack)+
+               ",\"lock_observed_ms\":"+elapsed(locked)+",\"first_ts_ms\":"+elapsed(packet)+
+               ",\"pat_ms\":"+elapsed(pat)+",\"pmt_ready_ms\":"+elapsed(ready)+
+               ",\"first_send_ms\":"+elapsed(sent)+",\"old_prefix_packets\":"+to_string(skipped)+"}";
+    }
+};
+
 struct Receiver {
     const Options opt;
     Stations stations;
@@ -115,12 +135,14 @@ struct Receiver {
     size_t index=0;
     unsigned sid=0,tsid=0;
     u32 session=0;
+    SwitchTrace sw;
     u64 actual=0,deadline=0,last_packet=0,queued_peak=0;
     u64 bytes_out=0,slow=0;
     u64 bytes_total=0, slow_total=0, drained_records=0;
     u64 discarded_stop=0, discarded_peer=0, discarded_slow=0, expired_preroll=0;
     TransportCounts previous;
     Bank bank;
+    Symbols symbols;
     std::map<unsigned,Mux> mux;
     Network net;
     std::map<std::pair<u64,int>,int> known;
@@ -188,9 +210,11 @@ struct Receiver {
         }
         close(fd); clients.erase(fd);
     }
-    void start() {
+    void start(bool reuse=false, unsigned old_ts=0) {
         retire_stream(); phase=Starting; tuning=true; deadline=ms()+20000;
-        child.send_cmd("TUNE "+to_string(hz())+" "+to_string(tsid)+"\n");
+        sw={}; sw.begin=ms(); sw.old_ts=old_ts; sw.epoch=bank.raw[Epoch]; sw.requested=reuse;
+        string args=to_string(hz())+" "+to_string(tsid);
+        child.send_cmd(reuse ? "SWITCH "+args+" "+to_string(sw.epoch)+"\n" : "TUNE "+args+"\n");
     }
     int onid(unsigned id) const {
         auto a=net.onids.find(id);
@@ -262,14 +286,23 @@ struct Receiver {
             finish("{\"ok\":true,\"channels\":["+channels+"],\"attempts\":["+attempts+"]}");
         }
     }
-    string status() const {
+    string status(bool observe=false) const {
         bool active=phase==Discover || phase==Playing;
         auto all=previous;
         for(const auto& entry:mux) all.add(entry.second);
         std::ostringstream out;
-        out<<"{\"ok\":true,\"version\":1,\"project\":\"LibreYuriTuner\",\"daemon\":\"yuritunerd\",\"backend\":\""<<(opt.hardware?"b2":"mock")
+        out<<"{";
+        if(observe) {
+            auto now=ms();
+            bool fresh=phase==Playing && bank.locked() && now-bank.last_ms<500 &&
+                       now-last_packet<500 && symbols.at && now-symbols.at<500 && symbols.epoch==bank.raw[Epoch];
+            out<<"\"symbols\":"<<(fresh?symbols.json:"null")<<",\"symbol_age_ms\":"
+               <<(fresh?to_string(now-symbols.at):"null")<<",";
+        }
+        out<<"\"ok\":true,\"version\":1,\"project\":\"LibreYuriTuner\",\"daemon\":\"yuritunerd\",\"backend\":\""<<(opt.hardware?"b2":"mock")
            <<"\",\"state\":\""<<phases[phase]<<"\",\"reason\":"<<quote(reason)
            <<",\"session\":"<<(phase==Playing?session:0)<<",\"scanning\":"<<(scanning?"true":"false")
+           <<",\"switch\":"<<(sw.begin && !scanning && tsid ? sw.json(tsid) : "null")
            <<",\"requested_if_hz\":"<<hz()<<",\"actual_if_hz\":"<<(active?to_string(actual):"null")
            <<",\"tsid\":"<<tsid<<",\"sid\":"<<sid<<",\"locked\":"<<(active&&bank.locked()?"true":"false")
            <<",\"signal_kind\":\"iio_rssi_db\",\"signal_db\":"<<(active?bank.rssi:"null")
@@ -296,6 +329,7 @@ struct Receiver {
         auto w=fields(line);
         if(w.empty()) return reply(fd,error("invalid_command"));
         if(w[0]=="STATUS" && w.size()==1) return reply(fd,status());
+        if(w[0]=="OBSERVE" && w.size()==1) return reply(fd,status(true));
         if(w[0]=="LIST" && w.size()==1)
             return reply(fd,"{\"ok\":true,\"channels\":["+catalog+"]}");
         if(w[0]=="STREAM" && w.size()==2) {
@@ -325,9 +359,13 @@ struct Receiver {
                 if(std::find(next.begin(),next.end(),f)==next.end()) next.push_back(f);
             }
         } else return reply(fd,error("invalid_command"));
+        // The worker rechecks the actual RF path, lock, filter and DMA ownership.
+        const bool reuse=opt.fast && phase==Playing && owner==fd && tid && tsid &&
+            next.front()==hz() && bank.locked() && ms()-bank.last_ms<500 && ms()-last_packet<500;
+        const unsigned old_ts=tsid;
         owner=fd; plan=std::move(next);index=0; scanning=!tid;
         tsid=tid;sid=svc; channels.clear(); attempts.clear();reason.clear();
-        start();
+        start(reuse,old_ts);
     }
 
     void write_ts(std::string_view bytes) {
@@ -355,7 +393,12 @@ struct Receiver {
             unsigned id=tag&65535;
             if(!id || (tag>>23) || p[0]!=0x47) throw std::runtime_error("invalid TSR2");
             if(!collecting) {++drained_records; continue;} // old tail, never feed new PSI or CC
-            if(tsid && id!=tsid) return fail("wrong_tsid");
+            if(tsid && id!=tsid) {
+                if(sw.hot && !sw.packet && id==sw.old_ts) {
+                    ++drained_records; ++sw.skipped; continue;
+                }
+                return fail("wrong_tsid");
+            }
             u32 seq=le(p+192);
             if(has_seq) {
                 if(last_seq==seq) ++seq_dup;
@@ -368,6 +411,8 @@ struct Receiver {
             m.packet(p,tag,net);
             if(!scanning) {
                 if(m.mismatched) return fail("pat_tsid_mismatch");
+                if(!sw.packet) sw.packet=ms();
+                if(!sw.pat && !m.pat.empty()) sw.pat=ms();
                 payload.append(reinterpret_cast<const char*>(p),188);
             }
         }
@@ -376,6 +421,11 @@ struct Receiver {
     }
     void frame(char kind,const byte* b,size_t n) {
         if(kind=='D') {data(b,n); return;}
+        if(kind=='Y') {
+            if(opt.symbols && phase==Playing && bank.locked())
+                symbols.ingest(b,n,ms(),bank.raw[Epoch]);
+            return;
+        }
         string body(reinterpret_cast<const char*>(b),n);
         if(kind=='S') {
             if(!started) return;
@@ -385,7 +435,12 @@ struct Receiver {
                 return fail("epoch_changed");
             }
             bank.update(body,ms());
-            if(phase==Discover && bank.locked()) seen_lock=true;
+            if(phase==Discover && sw.hot && (bank.raw[Epoch]!=sw.epoch || !bank.locked()))
+                return fail("switch_lock_changed");
+            if(phase==Discover && bank.locked()) {
+                seen_lock=true;
+                if(!sw.locked) sw.locked=ms();
+            }
             if(phase==Playing && !bank.locked()) fail("lost_lock");
         } else if(kind=='F') {
             if(started) {bank.drained(body);drained=true;}
@@ -399,12 +454,18 @@ struct Receiver {
             }
             tuning=false;
             idle(phase==Playing ? "" : error(reason));
-        } else if(kind=='A' && n) {
+        } else if((kind=='A' || kind=='H') && n) {
             tuning=false;
             if(phase!=Starting && phase!=Stopping) throw std::runtime_error("unexpected start ACK");
-            if(started && !drained) throw std::runtime_error("missing retune drain");
+            sw.hot=kind=='H'; sw.ack=ms();
+            if(sw.hot) {
+                if(!sw.requested || !started || drained) throw std::runtime_error("unexpected hot ACK");
+            } else {
+                if(started && !drained) throw std::runtime_error("missing retune drain");
+                bank.begin();
+            }
             actual=number(body,6000000100ULL);
-            bank.begin(); started=true; seen_lock=false; drained=false;
+            started=true; seen_lock=false; drained=false;
             has_seq=false; seq_skip=seq_dup=0;
             for(const auto& entry:mux) previous.add(entry.second);
             mux.clear();net.onids.clear();bytes_out=0;queued_peak=0;slow=0;
@@ -437,8 +498,11 @@ struct Receiver {
         auto now=ms();
         if(phase==Starting && now>=deadline) fail("tune_timeout");
         else if(phase==Discover) {
-            if(!scanning && bank.locked() && mux.count(tsid) && mux.at(tsid).services.count(sid)) {
+            if(!scanning && seen_lock && bank.locked() && now-bank.last_ms<2000 &&
+                    mux.count(tsid) && mux.at(tsid).services.count(sid)) {
                 phase=Playing;
+                symbols.reset();
+                sw.ready=now;
                 if(++session==0) ++session;
                 reply(owner,"{\"ok\":true,\"session\":"+to_string(session)+","+station(tsid,sid)+"}");
             } else if(now>=deadline) {
@@ -476,6 +540,7 @@ struct Receiver {
             if(n<=0) return disconnect(fd);
             if(c.binary) {
                 size_t skip=std::min<size_t>(c.header_left,n);
+                if(!sw.sent && size_t(n)>skip) sw.sent=ms();
                 c.header_left-=skip;
                 bytes_out+=size_t(n)-skip;
                 bytes_total+=size_t(n)-skip;

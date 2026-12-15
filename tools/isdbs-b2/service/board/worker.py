@@ -91,11 +91,102 @@ def measurement(radio, path):
     return "nan"
 
 
+class SymbolBank:
+    """Only for the paired SYM1 image. Slice reads between DDR drains."""
+    def __init__(self, rx):
+        self.rx = rx
+        if rx._read(0x300) != 0x53594d31:
+            raise RuntimeError("SYM1 monitor image required")
+        self.cancel()
+
+    def cancel(self):
+        self.rx._mmio.write(0x304, 2)
+        self.words = None
+
+    def arm(self, epoch):
+        self.cancel()
+        self.epoch = epoch
+        self.words = []
+        self.rx._mmio.write(0x304, 1)
+
+    def step(self):
+        if self.words is None:
+            return None
+        rx = self.rx
+        state = rx._read(0x304)
+        if state == 1:
+            return None
+        if state != 2 or rx._read(0x314) != self.epoch:
+            self.cancel()
+            return None
+        start = len(self.words)
+        for i in range(start, start + 64):
+            rx._mmio.write(0x308, i)
+            self.words.append(rx._read(0x30c))
+            if i == 0:
+                self.first = rx._read(0x310)
+        if len(self.words) < 1024:
+            return None
+        last = rx._read(0x310)
+        result = None
+        if (rx._read(0x304) == 2 and rx._read(0x314) == self.epoch
+                and rx._read(0x60) == self.epoch and rx._read(0x14) & 3 == 3):
+            result = struct.pack("<1027I", self.epoch, self.first, last, *self.words)
+        self.cancel()
+        return result
+
+
 class Hardware:
     def __init__(self, emit, factory=hardware):
         self.emit, self.factory = emit, factory
         self.board = self.frequency = None
         self.running = False
+        self.prefix = None
+        self.symbols = None
+
+    @staticmethod
+    def rf_key(actual):
+        # Instantaneous gain is not part of an AGC configuration.
+        return tuple(actual[k] for k in ("if_hz", "rf_port", "sample_rate_hz",
+                     "adc_sample_rate_hz", "bandwidth_hz", "gain_mode")) + (
+                     actual["gain_db"] if actual["gain_mode"] == "manual" else None,)
+
+    def switch(self, hz, tsid, epoch):
+        """Return None to perform a normal stop/tune. Never reuse a scan."""
+        if not self.running or not tsid or not self.tsid or hz != self.frequency:
+            return None
+        rx, radio = self.board.rx, self.board.radio
+        radio._idle()
+        actual = radio._readback()
+        if self.rf_key(actual) != self.rf:
+            self.frequency = None  # force full RF configuration on fallback
+            return None
+        with rx._guard:
+            rx._check_consumer(rx._epoch, rx._tail)
+            snap = rx.debug_snapshot()
+            if (snap["flags"] & 3 != 3 or snap["epoch"] != epoch or
+                    rx._read(0x204) & 5 != 1 or rx._read(0x6c) != (0x10000 | self.tsid)):
+                return None
+            if self.symbols:
+                self.symbols.cancel()
+            if tsid == self.tsid:
+                # Same tag: forward the already committed prefix before H so
+                # the daemon still classifies it as old, including stale PSI.
+                # Snapshot once, not a potentially infinite "drain until empty".
+                pending = (rx._read(0x48) - rx._tail) & MASK
+                while pending > 0:
+                    before = rx._tail
+                    if not self.step():
+                        raise RuntimeError("committed prefix disappeared")
+                    pending -= (rx._tail - before) & MASK
+            else:
+                rx.select_tsid(tsid)
+                if rx._read(0x6c) != (0x10000 | tsid):
+                    raise RuntimeError("live TS filter readback mismatch")
+                # Already committed records keep the old tag. Only a contiguous
+                # prefix may cross this boundary; the daemon accounts for it.
+                self.prefix, self.tsid = self.tsid, tsid
+        return actual["if_hz"]
 
     def tune(self, hz, tsid):
         if self.board is None:
@@ -117,15 +208,20 @@ class Hardware:
                 or actual["gain_mode"] != radio.gain_mode):
             raise RuntimeError("B2 RF readback mismatch")
         self.frequency = hz
+        self.rf = self.rf_key(actual)
+        self.prefix = None
         self.tsid = tsid
         rx.select_tsid(tsid or None)
         if rx.status()["ts_filter"] != (0x10000 | tsid if tsid else 0):
             raise RuntimeError("B2 TS filter readback mismatch")
+        if "--symbols" in sys.argv[1:] and self.symbols is None:
+            self.symbols = SymbolBank(rx)
         rx.start()
         self.running = True
         return actual["if_hz"]
 
     def status(self, snap=None):
+        observe = snap is None and self.symbols is not None and self.tsid
         if snap is None:
             snap = self.board.rx.debug_snapshot()
         radio = self.board.radio
@@ -133,9 +229,18 @@ class Hardware:
         values += [measurement(radio, radio.phy / "in_voltage0_rssi"),
                    measurement(radio, radio.paths["gain_db"])]
         self.emit(b"S", " ".join(values).encode("ascii"))
+        if observe:
+            if snap["flags"] & 3 == 3:
+                self.symbols.arm(snap["epoch"])
+            else:
+                self.symbols.cancel()
         return (snap["flags"] & 3) == 3
 
     def step(self):
+        if self.symbols:
+            frame = self.symbols.step()
+            if frame:
+                self.emit(b"Y", frame)
         # Adapt the long_record.MuxWriter ownership contract to both filtered
         # and unfiltered TSR2. The daemon needs every tag, including scan IDs.
         rx, np = self.board.rx, self.np
@@ -156,8 +261,16 @@ class Hardware:
             raw = memoryview(view).cast("B").tobytes()
             words = np.frombuffer(raw, "<u4").reshape(count, WORDS)
             tags = words[:, 47]
+            ids = tags & 65535
+            if self.prefix is not None:
+                current = np.flatnonzero(ids != self.prefix)
+                if current.size:
+                    ids = ids[current[0]:]
+                    self.prefix = None
+                else:
+                    ids = ids[:0]
             if (np.any((words[:, 0] & 255) != 0x47) or np.any(tags & 0xff800000)
-                    or (self.tsid and np.any((tags & 65535) != self.tsid))):
+                    or (self.tsid and np.any(ids != self.tsid))):
                 raise RuntimeError("invalid TSR2 record or wrong TS_ID")
             rx._check_consumer(epoch, tail)
             self.emit(b"D", raw)
@@ -171,6 +284,8 @@ class Hardware:
     def stop(self):
         if not self.running:
             return
+        if self.symbols:
+            self.symbols.cancel()
         rx = self.board.rx
         # A plain DmaReceiver.stop() disables the writer first. Stop the RX
         # producer first instead, so already committed FIFO records still
@@ -219,9 +334,11 @@ class Hardware:
         self.board = self.frequency = None
         self.running = False
 
+        self.symbols = None
+
 
 def serve(backend, emit, stopped, command_fd=0):
-    """A TUNE acknowledgement is the exact boundary between old and new data."""
+    """Cold A follows drain. Hot H can precede a tagged old-TS FIFO prefix."""
     buf = bytearray()
     next_status = 0
     wait = 0.1
@@ -235,6 +352,7 @@ def serve(backend, emit, stopped, command_fd=0):
             if b"\n" in buf:
                 line, _, buf = buf.partition(b"\n")
                 cmd = re.fullmatch(rb"TUNE ([0-9]{1,10}) ([0-9]{1,5})", line)
+                hot = re.fullmatch(rb"SWITCH ([0-9]{1,10}) ([0-9]{1,5}) ([0-9]{1,10})", line)
                 try:
                     if line in (b"STOP", b"QUIT"):
                         backend.stop()
@@ -244,14 +362,18 @@ def serve(backend, emit, stopped, command_fd=0):
                             return
                         wait = 0.1
                         continue
-                    if cmd is None:
+                    if not (cmd or hot):
                         raise ValueError("malformed command")
-                    hz, tsid = map(int, cmd.groups())
+                    hz, tsid = map(int, (cmd or hot).groups()[:2])
                     if not 70_000_000 <= hz <= 6_000_000_000 or tsid > 65535:
                         raise ValueError("invalid connector IF or TS_ID")
-                    backend.stop()
-                    actual = backend.tune(hz, tsid)
-                    emit(b"A", str(actual).encode("ascii"))
+                    actual = backend.switch(hz, tsid, int(hot[3])) if hot else None
+                    if actual is None:
+                        backend.stop()
+                        actual = backend.tune(hz, tsid)
+                        emit(b"A", str(actual).encode("ascii"))
+                    else:
+                        emit(b"H", str(actual).encode("ascii"))
                     next_status = 0
                     first_data = True
                 except LostPeer:
@@ -302,6 +424,6 @@ def main(backend):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] != ["--hardware"]:
+    if sys.argv[1:] not in (["--hardware"], ["--hardware", "--symbols"]):
         sys.exit("Yuri worker requires explicit --hardware")
     sys.exit(main(Hardware))

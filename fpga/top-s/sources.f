@@ -1,4 +1,5 @@
 radio.v
+symbol_tap.sv
 isdb_s_rx.sv
 isdb_pynq.v
 ts_fifo.v

@@ -1,4 +1,5 @@
-// BonDriver2 for LibreYuriTuner Receiver Service. Raw, complete mux; no CA.
+// Private receive-only Windows candidate. Replace CAT packets before TVTest.
+#include "receive_only.h"
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #include <roapi.h>
@@ -185,7 +186,10 @@ class Receiver final : public IBonDriver2 {
                 size_t pos = 0;
                 while (pending - pos >= Packet) {
                     size_t len = std::min(Batch, (pending - pos) / Packet * Packet);
-                    for (size_t i = 0; i < len; i += Packet) require(buf[pos+i] == 0x47);
+                    for (size_t i = 0; i < len; i += Packet) {
+                        require(buf[pos+i] == 0x47);
+                        receive_only(buf.data()+pos+i);
+                    }
                     std::unique_lock lock(bufferLock);
                     // Never silently evict old packets. Backpressure reaches the service.
                     changed.wait(lock, [&] { return stopping || queue.size() < 2048; });

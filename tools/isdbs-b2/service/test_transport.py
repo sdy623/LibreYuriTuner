@@ -37,6 +37,30 @@ def fixture(flag=True, fill=0x12):
 
 
 class CaptureTests(unittest.TestCase):
+    def test_carousel_reassembly_and_generation(self):
+        import struct
+        from yurituner.carousel import Carousel
+        rx = Carousel()
+        def section(code, body, download=1):
+            header = struct.pack(">BBHIBBH",17,3,code,download,255,0,len(body))
+            rx.section(50,psi.section(59 if code==4098 else 60,1,0,header+body))
+        def announce(version):
+            section(4098,struct.pack(">IH12xHHIBBH",1,4,1,42,6,version,0,0))
+        def block(index, payload):
+            section(4099,struct.pack(">HBBH",42,1,255,index)+payload)
+        announce(1)
+        block(1,b"ef")
+        block(1,b"ef")
+        self.assertEqual(rx.report()["completed"],0)
+        block(0,b"abcd")
+        self.assertEqual(rx.complete[50][42],b"abcdef")
+        announce(2)
+        block(0,b"abcd")
+        self.assertEqual(rx.report()["bytes"],0)
+        self.assertEqual(rx.counts["stale"],1)
+        section(4098,b"short")
+        self.assertEqual(rx.counts["malformed"],1)
+
     def test_batched_data_and_pcr_wrap(self):
         data = fixture()
         reader = Transport(sid=151)
@@ -129,6 +153,8 @@ class ArchiveTests(unittest.TestCase):
         pair = compare(LONG/'sid-151.ts', LONG/'sid-151.b25.ts', playback_log=LONG/'playback.json')
         archive = demo()
         self.assertEqual(pair, {k:archive[k] for k in pair})
+        self.assertEqual(pair['before']['carousel']['completed'], 0)
+        self.assertEqual(pair['after']['carousel']['completed'], 24)
         timing = json.loads((LONG/'playback.json').read_text(encoding='utf-8'))
         log = timing['telemetry'][0]
         self.assertEqual((timing['mpv_exit'], log['file']), (0, 'sid-151.b25.ts'))

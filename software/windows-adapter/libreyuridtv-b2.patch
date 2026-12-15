@@ -1,7 +1,12 @@
 diff --git a/src/GrIsdbtEvalSwitch/GrIsdbtEvalSwitch.csproj b/src/GrIsdbtEvalSwitch/GrIsdbtEvalSwitch.csproj
 --- a/src/GrIsdbtEvalSwitch/GrIsdbtEvalSwitch.csproj
 +++ b/src/GrIsdbtEvalSwitch/GrIsdbtEvalSwitch.csproj
-@@ -9,7 +9,10 @@
+@@ -5,11 +5,15 @@
+     <UseWindowsForms>true</UseWindowsForms>
+     <ImplicitUsings>enable</ImplicitUsings>
+     <Nullable>enable</Nullable>
++    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+     <PlatformTarget>x64</PlatformTarget>
      <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
      <SelfContained>false</SelfContained>
      <PublishSingleFile>false</PublishSingleFile>
@@ -13,7 +18,7 @@ diff --git a/src/GrIsdbtEvalSwitch/GrIsdbtEvalSwitch.csproj b/src/GrIsdbtEvalSwi
      <RootNamespace>GrIsdbtEvalSwitch</RootNamespace>
      <ApplicationManifest>app.manifest</ApplicationManifest>
      <ApplicationIcon>assets\app-icon\app-icon.ico</ApplicationIcon>
-@@ -21,10 +24,17 @@
+@@ -21,10 +25,17 @@
      <Compile Remove="Program.cs" />
      <Compile Include="..\Runtime\ReceiverBackend.cs" Link="ReceiverBackend.cs" />
      <Compile Include="..\Runtime\ScanProgressRpc.cs" Link="ScanProgressRpc.cs" />
@@ -34,45 +39,24 @@ diff --git a/src/GrIsdbtEvalSwitch/GrIsdbtEvalSwitch.csproj b/src/GrIsdbtEvalSwi
 diff --git a/src/GrIsdbtEvalSwitch/ReceiverConditionalAccess.cs b/src/GrIsdbtEvalSwitch/ReceiverConditionalAccess.cs
 --- a/src/GrIsdbtEvalSwitch/ReceiverConditionalAccess.cs
 +++ b/src/GrIsdbtEvalSwitch/ReceiverConditionalAccess.cs
-@@ -11,6 +11,16 @@
+@@ -11,7 +11,6 @@
      private bool _casProbeRunning;
      private readonly object _casSync = new();
      private long _casRevision;
-+    private PcscPresenceObservation? _yuriLastCardCheck;
-+    private Task<PcscPresenceObservation>? _yuriActiveCardCheck;
-+
-+    private bool YuriTvTestInUse()
-+    {
-+        if (_yuriOperation == "watch") return true;
-+        var processes = Process.GetProcessesByName("TVTest");
-+        foreach (var process in processes) process.Dispose();
-+        return processes.Length != 0;
-+    }
- 
+-
      private void ResetConditionalAccess()
      {
-@@ -51,6 +61,33 @@
+         Interlocked.Increment(ref _casRevision);
+@@ -51,6 +50,21 @@
                  _tunerTransportReadError is null && _phase == "running"
                  ? new(interval.InputScrambledPackets, updated, source.ElapsedMilliseconds) : null;
              var presence = await Task.Run(() => PcscPresenceProbe.Probe(DateTimeOffset.UtcNow));
 +            if (_yuriB2 is not null)
 +            {
 +                if (_closing || IsDisposed) return;
-+                if (!YuriTvTestInUse())
-+                {
-+                    _yuriActiveCardCheck = _bcasVerification.ObserveAsync(presence);
-+                    presence = await _yuriActiveCardCheck;
-+                    _yuriLastCardCheck = presence;
-+                }
-+                else if (presence.ReaderConnected == true && presence.CardPresent == true)
-+                {
-+                    // Keep a local detection for this exact card insertion; never open a card owned by TVTest.
-+                    var cached = presence.SessionToken is not null && presence.SessionToken == _yuriLastCardCheck?.SessionToken
-+                        ? _yuriLastCardCheck : null;
-+                    presence = presence with { BcasRecognized = cached?.BcasRecognized, CardCheckCode =
-+                        cached?.BcasRecognized is not null ? cached.CardCheckCode : "b2_card_paused" };
-+                }
-+                else _yuriLastCardCheck = null;
++                // B2 reports passive reader presence only. No active card query.
++                if (presence.ReaderConnected == true && presence.CardPresent == true)
++                    presence = presence with { CardCheckCode = "b2_card_paused" };
 +
 +                // B2 receiver snapshots are pre-descramble. Terrestrial viewer counters cannot certify B2 playback.
 +                var unavailable = new TvTestConditionalAccessInterval(false, false, null, null, false, null, null, null, null, null, null);
@@ -85,15 +69,6 @@ diff --git a/src/GrIsdbtEvalSwitch/ReceiverConditionalAccess.cs b/src/GrIsdbtEva
              presence = await _bcasVerification.ObserveAsync(presence);
              var report = await Task.Run(() => { lock (_casSync) return _casMonitor.Observe(pid, input, presence, DateTimeOffset.UtcNow); });
              if (_closing || IsDisposed || revision != Interlocked.Read(ref _casRevision)) return;
-@@ -62,7 +99,7 @@
-             _conditionalAccessStatus = null;
-             if (!_closing && !IsDisposed) { Log("Card status unavailable: " + error.GetType().Name); Publish(); }
-         }
--        finally { _casProbeRunning = false; }
-+        finally { _yuriActiveCardCheck = null; _casProbeRunning = false; }
-     }
- 
-     private object BuildConditionalAccessView()
 diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/SchedulerProgram.cs
 --- a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs
 +++ b/src/GrIsdbtEvalSwitch/SchedulerProgram.cs
@@ -102,7 +77,7 @@ diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/S
  {
      private const string InstanceMutexName = @"Local\LibreYuriDTV.TVTest";
 +    internal const string TerrestrialWindowTitle = "LibreYuriDTV · ISDB-T Demodulation Console";
-+    internal const string YuriWindowTitle = "LibreYuriTuner · ISDB-S FPGA";
++    internal const string YuriWindowTitle = "LibreYuriTuner S · ISDB-S FPGA";
  
      [STAThread]
      private static void Main(string[] args)
@@ -146,16 +121,7 @@ diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/S
              if (options.Report is not null)
              {
                  var full = Path.GetFullPath(options.Report);
-@@ -90,6 +96,8 @@
-         try
-         {
-             var paths = SchedulerPaths.Discover();
-+            if (options.YuriB2Launcher is not null)
-+                paths = paths with { StateRoot = Path.Combine(paths.StateRoot, "yuri-b2") };
-             Application.Run(new SchedulerForm(paths, options));
-         }
-         catch (Exception ex)
-@@ -104,13 +112,14 @@
+@@ -104,13 +110,14 @@
                      timestamp = DateTimeOffset.Now
                  }, SchedulerJson.Indented));
              }
@@ -172,7 +138,7 @@ diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/S
      {
          using var current = Process.GetCurrentProcess();
          foreach (var process in Process.GetProcessesByName(current.ProcessName))
-@@ -118,6 +127,7 @@
+@@ -118,6 +125,7 @@
              try
              {
                  if (process.Id == current.Id || process.HasExited || process.MainWindowHandle == IntPtr.Zero) continue;
@@ -180,7 +146,7 @@ diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/S
                  ShowWindow(process.MainWindowHandle, 9);
                  return SetForegroundWindow(process.MainWindowHandle);
              }
-@@ -137,7 +147,7 @@
+@@ -137,7 +145,7 @@
  }
  
  internal sealed record SchedulerOptions(bool AutoStart, int AutoStopSeconds, string? Report, string? SelfTestReport, bool DemoMonitor,
@@ -189,7 +155,7 @@ diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/S
  {
      public static SchedulerOptions Parse(string[] args)
      {
-@@ -147,6 +157,7 @@
+@@ -147,6 +155,7 @@
          string? selfTest = null;
          var demoMonitor = false;
          var skipRuntimeCheck = false;
@@ -197,7 +163,7 @@ diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/S
          for (var i = 0; i < args.Length; i++)
          {
              string Next() => ++i < args.Length ? args[i] : throw new ArgumentException($"missing value after {args[i - 1]}");
-@@ -158,11 +169,14 @@
+@@ -158,11 +167,14 @@
                  case "--self-test-report": selfTest = Next(); break;
                  case "--skip-runtime-check": skipRuntimeCheck = true; break;
                  case "--demo-monitor": demoMonitor = true; break;
@@ -213,7 +179,7 @@ diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/S
      }
  }
  
-@@ -190,6 +204,9 @@
+@@ -190,6 +202,9 @@
  {
      public static SchedulerPaths Discover()
      {
@@ -223,7 +189,7 @@ diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/S
          var configuredRoot = Environment.GetEnvironmentVariable("LIBRESDR_WORKSPACE_ROOT");
          if (!string.IsNullOrWhiteSpace(configuredRoot))
              return CreatePortable(Path.GetFullPath(configuredRoot));
-@@ -225,11 +242,19 @@
+@@ -225,11 +240,19 @@
                  Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "System32", "iio_readdev.exe"));
          }
          return CreatePortable(AppContext.BaseDirectory);
@@ -243,7 +209,7 @@ diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/S
          var localData = Environment.GetEnvironmentVariable("LIBRESDR_DATA_ROOT");
          var dataRoot = string.IsNullOrWhiteSpace(localData)
              ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LibreSDR-ISDBT")
-@@ -238,6 +263,7 @@
+@@ -238,6 +261,7 @@
          var tvDirectory = string.IsNullOrWhiteSpace(configuredTvTest)
              ? Path.Combine(baseDirectory, "TVTest")
              : Path.GetFullPath(configuredTvTest);
@@ -251,7 +217,7 @@ diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/S
          var iioAttr = Environment.GetEnvironmentVariable("LIBRESDR_IIO_ATTR");
          var iioReadDev = Environment.GetEnvironmentVariable("LIBRESDR_IIO_READDEV");
          iioAttr = string.IsNullOrWhiteSpace(iioAttr)
-@@ -518,17 +544,41 @@
+@@ -518,17 +542,41 @@
      private bool _ofdmLock;
      private bool _tsFlowing;
      private IReadOnlyList<double[]> _constellationPoints = Array.Empty<double[]>();
@@ -297,7 +263,7 @@ diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/S
          using var iconStream = Assembly.GetExecutingAssembly().GetManifestResourceStream("LibreYuriDTV.AppIcon")!;
          using var applicationIcon = new Icon(iconStream);
          Icon = (Icon)applicationIcon.Clone();
-@@ -557,6 +607,7 @@
+@@ -557,6 +605,7 @@
              if (_options.DemoMonitor) LoadDemoMonitor();
              Publish();
              if (!_options.DemoMonitor) { _casTimer.Start(); await RefreshConditionalAccessAsync(); }
@@ -305,7 +271,7 @@ diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/S
              if (_options.AutoStart && !_options.DemoMonitor && _regionController?.Current is not null)
              {
                  await Task.Delay(250);
-@@ -568,10 +619,10 @@
+@@ -568,10 +617,10 @@
          try { if (File.Exists(localePath)) locale = File.ReadAllText(localePath).Trim(); }
          catch (IOException) { }
          if (locale is not ("en" or "ja" or "zh")) locale = "en";
@@ -320,7 +286,7 @@ diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/S
      {
          var assembly = Assembly.GetExecutingAssembly();
          var names = assembly.GetManifestResourceNames();
-@@ -583,6 +634,10 @@
+@@ -583,6 +632,10 @@
              return reader.ReadToEnd();
          }
          var html = ReadText("ui.scheduler.html");
@@ -331,7 +297,16 @@ diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/S
          var css = ReadText("ui.console.css");
          var setupCss = ReadText("ui.receiver-setup.css");
          foreach (var fontName in names.Where(n => n.Contains(".ui.fonts.", StringComparison.Ordinal) && n.EndsWith(".woff2", StringComparison.Ordinal)))
-@@ -660,6 +715,7 @@
+@@ -597,7 +650,7 @@
+         html = html.Replace("<link rel=\"stylesheet\" href=\"receiver-setup.css\">", "<style>" + setupCss + "</style>", StringComparison.Ordinal);
+         var architecture = Convert.ToBase64String(Encoding.UTF8.GetBytes(ReadText("ui.assets.opentv-architecture.svg")));
+         html = html.Replace("assets/opentv-architecture.svg", "data:image/svg+xml;base64," + architecture, StringComparison.Ordinal);
+-        foreach (var script in new[] { "i18n.js", "constellation.js", "transport-metrics.js", "history-metrics.js", "scan-progress-state.js", "receiver-setup.js", "console.js" })
++        foreach (var script in new[] { "i18n.js", "constellation.js", "transport-metrics.js", "history-metrics.js", "scan-progress-state.js", "receiver-setup.js", "satellite.js", "console.js" })
+             html = html.Replace("<script src=\"" + script + "\"></script>", "<script>" + ReadText("ui." + script) + "</script>", StringComparison.Ordinal);
+         return html;
+     }
+@@ -660,6 +713,7 @@
                  File.Move(localePath + ".tmp", localePath, true);
                  return;
              }
@@ -339,7 +314,7 @@ diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/S
              if (TryHandleRegionMessage(json.RootElement)) return;
              if (action == "toggle")
              {
-@@ -680,6 +736,13 @@
+@@ -680,6 +734,13 @@
          }
          catch (Exception ex)
          {
@@ -353,7 +328,7 @@ diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/S
              Log("UI: " + ex.Message);
              SetState("error", ex.Message);
          }
-@@ -2423,6 +2486,7 @@
+@@ -2423,6 +2484,7 @@
      private void Publish()
      {
          if (IsDisposed || _web.CoreWebView2 is null) return;
@@ -361,7 +336,7 @@ diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/S
          var recordingEnd = (_recordingActive ? DateTimeOffset.UtcNow : _recordingStoppedAtUtc) ?? DateTimeOffset.UtcNow;
          var recordingElapsed = _recordingEpochUtc is null
              ? 0.0
-@@ -2620,6 +2684,14 @@
+@@ -2620,6 +2682,14 @@
  
      private async void OnFormClosing(object? sender, FormClosingEventArgs e)
      {
@@ -379,7 +354,7 @@ diff --git a/src/GrIsdbtEvalSwitch/SchedulerProgram.cs b/src/GrIsdbtEvalSwitch/S
 diff --git a/src/GrIsdbtEvalSwitch/ui/console.css b/src/GrIsdbtEvalSwitch/ui/console.css
 --- a/src/GrIsdbtEvalSwitch/ui/console.css
 +++ b/src/GrIsdbtEvalSwitch/ui/console.css
-@@ -79,6 +79,42 @@
+@@ -79,6 +79,55 @@
  .device-config{border-top:1px solid var(--line);padding:14px 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 18px;align-items:center}
  .device-config>label{font-size:12px;color:var(--muted)}.device-config-input{display:flex;gap:8px;min-width:0}.device-config input,.device-config select{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:3px;color:var(--text);font:400 12px var(--mono);padding:9px 11px}.device-config input{flex:1}.device-config .button{min-height:36px;padding:7px 12px;font-size:11px;white-space:nowrap}.device-config p{grid-column:2;margin:0;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.device-config select{grid-column:2;width:100%}
  @media(max-width:740px){.device-config{grid-template-columns:1fr;gap:8px}.device-config p,.device-config select{grid-column:1}.device-config-input{flex-wrap:wrap}.device-config input{flex-basis:160px}}
@@ -404,7 +379,20 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/console.css b/src/GrIsdbtEvalSwitch/ui/con
 +.b2-counters{margin:12px 0;font-size:11px;color:var(--muted)}.b2-counters>summary{cursor:pointer;width:fit-content}
 +#yuriLibrary .b2-library-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 +#yuriLibrary h2{font:600 17px/1.3 var(--mono);margin:0}
-+#yuriLibraryCount{margin-top:4px}
++#yuriLibraryCount{margin:3px 0 0 24px}
++#yuriLibraryBody{display:block}
++#yuriLibraryToggle{display:flex;align-items:center;gap:6px;padding:0;border:0;color:inherit;background:none;font:inherit;text-transform:inherit;letter-spacing:inherit}
++#yuriLibraryToggle svg,#yuriArrow,#yuriLibraryToggle:hover{color:var(--accent)}
++#yuriLibraryToggle[aria-expanded=true] svg{transform:rotate(90deg)}
++#channelDisplay.picker{position:relative;display:flex;align-items:center;gap:10px;width:min(100%,340px);min-height:42px;padding:6px 10px;margin-top:5px;border:1px solid #35465a;border-radius:3px;background:#0b1420}
++#channelDisplay.picker:focus-within,#channelDisplay.picker:has(select:enabled):hover{border-color:var(--accent);outline:1px solid var(--accent)}
++.picker .channel-name{font:600 18px/1.35 var(--ui);margin:0;min-width:0}
++#yuriSid{color:var(--muted);white-space:nowrap;font-size:12px}
++#yuriArrow{margin-left:auto}
++#yuriChannel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:14px var(--ui);background:var(--surface);color:var(--text)}
++#yuriChannel:disabled{cursor:not-allowed}
++#channelDisplay:has(select:disabled) #yuriArrow{color:var(--muted)}
++@media(max-width:560px){#channelDisplay.picker{gap:4px 8px;flex-wrap:wrap}.picker .channel-name{font-size:15px;max-width:calc(100% - 26px)}#yuriSid{order:3;width:100%}}
 +.b2-library-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
 +.b2-library-controls label{font-size:12px;color:var(--muted)}
 +.b2-library-controls input{min-height:32px;max-width:100%;flex:1 1 min(215px,100%);padding:0 8px;border:1px solid var(--line);color:var(--text);background:var(--surface);font:inherit}
@@ -422,6 +410,40 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/console.css b/src/GrIsdbtEvalSwitch/ui/con
  .header-links{display:flex;align-items:center;gap:4px}.header-links .text-button{white-space:nowrap;padding-inline:6px;font-size:10px}
  .utility-dialog{width:min(1240px,calc(100vw - 36px));max-width:none;max-height:calc(100vh - 36px);padding:22px 26px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:var(--ui);overflow:auto}
  .utility-dialog::backdrop{background:rgba(0,0,0,.78)}.dialog-header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;border-bottom:1px solid var(--line);padding-bottom:17px}.dialog-header h2{font-size:26px}.dialog-header p{margin-top:7px;line-height:1.5}.dialog-header form{margin:0;flex-shrink:0}
+@@ -108,3 +157,33 @@
+ html:is([lang=zh-CN],[lang=ja]) .dialog-header h2{font:600 20px/1.4 var(--ui);letter-spacing:0}
+ html:is([lang=zh-CN],[lang=ja]) .history-grid h3 b{font:600 21px/1.2 var(--ui)}
+ .cas-status>span{white-space:nowrap;flex-shrink:0}@media(max-width:560px){.cas-status{gap:6px}}
++
++/* B2 uses the same plot geometry and controls; no Layer B quality model. */
++body[data-receiver=b2] #satDiagnostics .analysis-grid{display:grid}
++.sat-monitor{border-bottom:1px solid var(--line);padding-block:13px}
++.sat-monitor summary{cursor:pointer;color:var(--text);font:600 15px/1.5 var(--mono);letter-spacing:.01em}
++.sat-monitor summary::marker{color:var(--accent)}
++.sat-monitor details summary{color:var(--muted);font-size:13px}
++.sat-counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:22px;padding:16px 0}
++.sat-counters h3{font:600 14px var(--mono);color:var(--accent);margin:0 0 9px}
++.sat-counters dl.metric-list{display:block}
++.sat-counters .metric-list div{display:flex;justify-content:space-between;gap:8px;min-height:28px}
++.sat-counters .metric-list :is(dt,dd){font-size:12px;overflow-wrap:anywhere}
++.sat-monitor .signal-panel h2{margin-bottom:14px}
++.sat-monitor .signal-panel{display:block}
++.sat-monitor .signal-footnote{display:block}
++.sat-monitor .plot-viewport{height:auto;aspect-ratio:1.23;max-height:506px}
++.sat-monitor>canvas{width:min(100%,960px);height:auto;margin:12px auto;display:block;background:var(--surface)}
++.sat-monitor>canvas[hidden]{display:none}
++.sat-monitor>p{font:400 12px/1.5 var(--ui);color:var(--muted);margin:10px 0}
++.sat-tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 0}
++.sat-tools input,.sat-tools select{font:400 13px var(--mono);color:var(--text);background:var(--surface);border:1px solid var(--line);padding:8px;max-width:100%}
++.sat-tools input{width:88px}
++.sat-tools[hidden],.sat-tools [hidden],.sat-article[hidden]{display:none!important}
++.sat-keys{gap:8px}
++.sat-keys .button{border-bottom:3px solid var(--key);padding:7px 14px}
++.sat-keys .button[aria-pressed=true]{background:var(--key);color:white}
++.sat-keys .button[data-page=weather][aria-pressed=true]{color:#14181c}
++.sat-keys select{width:min(100%,460px);font-family:var(--ui)}
++.sat-article{margin:12px auto;max-width:78ch;white-space:pre-line;overflow-wrap:anywhere;font:400 16px/1.9 var(--ui);color:var(--text)}
++@media(max-width:740px){.sat-monitor .plot-viewport{aspect-ratio:1}.sat-monitor .signal-panel{display:block}}
 diff --git a/src/GrIsdbtEvalSwitch/ui/console.js b/src/GrIsdbtEvalSwitch/ui/console.js
 --- a/src/GrIsdbtEvalSwitch/ui/console.js
 +++ b/src/GrIsdbtEvalSwitch/ui/console.js
@@ -433,7 +455,7 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/console.js b/src/GrIsdbtEvalSwitch/ui/cons
    const plot=new window.ReceiverConstellation.Plot($('constellation'));
    const transport=new window.ReceiverTransportMetrics.Panel($('desPanel'));
    const history=new window.ReceiverHistory.Panel($('debugDialog'),t);
-@@ -79,6 +80,203 @@
+@@ -79,6 +80,244 @@
      catch { actionPendingUntil=0;scanPendingAt=0;text('notice',t('disconnectedMessage'));$('notice').hidden=false; }
      render();
    }
@@ -466,7 +488,7 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/console.js b/src/GrIsdbtEvalSwitch/ui/cons
 +    set('#sampleReadout > .eyebrow','b2ReportedSid');
 +    set('.readout.quality > .eyebrow','b2LastStream');
 +    set('footer > span:first-child','b2Footer');
-+    document.querySelector('.brand-dtv').textContent='Tuner';
++    document.querySelector('.brand-dtv').textContent='Tuner S';
 +    document.querySelector('.platform strong').textContent='LibreSDR · B2';
 +    document.querySelector('.device-config').setAttribute('aria-label','Yuri');
 +    $('deviceUri').placeholder='libresdr-yuri.local';
@@ -528,6 +550,38 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/console.js b/src/GrIsdbtEvalSwitch/ui/cons
 +  }
 +  const b2Hex=id=>Number.isSafeInteger(id)?'0x'+id.toString(16).toUpperCase().padStart(4,'0'):'—';
 +  const b2Filter=value=>String(value??'').normalize('NFKC').toLocaleLowerCase();
++  const serviceKey=row=>[row.if_hz,row.tsid,row.sid].join(':');
++  const serviceName=item=>item.referenceName||item.row.name||'SID '+item.row.sid;
++  const playYuri=row=>post('yuriPlayChannel',{ifHz:row.if_hz,tsid:row.tsid,sid:row.sid});
++  let pickerSignature='', pickerRows=new Map(), selectedKey='';
++  function renderYuriPicker(b,watch,enabled) {
++    const menu=$('yuriChannel');
++    const entries=(b.channels||[]).filter(item=>item.playable===true&&item.row);
++    const signature=JSON.stringify(entries.map(item=>[serviceKey(item.row),serviceName(item)]));
++    // Keep the native menu (and keyboard focus) intact across periodic snapshots.
++    if(signature!==pickerSignature){
++      pickerSignature=signature;
++      pickerRows=new Map(entries.map(item=>[serviceKey(item.row),item]));
++      menu.replaceChildren(...entries.map(item=>{
++        const name=serviceName(item),sid='SID '+item.row.sid;
++        return new Option(name===sid?name:name+'  ·  '+sid,serviceKey(item.row));
++      }));
++    }
++    const requested=watch&&b.requestedChannel;
++    if(requested)selectedKey=serviceKey(requested);
++    else if(!pickerRows.has(selectedKey))selectedKey=menu.options[0]?.value||'';
++    const item=pickerRows.get(selectedKey);
++    const name=item?serviceName(item):requested?.name||t('b2IdleChannel');
++    const row=item?.row||requested;
++    const sid=row?'SID '+row.sid:'';
++    text('channel',name);text('yuriSid',sid);
++    $('yuriSid').hidden=!sid||name===sid;
++    menu.hidden=!menu.length;
++    $('yuriArrow').toggleAttribute('hidden',menu.hidden);
++    $('channelDisplay').classList.toggle('picker',!!menu.length);
++    menu.disabled=!enabled||!menu.length;
++    if(menu.value!==selectedKey)menu.value=selectedKey;
++  }
 +  function renderYuriLibrary(b,plan,canPlay) {
 +    const channels=Array.isArray(b.channels)?b.channels:[];
 +    const query=b2Filter($('yuriChannelFilter').value.trim());
@@ -541,7 +595,7 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/console.js b/src/GrIsdbtEvalSwitch/ui/cons
 +      const service=item?.row;
 +      if(!Number.isSafeInteger(service?.sid)||!Number.isSafeInteger(service.tsid))continue;
 +      const carrier=names.get(service.if_hz)||(b2Mhz(service.if_hz)+' MHz');
-+      const name=item.referenceName||service.name||'SID '+service.sid;
++      const name=serviceName(item);
 +      if(query&&![name,service.name,service.sid,'SID '+service.sid,service.tsid,b2Hex(service.tsid),service.onid,carrier,b2Mhz(service.if_hz)]
 +        .some(value=>b2Filter(value).includes(query)))continue;
 +      const row=document.createElement('tr');
@@ -560,7 +614,7 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/console.js b/src/GrIsdbtEvalSwitch/ui/cons
 +      play.textContent=t(b.operation==='watch'?'b2SwitchChannel':'b2PlayChannel');
 +      play.setAttribute('aria-label',play.textContent+' · '+name);
 +      play.disabled=!canPlay||item.playable!==true;
-+      play.addEventListener('click',()=>post('yuriPlayChannel',{ifHz:service.if_hz,tsid:service.tsid,sid:service.sid}));
++      play.addEventListener('click',()=>playYuri(service));
 +      select.append(play);row.append(select);
 +      list.append(row);shown++;
 +    }
@@ -588,16 +642,18 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/console.js b/src/GrIsdbtEvalSwitch/ui/cons
 +    const commandBusy=Date.now()<actionPendingUntil, busy=!!operation||commandBusy||syncing;
 +    const ready=status==='b2Ready', commandable=!!(snapshot&&bridge&&!busy);
 +    const current=b.telemetry||{}, watch=operation==='watch', allowNhk=b.allowNhk===true;
-+    const requested=b.requestedChannel||{};
++    const canSwitch=watch&&b.watchReady&&!b.switching&&!commandBusy&&!syncing;
++    const failed=status==='b2Error'||!!b.playbackError;
++    const waiting=watch?(!b.watchReady||b.switching):!!operation||status==='b2Busy';
 +    const plan=Array.isArray(b.bsPlan)?b.bsPlan:[];
 +    const statusKey=({probe:'b2Checking',discover:'b2Discovering',watch:'b2Watching',scan:'b2Scanning'})[operation]||status;
 +    document.body.dataset.phase=s.phase;
-+    $('connection').className='connection '+(status==='b2Error'?'error':ready&&!operation?'live':'');
++    $('connection').className='connection '+(failed?'error':waiting?'stale':watch||ready?'live':'');
 +    text('connectionText',t(!snapshot?'connecting':operation==='scan'?'scanning':watch?'running':ready?'ready':status==='b2Error'?'error':'off'));
-+    text('channel',watch&&requested.name?requested.name:t('b2IdleChannel'));
++    renderYuriPicker(b,watch,commandable||canSwitch);
 +    text('message',watch&&b.switching?t('b2Switching'):t(ready&&!operation&&!b.canOpenTv?'b2LibraryEmpty':statusKey));
-+    $('receptionSummary').dataset.state=status==='b2Error'?'error':ready&&!operation?'good':'unknown';
-+    text('receptionState',t(watch?'running':current.locked===true&&!operation?'locked':ready&&!operation?'ready':'pending'));
++    $('receptionSummary').dataset.state=failed?'error':waiting?'waiting':watch||ready?'ok':'unknown';
++    text('receptionState',t(failed?'error':waiting?'pending':watch?'running':ready&&current.locked===true?'locked':ready?'ready':'pending'));
 +    renderCard(s.conditionalAccess,{running:watch},true);
 +    text('toggleLabel',t('b2Watch'));text('scanLabel',t('b2Scan'));
 +    $('focus').classList.toggle('primary',!ready&&!busy);
@@ -610,8 +666,9 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/console.js b/src/GrIsdbtEvalSwitch/ui/cons
 +    $('yuriAllowNhk').checked=allowNhk;
 +    $('yuriSyncChannels').disabled=!(snapshot&&bridge)||commandBusy||syncing||!!operation&&!watch;
 +    renderYuriPlan(plan);
-+    renderYuriLibrary(b,plan,commandable&&ready||watch&&b.watchReady&&!b.switching&&!commandBusy);
++    renderYuriLibrary(b,plan,commandable&&ready||canSwitch);
 +    renderDevice(s.device||{},busy,true);
++    if(watch)text('deviceStatus',t('b2InUse'));
 +    $('notice').hidden=status!=='b2Error'&&!b.playbackError;
 +    $('notice').className='notice error';
 +    text('notice',b.playbackError||(status==='b2Error'?b.detail||t(status):''));
@@ -621,6 +678,12 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/console.js b/src/GrIsdbtEvalSwitch/ui/cons
 +    text('inputRate',positive(current.sid)?String(current.sid):'—');
 +    text('qualityScore',Number.isSafeInteger(current.stream?.payload_bytes_sent)?count(current.stream.payload_bytes_sent):'—');
 +    text('dataAge',typeof current.sampled_at==='string'?new Date(current.sampled_at).toLocaleTimeString(i18n.locale):'—');
++    const signal=window.Satellite.view(b);
++    if(!signal.available || signal.key!==channelKey)held=null;
++    channelKey=signal.key;
++    renderPlot({phase:signal.available?'running':'off',constellation:signal},{stale:false},signal.available);
++    text('plotSource',signal.source);
++    text('plotEmptyDetail',signal.reason);
 +
 +    const scan=window.ReceiverScanProgress.view(s,scanPendingAt);
 +    const report=b.scanReport, scanned=operation==='scan'||scan.visible||!!report;
@@ -637,7 +700,7 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/console.js b/src/GrIsdbtEvalSwitch/ui/cons
    function renderPlot(s,tm,hasData) {
      const con=s.constellation||{};
      const stopped=s.phase==='off'||s.phase==='scanning';
-@@ -107,6 +305,7 @@
+@@ -107,6 +346,7 @@
    }
    function render() {
      const s=snapshot||{phase:'off'}, phase=validPhases.has(s.phase)?s.phase:'error';
@@ -645,7 +708,7 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/console.js b/src/GrIsdbtEvalSwitch/ui/cons
      const demo=isDemo(s),tm=timing(s),q=s.quality||{},sig=s.signal||{},sync=s.synchronization||{},response=s.channelResponse||{};
      const rt=s.realtime||{},tuner=s.tunerTransport||{},interval=tuner.interval||{},rec=s.recording||{},fault=s.fault||{},timeline=s.qualityTimeline||{};
      const hasData=!['off','scanning'].includes(phase)&&(demo||tm.age!==null||finite(sig.adcRmsDbfs)||finite(q.merDb));
-@@ -137,26 +336,14 @@
+@@ -137,26 +377,14 @@
        document.getElementById('reception'+metric).parentElement.dataset.state=rate===null?'unknown':rate===0?'ok':metric==='S'||rate<rapidRate?'warning':'error';
      }
      text('receptionCfo',number(hasData?sync.frequencyErrorHz:null,1));
@@ -674,9 +737,17 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/console.js b/src/GrIsdbtEvalSwitch/ui/cons
      $('toggle').disabled=!snapshot||!bridge||demo||s.scanRunning===true||scanPending||phase==='stopping'||commandBusy||!service&&device.configured!==true;
      $('focus').disabled=!snapshot||!bridge||demo||commandBusy;
      $('open').disabled=!snapshot||!bridge||demo||commandBusy;
-@@ -225,9 +412,40 @@
-     if(channelKey!==nextKey||s.phase==='off'||s.phase==='tuning'||s.phase==='scanning')held=null;
-     channelKey=nextKey;snapshot=s;receivedAt=Date.now();actionPendingUntil=0;
+@@ -222,12 +450,64 @@
+   function receive(event) {
+     const s=event.data;if(!s||typeof s!=='object'||Array.isArray(s)||typeof s.phase!=='string')return;
+     const nextKey=s.phase==='off'?'off':String(s.channelFrequencyHz??s.currentChannel??'');
+-    if(channelKey!==nextKey||s.phase==='off'||s.phase==='tuning'||s.phase==='scanning')held=null;
+-    channelKey=nextKey;snapshot=s;receivedAt=Date.now();actionPendingUntil=0;
++    if(!yuriMode){
++      if(channelKey!==nextKey||s.phase==='off'||s.phase==='tuning'||s.phase==='scanning')held=null;
++      channelKey=nextKey;
++    }
++    snapshot=s;receivedAt=Date.now();actionPendingUntil=0;
      if(window.ReceiverScanProgress.acknowledges(s,scanPendingAt))scanPendingAt=0;
 -    history.observe(s,{preview:isDemo(s),now:receivedAt});render();
 -  }
@@ -685,6 +756,7 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/console.js b/src/GrIsdbtEvalSwitch/ui/cons
 +    render();
 +  }
 +  for(const [id,action] of [['toggle','toggle'],['focus','focusTv'],['record','toggleRecording'],['open','openOutput'],['scan','scanChannels']])$(id).addEventListener('click',()=>{
++    if(id==='toggle'&&yuriMode&&pickerRows.has(selectedKey)){playYuri(pickerRows.get(selectedKey).row);return;}
 +    if(id==='scan'&&yuriMode){openYuriScan('single');return;}
 +    post(action);
 +  });
@@ -700,6 +772,23 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/console.js b/src/GrIsdbtEvalSwitch/ui/cons
 +  }
 +  if(yuriMode){
 +    setupYuriLabels();
++    $('yuriChannel').addEventListener('change',event=>{
++      const menu=event.target, item=pickerRows.get(menu.value);
++      if(menu.disabled||!item)return;
++      // During playback the controller confirms the new selection or restores the old one.
++      if(snapshot.yuriB2.operation==='watch')playYuri(item.row);
++      else {selectedKey=menu.value;render();}
++    });
++    const setExpanded=expanded=>{
++      $('yuriLibraryBody').hidden=!expanded;
++      $('yuriLibraryToggle').setAttribute('aria-expanded',String(expanded));
++    };
++    const libraryKey='libreyurituner.libraryExpanded';
++    try {setExpanded(localStorage.getItem(libraryKey)==='true');} catch {}
++    $('yuriLibraryToggle').addEventListener('click',()=>{
++      setExpanded($('yuriLibraryBody').hidden);
++      try {localStorage.setItem(libraryKey,String(!$('yuriLibraryBody').hidden));} catch {}
++    });
 +    $('yuriSyncChannels').addEventListener('click',()=>post('syncYuriChannels'));
 +    $('yuriChannelFilter').addEventListener('input',()=>render());
 +    $('yuriAllowNhk').addEventListener('change',()=>post('setB2Nhk',{allowNhk:$('yuriAllowNhk').checked}));
@@ -718,6 +807,15 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/console.js b/src/GrIsdbtEvalSwitch/ui/cons
    $('deviceUri').addEventListener('input',()=>{deviceDraftDirty=true;});
    $('deviceUri').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();post('setDeviceUri',{uri:$('deviceUri').value});}});
    $('applyDevice').addEventListener('click',()=>post('setDeviceUri',{uri:$('deviceUri').value}));
+@@ -242,7 +522,7 @@
+   $('reference').addEventListener('change',()=>{reference=$('reference').checked;render();});
+   $('hold').addEventListener('click',()=>{
+     if(held)held=null;
+-    else if(snapshot){const con=snapshot.constellation||{};held={points:Array.isArray(con.points)?con.points.map(pair=>Array.isArray(pair)?pair.slice():pair):[],modulation:con.modulation||'',layer:con.layer||'B',time:new Date().toLocaleTimeString('en-GB',{hour12:false})};}
++    else if(snapshot){const con=yuriMode?window.Satellite.view(snapshot.yuriB2||{}):snapshot.constellation||{};held={points:Array.isArray(con.points)?con.points.map(pair=>Array.isArray(pair)?pair.slice():pair):[],modulation:con.modulation||'',layer:con.layer||'B',time:new Date().toLocaleTimeString('en-GB',{hour12:false})};}
+     render();
+   });
+   i18n.apply();render();
 diff --git a/src/GrIsdbtEvalSwitch/ui/i18n.js b/src/GrIsdbtEvalSwitch/ui/i18n.js
 --- a/src/GrIsdbtEvalSwitch/ui/i18n.js
 +++ b/src/GrIsdbtEvalSwitch/ui/i18n.js
@@ -728,7 +826,7 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/i18n.js b/src/GrIsdbtEvalSwitch/ui/i18n.js
 +  Object.assign(en,{
 +    b2Title:'ISDB-S FPGA Receiver',b2Device:'Yuri endpoint',b2Find:'Find Yuri',b2Check:'Check receiver',
 +    b2Watch:'Open TVTest',b2PlayChannel:'Watch',b2SwitchChannel:'Switch',b2Switching:'Sending channel to TVTest…',b2Scan:'Scan one IF',b2IdleChannel:'Saved channels',
-+    b2Target:'TVTEST CHANNELS',b2Status:'YURI STATUS',b2Checking:'Checking Yuri…',b2Watching:'Choose another channel below or in TVTest. Exit TVTest to release the tuner.',
++    b2Target:'TVTEST CHANNELS',b2InUse:'TVTest is using this tuner.',b2Status:'YURI STATUS',b2Checking:'Checking Yuri…',b2Watching:'Switch channels here or in TVTest. Exit TVTest to release the tuner.',
 +    b2Unchecked:'Check the paired tuner before opening TVTest or scanning.',b2Ready:'Paired tuner is idle and ready.',
 +    b2Busy:'Tuner is busy or has not drained. Close other reception tasks first.',
 +    b2Discovered:'Yuri address found. Select and apply it, or check the current endpoint.',b2NoDiscovery:'Yuri not found by name. Enter its IPv4 address.',
@@ -748,7 +846,7 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/i18n.js b/src/GrIsdbtEvalSwitch/ui/i18n.js
 +    b2LibraryRemoteEmpty:'Yuri returned no channels. Saved channels on this PC were kept.',
 +    b2LibraryReadFailed:'Could not read the saved channel list.',b2LibrarySaveFailed:'Could not save the channel list. The previous list was kept.',
 +    b2LibrarySyncFailed:'Could not sync from Yuri. Saved channels on this PC were kept.',
-+    b2CardInserted:'CARD INSERTED',b2CardPaused:'A card is present. Identification waits until TVTest closes.',
++    b2CardInserted:'CARD INSERTED',b2CardPaused:'Card present. This console checks presence only.',
 +    b2CardUnidentified:'A card is present, but its response did not identify it as B-CAS.',b2CardReadyHelp:'B-CAS card recognized. This is separate from program entitlement and TVTest descrambling.',
 +    b2Completed:'Carriers reported',b2LockedCount:'Locked',b2Elapsed:'Elapsed',b2Release:'Tuner release',b2Drained:'Drained',b2NotDrained:'Not confirmed',
 +    b2Carrier:'Carrier',b2RequestedShort:'IF (MHz)',b2ActualShort:'Readback (MHz)',b2LockState:'Reception',b2FirstLock:'First lock (ms)',
@@ -762,7 +860,7 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/i18n.js b/src/GrIsdbtEvalSwitch/ui/i18n.js
 +  Object.assign(zh,{
 +    b2Title:'ISDB-S FPGA 接收机',b2Device:'Yuri 地址',b2Find:'查找 Yuri',b2Check:'检查接收机',
 +    b2Watch:'打开 TVTest',b2PlayChannel:'观看',b2SwitchChannel:'换台',b2Switching:'正在向 TVTest 发送换台指令…',b2Scan:'单频搜台',b2IdleChannel:'已保存频道',
-+    b2Target:'TVTEST 频道',b2Status:'YURI 状态',b2Checking:'正在检查 Yuri…',b2Watching:'可在下方或 TVTest 中换台。退出 TVTest 后释放接收机。',
++    b2Target:'TVTEST 频道',b2InUse:'TVTest 正在使用此接收机。',b2Status:'YURI 状态',b2Checking:'正在检查 Yuri…',b2Watching:'可用下拉菜单或在 TVTest 中换台。退出 TVTest 后释放接收机。',
 +    b2Unchecked:'请先检查配对的接收机，再打开 TVTest 或搜台。',b2Ready:'已配对，接收机空闲。',
 +    b2Busy:'接收机占用中或尚未排空。请先停止其他接收任务。',
 +    b2Discovered:'找到 Yuri 地址。可选择并应用该地址，或检查当前地址。',b2NoDiscovery:'未按名称找到 Yuri。可输入板子的 IPv4 地址。',
@@ -782,7 +880,7 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/i18n.js b/src/GrIsdbtEvalSwitch/ui/i18n.js
 +    b2LibraryRemoteEmpty:'Yuri 未返回频道。本机原有频道已保留。',
 +    b2LibraryReadFailed:'无法读取本机频道。',b2LibrarySaveFailed:'无法保存频道，已保留原有列表。',
 +    b2LibrarySyncFailed:'未能从 Yuri 同步，本机原有频道已保留。',
-+    b2CardInserted:'已插卡',b2CardPaused:'读卡器检测到卡片。识别等 TVTest 退出后再进行。',
++    b2CardInserted:'已插卡',b2CardPaused:'已插卡。控制台只检测在位状态，不向卡发指令。',
 +    b2CardUnidentified:'读卡器检测到卡片，但响应不足以确认它是 B-CAS。',b2CardReadyHelp:'已识别 B-CAS 卡。节目授权和 TVTest 是否成功解扰需另行确认。',
 +    b2Completed:'有回执载波',b2LockedCount:'锁定载波',b2Elapsed:'总耗时',b2Release:'接收机释放',b2Drained:'已排空',b2NotDrained:'未确认排空',
 +    b2Carrier:'载波',b2RequestedShort:'请求 IF (MHz)',b2ActualShort:'回读 IF (MHz)',b2LockState:'接收状态',b2FirstLock:'首次锁定 (ms)',
@@ -796,7 +894,7 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/i18n.js b/src/GrIsdbtEvalSwitch/ui/i18n.js
 +  Object.assign(ja,{
 +    b2Title:'ISDB-S FPGA 受信機',b2Device:'Yuri のアドレス',b2Find:'Yuri を検索',b2Check:'受信機を確認',
 +    b2Watch:'TVTest を開く',b2PlayChannel:'視聴',b2SwitchChannel:'選局',b2Switching:'TVTest に選局を指示しています…',b2Scan:'1 周波数をスキャン',b2IdleChannel:'保存済みチャンネル',
-+    b2Target:'TVTEST チャンネル',b2Status:'YURI の状態',b2Checking:'Yuri を確認中…',b2Watching:'下の一覧でも TVTest でも選局できます。TVTest を終了すると受信機が解放されます。',
++    b2Target:'TVTEST チャンネル',b2InUse:'TVTest がこの受信機を使用しています。',b2Status:'YURI の状態',b2Checking:'Yuri を確認中…',b2Watching:'プルダウンまたは TVTest で選局できます。TVTest を終了すると受信機が解放されます。',
 +    b2Unchecked:'視聴またはスキャンの前に、ペアリング済みの受信機を確認してください。',b2Ready:'ペアリング済みの受信機を利用できます。',
 +    b2Busy:'受信機が使用中、または終了処理中です。他の受信処理を終了してください。',
 +    b2Discovered:'Yuri が見つかりました。選択して適用するか、現在のアドレスを確認してください。',b2NoDiscovery:'名前から Yuri を検出できません。IPv4 アドレスを入力してください。',
@@ -816,7 +914,7 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/i18n.js b/src/GrIsdbtEvalSwitch/ui/i18n.js
 +    b2LibraryRemoteEmpty:'Yuri にチャンネルがありません。この PC の一覧は保持されています。',
 +    b2LibraryReadFailed:'この PC の一覧を読み込めません。',b2LibrarySaveFailed:'チャンネルを保存できませんでした。以前の一覧は保持されています。',
 +    b2LibrarySyncFailed:'Yuri と同期できませんでした。この PC の一覧は保持されています。',
-+    b2CardInserted:'カード挿入済み',b2CardPaused:'カード挿入を検知しました。TVTest の終了後に確認します。',
++    b2CardInserted:'カード挿入済み',b2CardPaused:'挿入状態のみを表示します。コンソールからカードにコマンドを送りません。',
 +    b2CardUnidentified:'カード挿入を検知しましたが、応答から B-CAS と確認できませんでした。',b2CardReadyHelp:'B-CAS カードを確認しました。番組の視聴権限や TVTest のデスクランブルとは別です。',
 +    b2Completed:'応答あり',b2LockedCount:'ロック',b2Elapsed:'所要時間',b2Release:'受信機の解放',b2Drained:'排出完了',b2NotDrained:'未確認',
 +    b2Carrier:'搬送波',b2RequestedShort:'指定 IF (MHz)',b2ActualShort:'実測 IF (MHz)',b2LockState:'受信状態',b2FirstLock:'初回ロック (ms)',
@@ -833,7 +931,22 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/i18n.js b/src/GrIsdbtEvalSwitch/ui/i18n.js
 diff --git a/src/GrIsdbtEvalSwitch/ui/scheduler.html b/src/GrIsdbtEvalSwitch/ui/scheduler.html
 --- a/src/GrIsdbtEvalSwitch/ui/scheduler.html
 +++ b/src/GrIsdbtEvalSwitch/ui/scheduler.html
-@@ -27,8 +27,10 @@
+@@ -20,15 +20,24 @@
+   </header>
+ 
+   <section class="command-band" aria-label="Receiver controls" data-i18n-aria="receiverControls">
+-    <div class="channel-block"><span class="eyebrow" data-i18n="channel">CURRENT CHANNEL</span><div class="channel-name" id="channel">Waiting for TVTest</div></div>
++    <div class="channel-block"><span class="eyebrow" data-i18n="channel">CURRENT CHANNEL</span>
++      <div id="channelDisplay">
++        <div class="channel-name" id="channel">Waiting for TVTest</div>
++        <span id="yuriSid" class="mono" hidden></span>
++        <svg id="yuriArrow" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="m5 8 5 5 5-5"/></svg>
++        <select id="yuriChannel" data-i18n-aria="b2Target" aria-label="TVTest channels" disabled hidden></select>
++      </div>
++    </div>
+     <section class="reception-summary" id="receptionSummary" aria-label="Reception status" data-i18n-aria="receptionStatus" data-state="unknown"><div><span class="eyebrow" data-i18n="receptionStatus">RECEPTION</span><strong id="receptionState" role="status">Waiting</strong></div><div class="reception-rates" aria-label="D E S growth rates" data-i18n-aria="desGrowth"><span>D <b id="receptionD">—</b><small>/s</small></span><span>E <b id="receptionE">—</b><small>/s</small></span><span>S <b id="receptionS">—</b><small>/s</small></span></div><div class="reception-offset"><span data-i18n="frequencyOffset">Frequency offset</span><span><b id="receptionCfo">—</b> Hz</span></div><div class="cas-status" id="casStatus"><span>B-CAS</span><strong id="casState" role="status" data-state="unknown"><span id="casMark" aria-hidden="true"></span><span id="casLabel">NOT CHECKED</span></strong></div></section>
+     <div class="receiver-status"><span class="eyebrow" data-i18n="receiverStatus">RECEIVER STATUS</span><p id="message" role="status">Connecting to the local controller…</p></div>
+     <div class="command-actions">
        <button type="button" id="toggle" class="button primary" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v8M5.2 4.8a7 7 0 1 0 9.6 0"/></svg><span id="toggleLabel" data-i18n="start">Start receiver</span></button>
        <button type="button" id="focus" class="button" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4H3v13h13v-5M11 3h6v6M8 12l9-9"/></svg><span data-i18n="openTv">Open TVTest</span></button>
        <button type="button" id="scan" class="button" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="m12 12 5 5M8 5v6M5 8h6"/></svg><span id="scanLabel" data-i18n="scanChannels">Scan & import</span></button>
@@ -846,7 +959,7 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/scheduler.html b/src/GrIsdbtEvalSwitch/ui/
    <section class="device-config" aria-label="IIO device">
      <label for="deviceUri" data-i18n="iioDevice">IIO device address</label>
      <div class="device-config-input"><input id="deviceUri" type="text" spellcheck="false" autocomplete="off" placeholder="ip:192.0.2.10" aria-describedby="deviceStatus"><button id="applyDevice" type="button" class="button" data-i18n="deviceApply" disabled>Apply</button><button id="discoverDevices" type="button" class="button" data-i18n="deviceDiscover" disabled>Scan IIO devices</button></div>
-@@ -39,6 +41,46 @@
+@@ -39,6 +48,48 @@
    <div class="notice" id="casNotice" role="status" hidden></div>
    <div class="notice error" id="antennaNotice" role="status" hidden></div>
    <section id="scanProgress" class="scan-progress" role="status" aria-live="polite" aria-busy="false" aria-label="Channel scan progress" data-i18n-aria="scanProgressLabel" hidden><div><strong id="scanStage">Preparing scan</strong><span id="scanCount" class="mono">—</span></div><progress id="scanBar" max="100" aria-label="Overall scan progress" data-i18n-aria="scanProgressTotal"></progress><p id="scanMessage" class="scan-message">Preparing scan</p><p id="scanDetail">—</p></section>
@@ -874,30 +987,40 @@ diff --git a/src/GrIsdbtEvalSwitch/ui/scheduler.html b/src/GrIsdbtEvalSwitch/ui/
 +  </section>
 +  <section id="yuriLibrary" class="scan-progress" aria-labelledby="yuriLibraryTitle" hidden>
 +    <div class="b2-library-head">
-+      <div><h2 id="yuriLibraryTitle" data-i18n="b2LibraryTitle">Saved channels</h2><p id="yuriLibraryCount"></p></div>
++      <div><h2 id="yuriLibraryTitle"><button id="yuriLibraryToggle" type="button" aria-expanded="false" aria-controls="yuriLibraryBody"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span data-i18n="b2LibraryTitle">Saved channels</span></button></h2><p id="yuriLibraryCount"></p></div>
 +      <button type="button" id="yuriSyncChannels" class="button" disabled data-i18n="b2LibrarySync">Sync from Yuri</button>
 +    </div>
-+    <div class="b2-library-controls">
-+      <label for="yuriChannelFilter" data-i18n="b2LibraryFilter">Find channel</label>
-+      <input type="search" id="yuriChannelFilter" spellcheck="false" autocomplete="off">
-+    </div>
 +    <p id="yuriLibraryStatus" role="status" hidden></p>
-+    <p id="yuriLibraryEmpty" hidden></p>
-+    <div id="yuriChannelScroll" class="b2-table-scroll b2-library-scroll" tabindex="0" role="region" aria-labelledby="yuriLibraryTitle">
-+      <table class="b2-scan-table b2-library-table">
-+        <thead><tr><th scope="col" data-i18n="b2LibraryChannel">Channel</th><th scope="col" data-i18n="b2Carrier">Carrier</th><th scope="col">TS_ID</th><th scope="col">SID</th><th scope="col">ONID</th><th scope="col" data-i18n="b2LibrarySource">Saved from</th><th scope="col">TVTest</th></tr></thead>
-+        <tbody id="yuriServices"></tbody>
-+      </table>
++    <div id="yuriLibraryBody" hidden>
++      <div class="b2-library-controls">
++        <label for="yuriChannelFilter" data-i18n="b2LibraryFilter">Find channel</label>
++        <input type="search" id="yuriChannelFilter" spellcheck="false" autocomplete="off">
++      </div>
++      <p id="yuriLibraryEmpty" hidden></p>
++      <div id="yuriChannelScroll" class="b2-table-scroll b2-library-scroll" tabindex="0" role="region" aria-labelledby="yuriLibraryTitle">
++        <table class="b2-scan-table b2-library-table">
++          <thead><tr><th scope="col" data-i18n="b2LibraryChannel">Channel</th><th scope="col" data-i18n="b2Carrier">Carrier</th><th scope="col">TS_ID</th><th scope="col">SID</th><th scope="col">ONID</th><th scope="col" data-i18n="b2LibrarySource">Saved from</th><th scope="col">TVTest</th></tr></thead>
++          <tbody id="yuriServices"></tbody>
++        </table>
++      </div>
 +    </div>
 +  </section>
  
    <section class="readout-band" aria-label="Primary signal measurements" data-i18n-aria="primaryMeasurements">
      <div class="readout"><span class="eyebrow">MER</span><div><strong id="mer">—</strong><span class="unit">dB</span></div><span class="readout-note" data-i18n="merNote">Modulation error ratio</span></div>
+@@ -153,6 +204,7 @@
+ <script src="history-metrics.js"></script>
+ <script src="scan-progress-state.js"></script>
+ <script src="receiver-setup.js"></script>
++<script src="satellite.js"></script>
+ <script src="console.js"></script>
+ </body>
+ </html>
 diff --git a/src/GrIsdbtEvalSwitch/YuriB2Receiver.cs b/src/GrIsdbtEvalSwitch/YuriB2Receiver.cs
 new file mode 100644
 --- /dev/null
 +++ b/src/GrIsdbtEvalSwitch/YuriB2Receiver.cs
-@@ -0,0 +1,558 @@
+@@ -0,0 +1,576 @@
 +using System.Diagnostics;
 +using System.Globalization;
 +using System.Net;
@@ -1185,6 +1308,7 @@ new file mode 100644
 +    private async Task HandleYuriB2Async(string? action, JsonElement request)
 +    {
 +        if (_closing || _yuriB2 is null) return;
++        if (action is "viewBml" or "liveBml") { await OpenDataBroadcastAsync(request, action == "liveBml"); return; }
 +        // LIST uses its own read-only connection; playback need not be stopped to refresh a channel list.
 +        if (action == "syncYuriChannels")
 +        {
@@ -1206,6 +1330,9 @@ new file mode 100644
 +            if (_yuriOperation == "watch" && _yuriPlayback is { } playback && action == "yuriPlayChannel" && !_yuriSwitching)
 +            {
 +                _yuriSwitching = true;
++                ++_selectionSequence;
++                _observationTime = null;
++                _yuriTelemetry = null;
 +                _yuriPlaybackError = null;
 +                Publish();
 +                try
@@ -1283,16 +1410,25 @@ new file mode 100644
 +            if (selected is not null)
 +            {
 +                _yuriOperation = "watch";
++                _observationTime = null;
 +                _yuriPlaybackError = null;
 +                Publish();
-+                if (_yuriActiveCardCheck is not null) await _yuriActiveCardCheck;
 +                if (_closing) return;
 +                var playerRows = YuriPlayback.Catalogue(_yuriChannels, _yuriNhkAllowed)
-+                    .Select(ch => _yuriChannelReference?.NameFor(ch) is { } name ? ch with { Name = name } : ch).ToArray();
++                    .Select(WithChannelName).ToArray();
 +                _yuriPlayback = _yuriB2.CreatePlayback(_paths.StateRoot, playerRows, selected, _yuriNhkAllowed);
 +                _yuriLastRequestedChannel = selected;
 +                Publish();
-+                await _yuriB2.WatchCatalogueAsync(_yuriHost, _yuriPlayback);
++                using (var bank = new DataWindow(_yuriPlayback.Request))
++                {
++                    _dataWindow = bank;
++                    try {
++                        var player = _yuriB2.WatchCatalogueAsync(_yuriHost, _yuriPlayback);
++                        await ObservePlaybackAsync(_yuriPlayback, player);
++                        await player;
++                    }
++                    finally { _dataWindow = null; }
++                }
 +                if (!_closing) await RefreshYuriAsync();
 +            }
 +            if (scan)
@@ -1318,6 +1454,7 @@ new file mode 100644
 +            if (selected is not null)
 +            {
 +                _yuriPlayback = null;
++                _observationTime = null;
 +                _yuriLastRequestedChannel = null;
 +                _yuriPlaybackError = null;
 +            }
@@ -1419,6 +1556,9 @@ new file mode 100644
 +        return new(1, "", "", false);
 +    }
 +
++    private YuriChannel WithChannelName(YuriChannel row) =>
++        _yuriChannelReference?.NameFor(row) is { } name ? row with { Name = name } : row;
++
 +    private void PublishYuriB2()
 +    {
 +        var scanning = _yuriOperation == "scan";
@@ -1443,9 +1583,10 @@ new file mode 100644
 +            yuriB2 = new
 +            {
 +                operation = _yuriOperation, status = _yuriStatus, detail = _yuriDetail, telemetry = _yuriTelemetry,
++                observedAt = _observationTime,
 +                scanReport = _yuriScanReport, bsPlan = _yuriBsPlan, planCount = _yuriScanPlan.Length, allowNhk = _yuriNhkAllowed,
 +                watchReady, canOpenTv = playable.Count > 0, switching = _yuriSwitching, playbackError = _yuriPlaybackError,
-+                requestedChannel = _yuriLastRequestedChannel,
++                requestedChannel = _yuriLastRequestedChannel is { } requested ? WithChannelName(requested) : null,
 +                libraryStatus = _yuriLibraryStatus, libraryError = _yuriLibraryError,
 +                channels = _yuriChannels.Where(row => _yuriNhkAllowed || !row.Nhk)
 +                    .Select(row => new {
@@ -1696,3 +1837,497 @@ new file mode 100644
 +        { return (IntPtr.Zero, 0); }
 +    }
 +}
+diff --git a/src/GrIsdbtEvalSwitch/DataWindow.cs b/src/GrIsdbtEvalSwitch/DataWindow.cs
+new file mode 100644
+--- /dev/null
++++ b/src/GrIsdbtEvalSwitch/DataWindow.cs
+@@ -0,0 +1,74 @@
++using System.IO.MemoryMappedFiles;
++using System.Text.Json;
++
++namespace GrIsdbtEvalSwitch;
++
++// No file-backed mapping. The packet writer cannot block the viewer on the parser.
++internal sealed class DataWindow : IDisposable
++{
++    private const int Offset=8200, Capacity=65536, Size=Offset+Capacity*188;
++    private readonly MemoryMappedFile _map;
++    private readonly MemoryMappedViewAccessor _view;
++    private bool _closed;
++    public DataWindow(string request)
++    {
++        var id=Path.GetFileName(Path.GetDirectoryName(request));
++        _map=MemoryMappedFile.CreateNew(@"Local\YuriBML-"+id, Size);
++        _view=_map.CreateViewAccessor();
++    }
++    private unsafe bool State(int from,int to)
++    {
++        byte* bytes=null;
++        _view.SafeMemoryMappedViewHandle.AcquirePointer(ref bytes);
++        try {return Interlocked.CompareExchange(ref *(int*)bytes,to,from)==from;}
++        finally {_view.SafeMemoryMappedViewHandle.ReleasePointer();}
++    }
++    private void Disarm()
++    {
++        if(_closed)return;
++        for(int i=0;i<10000;i++){
++            if(State(1,0)||State(3,0)||State(0,0))return;
++            Thread.SpinWait(32);
++        }
++        throw new InvalidDataException("Busy data bank");
++    }
++    public async Task<byte[]> CollectAsync(JsonElement transport,Func<bool> current,CancellationToken token)
++    {
++        Disarm();
++        var mask=new byte[8192];
++        mask[0]=1;
++        var pmt=transport.GetProperty("pmt_pid").GetInt32();
++        if(pmt is < 16 or > 8190)throw new InvalidDataException();
++        mask[pmt]=1;
++        var data=0;
++        foreach(var item in transport.GetProperty("pids").EnumerateArray()){
++            if(item.GetProperty("role").GetString()!="dsmcc")continue;
++            int pid=item.GetProperty("pid").GetInt32();
++            if(pid is <16 or >8190 || pid==pmt)throw new InvalidDataException();
++            mask[pid]=1;
++            data++;
++        }
++        if(data==0)throw new InvalidDataException();
++        _view.WriteArray(8,mask,0,mask.Length);
++        _view.Write(4,0);
++        if(!State(0,1))throw new InvalidDataException();
++        try {
++            for(int step=0;step<120;step++){
++                await Task.Delay(250,token);
++                if(_closed || !current())throw new OperationCanceledException();
++                if(_view.ReadInt32(0)==3)break;
++            }
++        } finally {Disarm();}
++        int count=_view.ReadInt32(4);
++        if(count<=0 || count>Capacity)throw new InvalidDataException();
++        var buffer=new byte[count*188];
++        _view.ReadArray(Offset,buffer,0,buffer.Length);
++        return buffer;
++    }
++    public void Dispose()
++    {
++        if(_closed)return;
++        try {Disarm();}
++        finally {_closed=true;_view.Dispose();_map.Dispose();}
++    }
++}
+diff --git a/src/GrIsdbtEvalSwitch/YuriMonitor.cs b/src/GrIsdbtEvalSwitch/YuriMonitor.cs
+new file mode 100644
+--- /dev/null
++++ b/src/GrIsdbtEvalSwitch/YuriMonitor.cs
+@@ -0,0 +1,151 @@
++using System.Diagnostics;
++using System.Net;
++using System.Net.Sockets;
++using System.Text.Json;
++
++namespace GrIsdbtEvalSwitch;
++
++internal sealed partial class SchedulerForm
++{
++    private bool _readingData;
++    private long _selectionSequence;
++    private DataWindow? _dataWindow;
++
++    // Owned launcher publishes the existing SSH relay's loopback port. Never
++    // initiate a TUNE/STREAM/STOP from this observer. Old services use STATUS.
++    private async Task ObservePlaybackAsync(YuriPlayback viewer, Task player)
++    {
++        var ready = Path.Combine(Path.GetDirectoryName(viewer.Request)!, "ready.json");
++        string command = "OBSERVE";
++        TcpClient? tcp=null;
++        try {
++        while (!player.IsCompleted && !_closing)
++        {
++            await Task.WhenAny(player, Task.Delay(450));
++            if (player.IsCompleted || _closing) return;
++            try
++            {
++                if (_yuriSwitching || !File.Exists(ready)) continue;
++                var selection = _selectionSequence;
++                using var record = JsonDocument.Parse(await File.ReadAllTextAsync(ready));
++                if (!record.RootElement.TryGetProperty("monitor_port", out var port)) return;
++                using var timeout = CancellationTokenSource.CreateLinkedTokenSource(_yuriClosing.Token);
++                timeout.CancelAfter(1400);
++                var token = timeout.Token;
++                if(tcp is null) {
++                    tcp = new TcpClient(AddressFamily.InterNetwork);
++                    await tcp.ConnectAsync(IPAddress.Loopback, port.GetInt32(), token);
++                }
++                var stream = tcp.GetStream();
++                await stream.WriteAsync(System.Text.Encoding.ASCII.GetBytes(command + "\n"), token);
++                var buffer = new byte[131072];
++                int count = 0;
++                while (count < buffer.Length)
++                {
++                    var n = await stream.ReadAsync(buffer.AsMemory(count), token);
++                    if (n == 0) throw new EndOfStreamException();
++                    count += n;
++                    if (buffer[count - 1] == 10) break;
++                }
++                using var json = JsonDocument.Parse(buffer.AsMemory(0, count));
++                var value = json.RootElement;
++                if (!value.GetProperty("ok").GetBoolean() && command == "OBSERVE")
++                {
++                    command = "STATUS";
++                    continue;
++                }
++                if (value.GetProperty("project").GetString() != "LibreYuriTuner" ||
++                    value.GetProperty("backend").GetString() != "b2" || value.GetProperty("version").GetInt32()!=1)
++                    throw new InvalidDataException();
++                if (player.IsCompleted || _closing) return;
++                if (_yuriSwitching || selection != _selectionSequence) continue;
++                _yuriTelemetry = value.Clone();
++                _observationTime = DateTimeOffset.UtcNow;
++            }
++            catch (Exception ex) when (ex is IOException or SocketException or JsonException or InvalidDataException
++                or OperationCanceledException or KeyNotFoundException or InvalidOperationException or FormatException
++                or ArgumentException or UnauthorizedAccessException)
++            {
++                tcp?.Dispose();
++                tcp=null;
++                _yuriTelemetry = null;
++                _observationTime = null;
++            }
++            if (!_closing && !player.IsCompleted) Publish();
++        }
++        } finally {tcp?.Dispose();}
++    }
++
++    private DateTimeOffset? _observationTime;
++
++    private async Task OpenDataBroadcastAsync(JsonElement request, bool live)
++    {
++        if (_readingData || !request.TryGetProperty("sid",out var number) ||
++            !number.TryGetInt32(out var sid) || sid is <1 or >65535) return;
++        _readingData = true;
++        Process? child = null;
++        try
++        {
++            byte[]? packets=null;
++            var input="-";
++            var observed=_yuriTelemetry;
++            var bank=_dataWindow;
++            var selection=_selectionSequence;
++            var session=live?observed?.GetProperty("session").GetUInt32():null;
++            var epoch=live?observed?.GetProperty("fpga").GetProperty("epoch").GetUInt32():null;
++            bool Current()=>!_closing && !_yuriSwitching && bank==_dataWindow && selection==_selectionSequence &&
++                _observationTime is { } at && DateTimeOffset.UtcNow-at<TimeSpan.FromSeconds(2) &&
++                _yuriTelemetry is { } r && r.GetProperty("locked").GetBoolean() &&
++                r.GetProperty("fpga").GetProperty("epoch").GetUInt32()==epoch &&
++                r.GetProperty("session").GetUInt32()==session && r.GetProperty("sid").GetInt32()==sid;
++            if(live) {
++                if(bank is null || observed is null || session is null or 0 || !Current())throw new InvalidDataException();
++                _web.CoreWebView2.PostWebMessageAsJson("""{"bmlState":"capturing"}""");
++                packets=await bank.CollectAsync(observed.Value.GetProperty("transport"),Current,_yuriClosing.Token);
++            } else {
++                using var choice = new OpenFileDialog { Filter = "MPEG-TS|*.ts", CheckFileExists = true };
++                if (choice.ShowDialog(this) != DialogResult.OK) return;
++                var file = new FileInfo(choice.FileName);
++                if (file.Extension.ToLowerInvariant()!=".ts" || file.FullName.StartsWith(@"\\") ||
++                    (file.Attributes & FileAttributes.ReparsePoint)!=0) throw new InvalidDataException();
++                input=file.FullName;
++            }
++            var parser = Path.Combine(AppContext.BaseDirectory,"data-reader","yurituner","bml.py");
++            var start = new ProcessStartInfo("python.exe") {
++                UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,
++                RedirectStandardInput=live,
++                ArgumentList = { "-I", "-B", parser, input, sid.ToString(System.Globalization.CultureInfo.InvariantCulture) }
++            };
++            _web.CoreWebView2.PostWebMessageAsJson("""{"bmlState":"loading"}""");
++            child = Process.Start(start) ?? throw new IOException();
++            using var deadline = CancellationTokenSource.CreateLinkedTokenSource(_yuriClosing.Token);
++            deadline.CancelAfter(TimeSpan.FromSeconds(45));
++            if (packets is not null) {
++                await child.StandardInput.BaseStream.WriteAsync(packets,deadline.Token);
++                child.StandardInput.Close();
++            }
++            var data = await child.StandardOutput.ReadToEndAsync(deadline.Token);
++            await child.WaitForExitAsync(deadline.Token);
++            if (child.ExitCode!=0 || data.Length>16000000) throw new InvalidDataException();
++            using var doc = JsonDocument.Parse(data);
++            if(live && (!Current() || doc.RootElement.GetProperty("tsid").GetInt32()!=observed!.Value.GetProperty("tsid").GetInt32()))
++                throw new InvalidDataException();
++            if (!_closing) _web.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new { bml=doc.RootElement, session }));
++        }
++        catch (Exception ex) when (ex is IOException or JsonException or InvalidDataException or OperationCanceledException
++            or System.ComponentModel.Win32Exception or UnauthorizedAccessException or InvalidOperationException
++            or KeyNotFoundException or FormatException)
++        {
++            if (!_closing) _web.CoreWebView2.PostWebMessageAsJson("""{"bmlState":"failed"}""");
++        }
++        finally
++        {
++            if (child is not null) {
++                try { if (!child.HasExited) child.Kill(); }
++                catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception) { }
++                child.Dispose();
++            }
++            _readingData = false;
++        }
++    }
++}
+diff --git a/src/GrIsdbtEvalSwitch/ui/satellite.js b/src/GrIsdbtEvalSwitch/ui/satellite.js
+new file mode 100644
+--- /dev/null
++++ b/src/GrIsdbtEvalSwitch/ui/satellite.js
+@@ -0,0 +1,254 @@
++// Satellite-only panel. Never interpret broadcast markup in the WebView.
++(() => {
++  if(document.body.dataset.receiver!=='b2')return;
++  const $=id=>document.getElementById(id);
++  const tr=(en,zh,ja)=>({zh,ja})[window.ReceiverI18n.locale]||en;
++  const panel=document.createElement('details');
++  panel.className='sat-monitor';
++  panel.id='satDiagnostics';
++  const grid=document.querySelector('.analysis-grid');
++  grid.before(panel);
++  const summary=document.createElement('summary');
++  panel.append(summary,grid);
++  grid.querySelector('.check-control').hidden=true;
++  const side=grid.querySelector('.signal-panel');
++  const table=document.createElement('dl');
++  table.className='metric-list';
++  const title=document.createElement('h2'), note=document.createElement('p');
++  note.className='signal-footnote';
++  side.replaceChildren(title,table,note);
++  const debug=document.createElement('details'), debugTitle=document.createElement('summary');
++  const diagnostics=document.createElement('div');
++  diagnostics.className='sat-counters';
++  debug.append(debugTitle,diagnostics);panel.append(debug);
++  const groups=Array.from({length:4},()=>{
++    const list=document.createElement('dl'),header=document.createElement('h3');
++    list.className='metric-list';
++    const box=document.createElement('section');box.append(header,list);diagnostics.append(box);
++    const cells=Array.from({length:5},()=>{
++      const row=document.createElement('div'),k=document.createElement('dt'),v=document.createElement('dd');
++      row.append(k,v);list.append(row);return [k,v];
++    });
++    return (name,pairs)=>{
++      header.textContent=name;
++      cells.forEach(([k,v],index)=>{
++        k.textContent=pairs[index][0];v.textContent=pairs[index][1]??'—';
++      });
++    };
++  });
++  const fields=['mer','evm','rs','rssi','gain','cc','tei','fifo','tmcc','age'];
++  const rows=fields.map(()=>{
++    const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
++    row.append(dt,dd);table.append(row);return [dt,dd];
++  });
++  const data=document.createElement('details');
++  data.className='sat-monitor';
++  panel.after(data);
++  const heading=document.createElement('summary'), toolbar=document.createElement('div');
++  const label=document.createElement('label'), sid=document.createElement('input'), open=document.createElement('button');
++  const select=document.createElement('select'), caption=document.createElement('p'), canvas=document.createElement('canvas');
++  canvas.width=960;canvas.height=540;canvas.hidden=true;
++  canvas.setAttribute('role','img');canvas.setAttribute('aria-label','BML');
++  label.textContent='SID ';sid.type='number';sid.min=1;sid.max=65535;sid.value=151;label.append(sid);
++  toolbar.className='sat-tools';select.hidden=true;select.setAttribute('aria-label','BML');
++  open.className='button';
++  const live=document.createElement('button');
++  live.className='button primary';
++  let session=null,liveSid=null,bookKey='';
++  live.onclick=()=>bridge?.postMessage({action:'liveBml',sid:liveSid});
++  toolbar.append(live,label,open,select);data.append(heading,toolbar,caption,canvas);
++  const keys=document.createElement('div'), articles=document.createElement('select');
++  const article=document.createElement('article');
++  keys.className='sat-tools sat-keys';
++  keys.hidden=articles.hidden=article.hidden=true;
++  article.className='sat-article';
++  articles.setAttribute('aria-label','ANN');
++  canvas.before(keys);canvas.after(article);
++  // Local shortcuts for the recorded BS-01 profile, never a broadcast URL.
++  const target=(name)=>book?.pages.findIndex(p=>p.name===name+'.bml'&&
++    p.pid===book.pages[0].pid+(name==='weather'?1:0));
++  const remote=['top','recommend','event','news','weather'].map((name,i)=>{
++    const key=document.createElement('button');
++    key.className='button';key.dataset.page=name;
++    key.style.setProperty('--key',['var(--line)','#488afb','#ef5054','#47cf75','#efbd36'][i]);
++    key.onclick=()=>{
++      const index=target(name);
++      if(index>=0){select.selectedIndex=index;changePage();}
++    };
++    keys.append(key);return key;
++  });
++  keys.append(articles);
++  heading.setAttribute('aria-keyshortcuts','D');
++  document.addEventListener('keydown',event=>{
++    if(event.defaultPrevented||event.isComposing||event.repeat||event.ctrlKey||event.altKey||event.metaKey||
++       event.target.closest?.('input,select,textarea,[contenteditable=true]')||document.querySelector('dialog[open]'))return;
++    if(event.key.toLowerCase()==='d'){
++      event.preventDefault();data.open=!data.open;
++      heading.focus({preventScroll:true});
++      if(data.open){
++        data.scrollIntoView({block:'start'});
++        if(!book&&!live.disabled)live.click();
++      }
++    }else if(data.open&&!keys.hidden&&data.contains(event.target)){
++      const color=['ColorF0Red','ColorF1Green','ColorF2Yellow','ColorF3Blue'].indexOf(event.key);
++      if(color>=0){event.preventDefault();remote[[2,3,4,1][color]].click();}
++    }
++  });
++  const bridge=window.chrome?.webview;
++  let book=null, generation=0, phase='idle', previous='',quality=null, service=null;
++  async function paint(){
++    const page=book?.pages[select.selectedIndex], version=++generation;
++    canvas.hidden=true;
++    article.hidden=true;article.textContent='';
++    if(!page)return;
++    const ctx=canvas.getContext('2d');
++    ctx.fillStyle=page.news?.length?'#edf1f5':'#050a11';ctx.fillRect(0,0,960,540);
++    for(const item of page.items.slice(0,256)){
++      const {x,y,w,h}=item;
++      if(![x,y,w,h].every(Number.isFinite)||w<=0||h<=0)continue;
++      if(Number.isInteger(item.image)){
++        const url=book.images[item.image];
++        if(typeof url!=='string'||!/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(url))continue;
++        const img=new Image();
++        img.src=url;
++        try {await img.decode();} catch {continue;}
++        if(version!==generation)return;
++        ctx.drawImage(img,x,y,w,h);
++      } else if(typeof item.text==='string'){
++        ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
++        ctx.font=item.size+'px "Yu Gothic", sans-serif';ctx.textBaseline='top';
++        ctx.fillStyle='rgb('+item.rgb.join(',')+')';
++        let line='',offset=0;
++        for(const ch of item.text){
++          if(ch==='\n'||ctx.measureText(line+ch).width>w){
++            ctx.fillText(line,x,y+offset);offset+=item.size*1.2;line='';
++          }
++          if(ch!=='\n')line+=ch;
++        }
++        ctx.fillText(line,x,y+offset);ctx.restore();
++      }
++    }
++    if(version!==generation)return;
++    if(page.news?.length){
++      ctx.textBaseline='top';
++      ctx.font='bold 16px "Yu Gothic", sans-serif';
++      if(page.name==='top.bml'){
++        ctx.fillStyle='#fff';ctx.fillText(page.news[0].title,392,362,532);
++      }else if(page.name==='news.bml'){
++        const at=Math.max(0,articles.selectedIndex),row=page.news[at];
++        ctx.fillStyle='#152f51';ctx.fillRect(432,26,479,268);
++        ctx.textAlign='center';ctx.fillStyle='#dbe8ff';ctx.fillText('TV  ·  SID '+book.sid,672,150);
++        ctx.textAlign='start';
++        for(let j=0,first=Math.floor(at/5)*5;j<5&&first+j<page.news.length;j++){
++          ctx.fillStyle=first+j===at?'#075ea4':'#253752';
++          ctx.fillText((first+j===at?'▶ ':'   ')+page.news[first+j].title,52,110+j*35,356);
++        }
++        ctx.fillStyle='#122e49';ctx.font='bold 20px "Yu Gothic", sans-serif';
++        ctx.fillText(row.title,58,314,814);
++        ctx.font='17px "Yu Gothic", sans-serif';
++        const excerpt=Array.from(row.body.replace(/\s+/g,' '));
++        for(let j=0;j<5;j++)ctx.fillText(excerpt.slice(j*48,j*48+48).join(''),58,352+j*24,832);
++        article.textContent=row.body;article.hidden=false;
++      }
++    }
++    canvas.hidden=false;
++  }
++  function changePage(){
++    const page=book?.pages[select.selectedIndex];
++    keys.hidden=!(book?.sid===151&&book.pages[0]?.name==='top.bml'&&book.pages[0].news?.length);
++    for(const key of remote){
++      const name=key.dataset.page+'.bml';
++      key.disabled=keys.hidden||target(key.dataset.page)<0;
++      key.setAttribute('aria-pressed',String(page?.name===name));
++    }
++    articles.replaceChildren();
++    if(page?.name==='news.bml')for(const [i,row] of (page.news||[]).entries()){
++      articles.add(new Option((i+1)+' · '+row.title));
++    }
++    articles.hidden=!articles.length;
++    paint();
++  }
++  select.onchange=changePage;articles.onchange=paint;
++  open.onclick=()=>{
++    if(!sid.checkValidity()||!Number.isInteger(sid.valueAsNumber))return;
++    bridge?.postMessage({action:'viewBml',sid:sid.valueAsNumber});
++  };
++  function broadcast(){
++    const names=tr(['Home','Picks','Events','News','Weather'],['首页','推荐','活动','新闻','天气'],['トップ','イチオシ','イベント','ニュース','天気']);
++    remote.forEach((key,i)=>{if(key.textContent!==names[i])key.textContent=names[i];});
++    heading.textContent='[d]  '+tr('Data broadcast','数据广播','データ放送')+'  ·  BML'+(service?'  /  '+service:'');
++    open.textContent=tr('Open clear TS','打开已解扰 TS','復号済み TS を開く');
++    open.disabled=['loading','capturing'].includes(phase)||!bridge;
++    live.disabled=open.disabled||!liveSid;
++    live.textContent=tr('Read current service','接收当前台','現在の放送を受信');
++    caption.textContent=phase==='capturing'?tr('Reading carousel · Up to 30 s','接收轮播中 · 最长 30 秒','受信中 · 最大 30 秒'):
++      phase==='loading'?tr('Reading…','正在解析…','解析中…'):
++      phase==='failed'?tr('Unable to read TS','无法解析该 TS','TS を解析できません'):
++      book?(book.pages.length?'SID '+book.sid+' · '+book.pages.length+' / '+book.parsed+' BML · '+
++        (session?tr('Live snapshot · Scripts off','实收快照 · 脚本已禁用','受信画面 · スクリプト無効'):tr('Static replay · Scripts off','静态回放 · 脚本已禁用','静的再生 · スクリプト無効')):
++        tr('No drawable BML for this service.','该 SID 没有可绘制的 BML 页面。','表示できる BML がありません。')):
++      tr('Clear packets only · No card or return channel','仅读取明流 · 数据页不访问卡或网络','平文のみ · データ画面からカード・通信へのアクセスなし');
++  }
++  bridge?.addEventListener('message',({data:msg})=>{
++    if(!msg?.bml&&!msg?.bmlState)return;
++    phase=msg.bmlState||'ready';book=msg.bml||null;session=msg.session||null;
++    bookKey=session?previous:'';
++    select.replaceChildren();
++    for(const page of book?.pages||[]){
++      const option=document.createElement('option');
++      option.textContent=page.name+'  ·  '+page.pid+' / '+page.module;
++      select.append(option);
++    }
++    select.hidden=!select.length;broadcast();changePage();
++  });
++  // Report RS integrity on newly received packets only. Never apply terrestrial
++  // quality thresholds or infer RF quality from RSSI or a stale counter.
++  let base=null;
++  function view(b){
++    const r=b.telemetry||{}, f=r.fpga||{}, s=r.symbols||{}, ts=r.transport||{};
++    const age=Date.now()-Date.parse(b.observedAt);
++    const active=b.operation==='watch'&&!b.switching&&r.state==='playing'&&r.session>0&&r.locked&&
++      f.valid&&age>=0&&age<1800&&f.age_ms>=0&&f.age_ms<550;
++    const key=active?[r.session,r.actual_if_hz,r.tsid,r.sid,f.epoch].join(':'):'';
++    const available=!!(active&&s.source==='SYM1'&&s.epoch===f.epoch&&Number.isFinite(r.symbol_age_ms)&&
++      r.symbol_age_ms>=0&&r.symbol_age_ms+age<1500&&Array.isArray(s.points)&&s.points.length===1024);
++    if(key!==previous){base=null;quality=null;previous=key;}
++    if(active&&base?.at!==b.observedAt){
++      const packets=ts.packets-base?.packets,bad=ts.rs_bad_tags-base?.bad;
++      quality=packets>0&&bad>=0&&bad<=packets?100*(1-bad/packets):null;
++      base={at:b.observedAt,packets:ts.packets,bad:ts.rs_bad_tags};
++    }
++    const lanes=active?(ts.pids||[]).filter(row=>row.role==='dsmcc'):[];
++    if(session&&(!active||session!==r.session||bookKey!==key)){
++      session=null;book=null;phase='idle';select.replaceChildren();select.hidden=true;changePage();
++    }
++    liveSid=lanes.length&&Number.isInteger(ts.pmt_pid)&&r.backend==='b2'?r.sid:null;
++    service=lanes.length?lanes.length+' DSM-CC PID'+(lanes.some(x=>x.encrypted>0)?' · '+tr('Scrambled','加扰','スクランブル'):''):null;
++    broadcast();
++    const metric=(v,n=0)=>Number.isFinite(v)?v.toFixed(n):'—';
++    const stage=active?r.switch||{}:{}, run=active?f.run||{}:{}, mux=active?ts:{};
++    debugTitle.textContent=tr('Counters & switching','接收计数与换台耗时','受信カウンター・選局時間');
++    groups[0]('RF / FPGA',[['Epoch',active?f.epoch:null],['ADC loss',run.adc_losses],
++      ['ADC restart',run.adc_restarts],['Sync loss',run.sync_losses],['RX overrun',run.rx_overruns]]);
++    groups[1]('FIFO / DDR',[['Peak',active?f.fifo_peak:null],['Queued',active?f.ddr_occupancy:null],
++      ['Accepted',run.accepted],['Filtered',run.filtered],['TS drops',run.ts_drops]]);
++    groups[2]('TS / FEC',[['Packets',mux.packets],['RS corrected',mux.rs_corrected_packets],
++      ['RS bad',mux.rs_bad_tags],['PSI CRC',mux.psi_crc_errors],['Malformed',mux.malformed]]);
++    const path=['sid','tsid','tune'].includes(stage.path)?stage.path.toUpperCase():'—';
++    groups[3](path+' · ms',[['ACK',stage.worker_ack_ms],['First TS',stage.first_ts_ms],
++      ['PAT',stage.pat_ms],['PMT',stage.pmt_ready_ms],['First send',stage.first_send_ms]]);
++    const values=[available?metric(s.mer_db,2):'—',available?metric(s.evm_percent,2):'—',metric(quality,3),
++      metric(r.rf?.rssi_db,1),metric(r.rf?.gain_db,1),metric(ts.cc),metric(ts.tei),metric(f.run?.fifo_drops),
++      metric(f.run?.tmcc_errors),available?metric(r.symbol_age_ms+age):'—'];
++    const labels=['MER · dB','EVM · %',tr('RS good packets · %','区间 RS 好包率 · %','区間 RS 正常率 · %'),
++      'RSSI · dB',tr('Gain · dB','增益 · dB','利得 · dB'),'CC','TEI',tr('FIFO drops','FIFO 丢包','FIFO ドロップ'),
++      tr('TMCC errors','TMCC 错误','TMCC エラー'),tr('Sample age · ms','样本年龄 · ms','経過時間 · ms')];
++    rows.forEach(([dt,dd],k)=>{dt.textContent=labels[k];dd.textContent=active?values[k]:'—';});
++    summary.textContent=tr('Demodulation','解调监测','復調モニター')+'  ·  '+(available?'MER '+values[0]+' dB   /   EVM '+values[1]+' %':active?'TS · SID '+r.sid:'ISDB-S');
++    title.textContent=tr('Signal quality','信号质量','信号品質');
++    note.textContent=tr('MER/EVM: nearest 8PSK point. RS covers only the selected TS.','MER/EVM 以最近 8PSK 点估算。好包率仅统计当前 TS 两次采样之间的 RS 标记。','MER/EVM は最近傍 8PSK 点で推定。RS は選択 TS の区間値。');
++    return {key,available,points:available?s.points:[],modulation:'TC8PSK',source:available?'SYM1 · TC8PSK · '+f.epoch:'ISDB-S',
++            reason:tr('Waiting for a fresh SYM1 snapshot','等待本次选台的 SYM1 快照','新しい SYM1 を待機中')};
++  }
++  window.Satellite={view};
++})();

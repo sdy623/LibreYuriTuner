@@ -66,6 +66,7 @@ class Air(Elaboratable):
             e.cfg.eq(cfg), e.cv.eq(cv & ~loss & ~h.fail), e.fail.eq(h.fail), e.loss.eq(loss),
             e.mv.eq(t.mv), e.w2.eq(t.mv & (t.mp==0) & (t.mf==0)),
             e.active.eq(s.active), e.gap.eq(s.gap),
+            s.last_slot.eq(e.last_slot),
             s.cfg.eq(cfg), s.cfg_valid.eq(e.load), s.abort.eq(e.abort),
             s.iv.eq(e.take), s.i.eq(t.mi), s.q.eq(t.mq), s.ready.eq(self.ready),
             self.zv.eq(front.ov), self.zi.eq(front.oi), self.zq.eq(front.oq),

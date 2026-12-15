@@ -6,6 +6,7 @@ from itertools import zip_longest
 import json
 import math
 from pathlib import Path
+from .carousel import Carousel
 
 if Path(__file__).with_name('_psi.py').is_file():
     from . import _psi as psi
@@ -106,6 +107,10 @@ def _summarize(sid, tsid, programs, pcr_pid, counters, roles, timing, psi_errors
                 cc=totals['cc'], tei=totals['tei'], duplicates=totals['duplicates'])
 
 
+class _DataSections(psi._Assembler):
+    max_length = 4093  # DSM-CC long sections, not PAT/PMT
+
+
 class Transport:
     """Accumulate a single tuning session. feed() accepts one or more complete packets."""
     def __init__(self, sid=151):
@@ -118,9 +123,12 @@ class Transport:
         self._clock = defaultdict(_Clock)
         self._index = 0
         self._mapping = None
+        self.carousel = Carousel()
+        self._data = {}
 
     def _packet(self, p):
-        pid, cc, _, payload, reset = psi._packet(p)
+        fields = psi._packet(p)
+        pid, cc, _, payload, reset = fields
         self._index += 1
         counts = self._counts[pid]
         counts['packets'] += 1
@@ -138,9 +146,19 @@ class Transport:
                            program['ca_pids'])
                 if self._mapping and mapping != self._mapping:
                     raise ValueError('service mapping changed; split the capture')
+                if self._mapping is None:
+                    self._data = {es['pid']: _DataSections(self.carousel.counts)
+                                  for es in program['streams'] if es['stream_type']==13}
                 self._mapping = mapping
             elif self._mapping:
                 raise ValueError('service disappeared; start a new Transport')
+        if pid in self._data:
+            if p[3] & 192:
+                # Encryption is not a transport failure. Do not join sections across it.
+                self._data[pid] = _DataSections(self.carousel.counts)
+            else:
+                for section in self._data[pid].feed(p, fields):
+                    self.carousel.section(pid, section)
         if reset or p[1] & 128:
             self._previous.pop(pid, None)
         if p[1] & 128:
@@ -181,8 +199,12 @@ class Transport:
                 roles[pcr] = 'pcr'
             roles.update({pid: 'ecm' for pid in ca})
             roles.update({s['pid']: _role(s['stream_type']) for s in streams})
-        return _summarize(self.sid, t.tsid, sorted(t.programs), pcr, self._counts, roles,
-                          self._clock.get(pcr, _Clock()).metrics(), dict(t.stats))
+        report = _summarize(self.sid, t.tsid, sorted(t.programs), pcr, self._counts, roles,
+                            self._clock.get(pcr, _Clock()).metrics(), dict(t.stats))
+        if self._data:
+            report['carousel'] = dict(self.carousel.report(), pids=sorted(self._data),
+                                      scrambled=sum(self._counts[pid]['encrypted'] for pid in self._data))
+        return report
 
 
 def analyze(source, sid=151):
@@ -288,7 +310,12 @@ def demo():
         timing = dict(pcr_count=455, pcr_breaks=0, pcr_duration_s=duration,
                       pcr_max_gap_s=0.06642159259259259,
                       bitrate_mbps=(314290-96)*_MBIT/duration)
-        return _summarize(151, 0x4010, [151], 273, counts, roles, timing, {})
+        result = _summarize(151, 0x4010, [151], 273, counts, roles, timing, {})
+        result['carousel'] = dict(pids=list(range(1240,1245)), scrambled=0 if output else 23307,
+                                  counts=dict(dii=962, ddb=958) if output else {},
+                                  announced=24 if output else 0, completed=24 if output else 0,
+                                  bytes=2650802 if output else 0)
+        return result
 
     return dict(_pair(sample(False), sample(True)), source='archive', decode_warnings=True,
                 playback=dict(width=1440, height=1080, decoder_drops=0, peak_abs_avsync_ms=2.973))

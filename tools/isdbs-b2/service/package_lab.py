@@ -20,7 +20,7 @@ def station_files():
 
 def collect(client_only=False, english=False):
     names = ["tuner.py"] + ["yurituner/" + module + ".py" for module in
-                            ("__init__", "__main__", "client", "lab", "spectrum", "transport", "dish")]
+                            ("__init__", "__main__", "client", "lab", "spectrum", "transport", "carousel", "dish")]
     if not client_only:
         names.extend(["ReceiverLab-en.ipynb", "LibreYuriTuner-PL-en.png", "yurituner/pl.py",
                       "yurituner/studio.py", "yurituner/training.py"])

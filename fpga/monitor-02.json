@@ -1,0 +1,34 @@
+{
+  "profile": "B2c-Monitor-02",
+  "status": "VERIFIED_OFFLINE_ONLY",
+  "hardware_boot": false,
+  "boot_bytes": 5168152,
+  "fsbl_load": 98312,
+  "uboot_load": 1018328,
+  "fpga": {
+    "configuration_bytes": 4045564,
+    "padding_bytes": 4
+  },
+  "fpga_range": [
+    104256,
+    4149824
+  ],
+  "other_partitions_unchanged": true,
+  "ps7_init_equal_b2a": true,
+  "uboot_matches_pynq_libresdr_rc2": true,
+  "requires_b2_zocl_fit": true,
+  "timing_ns": {
+    "setup": 0.056,
+    "hold": 0.051,
+    "pulse": 0.264
+  },
+  "used": {
+    "Slice LUTs": 45666.0,
+    "Slice Registers": 39450.0,
+    "Block RAM Tile": 91.5,
+    "DSPs": 168.0
+  },
+  "inherited_critical_cdc": 134,
+  "added_critical_cdc": 0,
+  "drc_errors": 0
+}

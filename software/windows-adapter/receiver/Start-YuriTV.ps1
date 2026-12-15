@@ -6,6 +6,7 @@ param(
     [string]$ViewingRequest
 )
 $ErrorActionPreference='Stop'
+if ([Console]::IsOutputRedirected) { [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false) }
 $scanPlan=@()
 $scanRequest=$PSBoundParameters.ContainsKey('ScanIfHz')
 if (([int]$ConnectOnly.IsPresent+[int]$ScanMenu.IsPresent+[int]$Probe.IsPresent+
@@ -33,8 +34,8 @@ if ($YuriHost -ne 'libresdr-yuri.local') {
         throw 'Enter a canonical IPv4 address for the paired Yuri.'
     }
 }
-# LIST does not share a viewing relay or take ownership of the receiver.
-$port=if ($ListServices) { 0 } else { 21531 }
+# Private relay except for legacy manual and fixed profiles.
+$port=if ($ListServices -or $Probe -or $ViewingRequest -or $scanRequest -or $ScanMenu) { 0 } else { 21531 }
 $key=Join-Path $env:USERPROFILE '.ssh/libreyurituner_view'
 $tvDir=Join-Path $PSScriptRoot 'TVTest'
 $watch=!($ConnectOnly -or $ScanMenu -or $Probe -or $ListServices -or $scanRequest)
@@ -115,7 +116,7 @@ try {
         "xilinx@$YuriHost",'libreyurituner-view')
     $relay=[YuriSshRelay]::new($port,"$env:WINDIR/System32/OpenSSH/ssh.exe",$argsSSH)
     $r.endpoint="127.0.0.1:$($relay.Port)"
-    Write-Host 'Connecting to the paired Yuri (no password)...' -ForegroundColor Cyan
+    if (!$Probe) { Write-Host 'Connecting to the paired Yuri (no password)...' -ForegroundColor Cyan }
     if ($ListServices) {
         $catalog=Join-Path $run 'channel-list.json'
         $pyArgs=@('-X','utf8','-B',$scanner,'--port',$relay.Port,'list','--output',$catalog)
@@ -143,7 +144,7 @@ try {
     }
     if ($Probe) {
         $r.state='STATUS_VERIFIED'
-        $s | ConvertTo-Json -Depth 14
+        Write-Output (ConvertTo-Json -InputObject $s -Depth 14 -Compress)
     } elseif (!$s.launcher_ready) {
         throw "Yuri is busy ($($s.state)). Stop the other playback or scan first; no channel command was sent."
     } elseif ($ConnectOnly) {
@@ -156,7 +157,7 @@ try {
         $reportRoot=Join-Path $run 'scan'
         $dll=Join-Path $tvDir 'BonDriver_YuriTuner.dll'
         $pyArgs=@('-X','utf8','-B',$scanner,
-            '--report-root',$reportRoot,'scan','--if-hz') + @($scanPlan) + @('--confirm-rf')
+            '--port',$relay.Port,'--report-root',$reportRoot,'scan','--if-hz') + @($scanPlan) + @('--confirm-rf')
         if (Test-Path -LiteralPath $dll -PathType Leaf) { $pyArgs+=@('--profile-dll',$dll) }
         if ($AllowNhk) { $pyArgs+=@('--allow-nhk') }
         & python.exe @pyArgs
@@ -171,7 +172,7 @@ try {
         $r.state=if ($r.scan_exit -eq 0 -and $scanFile) { 'SCANNER_EXITED' } else { 'SCAN_STOPPED' }
     } elseif ($ScanMenu) {
         $r.state='SCANNER_OPEN'
-        $pyArgs=@('-X','utf8','-B',$scanner,'choose')
+        $pyArgs=@('-X','utf8','-B',$scanner,'--port',$relay.Port,'choose')
         if ($AllowNhk) { $pyArgs+=@('--allow-nhk') }
         & python.exe @pyArgs
         $r.scan_exit=$LASTEXITCODE
@@ -182,7 +183,7 @@ try {
         if ($ViewingRequest) {
             $catalogue=Join-Path $PSScriptRoot 'TVTest-catalog'
             $prepare=Join-Path $PSScriptRoot 'profile/view_catalog.py'
-            $plan=& python.exe -X utf8 -B $prepare $ViewingRequest $tvDir $catalogue
+            $plan=& python.exe -X utf8 -B $prepare $ViewingRequest $tvDir $catalogue --port $relay.Port
             if ($LASTEXITCODE -ne 0) { throw 'Could not stage the TVTest channel catalogue.' }
             $initial=$plan | ConvertFrom-Json
             $tvDir=$catalogue
@@ -194,6 +195,12 @@ try {
         }
         if (![Console]::IsOutputRedirected) { $Host.UI.RawUI.WindowTitle='LibreYuriTuner | TV' }
         $env:LIBREYURI_VIEWER_LOG=Join-Path $run 'viewer.jsonl'
+        if ($ViewingRequest) {
+            $token=Split-Path -Leaf $watchControl
+            if ($token -notmatch '^[a-f0-9]{32}$') { throw 'Invalid viewer session.' }
+            $env:LIBREYURI_DATA_MAP='Local\YuriBML-'+$token
+        }
+        & (Join-Path $PSScriptRoot 'profile/Check-ReceiveOnly.ps1') $tvDir
         $player=Start-Process -FilePath (Join-Path $tvDir 'TVTest.exe') -WorkingDirectory $tvDir -ArgumentList @(
             '/ini','TVTest-viewing.ini','/d','BonDriver_YuriTuner.dll','/chspace','0','/chi',"$($initial.index)",'/sid',"$($initial.sid)",'/log'
         ) -PassThru
@@ -201,7 +208,7 @@ try {
         $r.state='VIEWING'
         if ($ViewingRequest) {
             $playerTicks=$player.StartTime.ToUniversalTime().Ticks
-            @{pid=$player.Id;started_utc_ticks=$playerTicks} | ConvertTo-Json -Compress |
+            @{pid=$player.Id;started_utc_ticks=$playerTicks;monitor_port=$relay.Port} | ConvertTo-Json -Compress |
                 Set-Content -LiteralPath (Join-Path $watchControl 'ready.tmp') -Encoding utf8
             [IO.File]::Move((Join-Path $watchControl 'ready.tmp'),(Join-Path $watchControl 'ready.json'))
         }
@@ -234,6 +241,7 @@ try {
                                 $initial.index,$initial.sid,(Join-Path $watchControl 'manual-selection'),$true)
                         }
                     } elseif ((Get-Process -Name TVTest).Count -eq 1) {
+                        & (Join-Path $PSScriptRoot 'profile/Check-ReceiveOnly.ps1') $tvDir
                         $retry=Start-Process -FilePath (Join-Path $tvDir 'TVTest.exe') -WorkingDirectory $tvDir -ArgumentList @(
                             '/s','/ini','TVTest-viewing.ini','/chspace','0','/chi','0','/sid','101'
                         ) -PassThru
@@ -270,6 +278,6 @@ try {
         @{state=$r.state;failure=$r.failure;receipt=$run} | ConvertTo-Json -Compress |
             Set-Content -LiteralPath (Join-Path $watchControl 'result.json') -Encoding utf8
     }
-    Write-Host "Session: $run"
+    if (!$Probe) { Write-Host "Session: $run" }
 }
 if ($r.failure -or $r.state -in @('TS_ONLY_AND_DRAINED','CLOSED_WITHOUT_VERIFIED_STREAM','SCAN_STOPPED')) { exit 1 }

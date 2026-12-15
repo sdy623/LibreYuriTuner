@@ -65,6 +65,8 @@ def _packet(data):
 
 
 class _Assembler:
+    max_length = 1021
+
     def __init__(self, counters):
         self.buf = bytearray()
         self.cc = self.previous = None
@@ -82,7 +84,7 @@ class _Assembler:
             if len(self.buf) < 3:
                 break
             length = ((self.buf[1] & 15) << 8) | self.buf[2]
-            if not self.buf[1] & 128 or not 9 <= length <= 1021:
+            if not self.buf[1] & 128 or not 9 <= length <= self.max_length:
                 self.count['section_length'] += 1
                 self.buf.clear()
                 break

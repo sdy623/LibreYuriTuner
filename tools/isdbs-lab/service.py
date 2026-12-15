@@ -19,6 +19,7 @@ class Service(Elaboratable):
         self.i, self.q, self.iv = Signal(12), Signal(12), Signal()
         self.ready, self.ov, self.o = Signal(), Signal(), Signal(8)
         self.tsid, self.sop, self.last = Signal(16), Signal(), Signal()
+        self.last_slot = Signal(range(48), init=47)
         self.bad, self.corrected = Signal(), Signal(4)
         self.level = Signal(12)
         self.overruns, self.packets, self.failed = Signal(32), Signal(32), Signal(32)
@@ -41,12 +42,18 @@ class Service(Elaboratable):
         # for overrun detection to avoid feeding abort back into ready.
         over = self.active & self.iv & core.full & ~self.abort
         reset = self.abort | over
+        # All 48 slots traverse the decoder and interleaver. Sink only
+        # unassigned packets here; never advance tagged data on a stall.
+        slot_id = ids[rel[core.slot]]
+        assigned = slot_id != 0xffff
+        byte = Signal(range(188))
         m.d.comb += [core.abort.eq(reset),core.iv.eq(self.active & self.iv),
-                     core.i.eq(self.i),core.q.eq(self.q),core.ready.eq(self.ready),
-                     self.level.eq(core.level),self.o.eq(core.o),self.ov.eq(core.ov),
-                     self.sop.eq(core.sync),self.last.eq(core.last),
+                     core.i.eq(self.i),core.q.eq(self.q),core.ready.eq(self.ready | ~assigned),
+                     self.level.eq(core.level),self.o.eq(core.o),self.ov.eq(core.ov & assigned),
+                     self.sop.eq(core.sync),
+                     self.last.eq((core.frame == 7) & (core.slot == self.last_slot) & (byte == 187)),
                      self.bad.eq(core.bad),self.corrected.eq(core.corrected),
-                     self.tsid.eq(ids[rel[core.slot]]),self.gap.eq(reset)]
+                     self.tsid.eq(slot_id),self.gap.eq(reset)]
         with m.If(reset):
             m.d.sync += [self.active.eq(0),pos.eq(0),self.reject.eq(0)]
             with m.If(over):
@@ -60,10 +67,9 @@ class Service(Elaboratable):
                 m.d.sync += [self.active.eq(ok), self.reject.eq(~ok),pos.eq(0)]
             with m.Else():
                 m.d.sync += pos.eq(pos+1)
-        byte = Signal(range(188))
         with m.If(reset):
             m.d.sync += byte.eq(0)
-        with m.Elif(core.ov & self.ready):
+        with m.Elif(self.ov & self.ready):
             with m.If(byte==187):
                 m.d.sync += [byte.eq(0),self.packets.eq(self.packets+1),
                              self.failed.eq(self.failed+core.bad)]

@@ -10,10 +10,12 @@
 
 **[Download ReceiverLab in English · v0.1.0-rc.1](https://github.com/sdy623/LibreYuriTuner/releases/download/v0.1.0-rc.1/ReceiverLab-en-v0.1.0-rc.1.zip)** — extract the whole ZIP, open `ReceiverLab-en.ipynb` and run all cells with Python 3.10+, NumPy and Jupyter. The default lesson needs no hardware, submodules or recordings.
 
+**[v0.1.0-rc.2 · Monitor-02](MONITOR-02.md)** adds a matched Rev.5 boot pair, a separate armhf daemon, receiver-side symbol snapshots and an updated Windows adapter. Hardware boot and live reception with this combination are **pending**. Use the existing synthetic lab for an offline introduction.
+
 ## Choose a starting point
 
 - **Explore the receiver without hardware.** Extract the entire ReceiverLab ZIP or build it below. Open the English or Chinese notebook in Jupyter. Section 0 compares BS 161 and CS110 161. A–E demonstrate discovery, selection and packet analysis. F decodes an original synthetic Japanese caption with FFmpeg and libaribcaption. For the [Windows playback bench](tools/isdbs-b2/service/MEDIA.md), provide your own authorized local content.
-- **Simulate the hardware.** [Run the RTL tests and generate a tri-mux IQ vector](fpga/README.md). The frozen six HDL files and 90 memories do not require Python HDL generation. Amaranth sources and a pinned regeneration path are included.
+- **Simulate the hardware.** [Run the RTL tests and generate a tri-mux IQ vector](fpga/README.md). The frozen seven HDL files and 90 memories do not require Python HDL generation. Amaranth sources and a pinned regeneration path are included.
 - **Build a network receiver client.** Run the Linux mock below. It does not need a radio, card, pre-recorded TS or elevated permissions. See [API v1](tools/isdbs-b2/service/README.md).
 - **Use the Windows desktop adapter.** [Build the standalone launcher and console](software/windows-adapter/README.md) for a paired Yuri receiver. It reuses LibreYuriDTV's interface for scanning, saved channels and optional TVTest playback. Supply your own TVTest and authorized card software; neither is distributed here.
 - **Connect hardware later.** Provide your own dish and LNB with a compatible BS-IF output. Use the actual oscillator and IF for your installation. The r5 base, operating system, matching handoff files and vendor tools are separate. This repository does not build a card image or install a service.
@@ -23,7 +25,7 @@
 The checked-in RTL, memories, mock service and notebooks work without a recursive clone. For development, start with the exact release:
 
 ```sh
-git clone --branch v0.1.0-rc.1 https://github.com/sdy623/LibreYuriTuner.git
+git clone --branch v0.1.0-rc.2 https://github.com/sdy623/LibreYuriTuner.git
 cd LibreYuriTuner
 # For the Rust IQ vector generator:
 git submodule update --init -- vendor/isdb-rs
@@ -32,7 +34,7 @@ git submodule update --init -- vendor/PYNQ-LibreSDR
 git -C vendor/PYNQ-LibreSDR submodule update --init -- vendor/hdl
 ```
 
-See [the pinned commits](LibreYuriTuner/dependencies.lock.json). The platform owns the OS and board HDL. The local frontend contains a START reset modification; do not replace it with the unmodified reference. GitHub source archives omit submodule contents. To regenerate the English kit, run `python -B tools/isdbs-b2/service/package_lab.py --english ReceiverLab-en-v0.1.0-rc.1.zip` with the packaging environment below.
+See [the pinned commits](LibreYuriTuner/dependencies.lock.json). The platform owns the OS and board HDL. The local frontend contains a START reset modification; do not replace it with the unmodified reference. GitHub source archives omit submodule contents. To regenerate the English kit, run `python -B tools/isdbs-b2/service/package_lab.py --english ReceiverLab-en-local.zip` with the packaging environment below.
 
 ## ReceiverLab and reference data
 
@@ -75,14 +77,14 @@ The [BonDriver](tools/isdbs-b2/service/windows/driver.cpp) uses the service prot
 
 | Evidence | Result |
 |---|---|
-| Public RTL, synthetic IQ | 3,155,070 samples → 1,920 packets. Three exact 640-packet suffixes after 128 acquisition packets per transport. |
-| Public RTL, private 100 ms recording | 4,000,000 samples → 2,688 packets. Each stream matched 896 Rust packets byte for byte after the same prefix. No post-prefix mismatch or DDR sequence gap. Startup counters include four ADC losses and one receiver restart. |
+| rc.1 RTL, synthetic IQ | 3,155,070 samples → 1,920 packets. Three exact 640-packet suffixes after 128 acquisition packets per transport. |
+| rc.1 RTL, private 100 ms recording | 4,000,000 samples → 2,688 packets. Each stream matched 896 Rust packets byte for byte after the same prefix. No post-prefix mismatch or DDR sequence gap. Startup counters include four ADC losses and one receiver restart. |
 | Prior B2b-CFO-03 routing | Vivado 2022.2, 80 MHz receiver. Whole-board WNS +0.292 ns, WHS +0.059 ns, 45,492 LUTs, 39,267 FFs, 90 BRAM36 equivalents and 168 DSPs. [Counters and scope](fpga/validation.json). |
 | Prior field milestone | 600 s of SID 151 with the earlier UDP player path, not the current daemon. |
 | Current software | Native Linux demo, Windows x64 build, bilingual synthetic exercises. ARM/QEMU replay using local fixtures identified nine A/V services and a data-only SID 768. |
 
-**Pending:** a new place-and-route from this wrapper, full external I/O and inherited CDC sign-off, continuous hardware playback with this daemon, and complete field caption decoding. The current caption exercise does not overlay subtitles on HLS. This preview targets the full-slot TC8PSK 2/3 configuration; it is not a universal ISDB receiver.
+**Pending:** cold boot of the [routed Monitor-02 design](fpga/monitor-02.json), full external I/O and inherited CDC sign-off, continuous hardware playback with this daemon, and complete field caption decoding. The current caption exercise does not overlay subtitles on HLS. This preview targets the full-slot TC8PSK 2/3 configuration; it is not a universal ISDB receiver.
 
 ## Distribution
 
-See [NOTICE](NOTICE), [source pins](LibreYuriTuner/dependencies.lock.json), [isdb-rs notices](fpga/NOTICE.isdb-rs) and [data attribution](LibreYuriTuner/station-guide/public/NOTICE.md). Keep component licenses with the source. Private recordings, listings and boot artifacts are not distributed.
+See [NOTICE](NOTICE), [source pins](LibreYuriTuner/dependencies.lock.json), [isdb-rs notices](fpga/NOTICE.isdb-rs) and [data attribution](LibreYuriTuner/station-guide/public/NOTICE.md). Keep component licenses with the source. Recordings and private listings are excluded. Boot artifacts are separate prerelease assets, not repository files.

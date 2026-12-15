@@ -2,6 +2,19 @@
 
 Open **LibreYuriTuner.exe** to use the existing LibreYuriDTV console in ISDB-S FPGA mode. It opens as a Windows application, not a terminal. Open the receiver panel and verify the paired Yuri, then select a saved service or start an explicit BS scan. Mark the NHK checkbox only if you want NHK services included. The console can restore a previously received channel list; a channel map is not evidence of reception until a scan or live stream succeeds.
 
+## Monitor-02
+
+The diagnostics panel uses OBSERVE during catalogue viewing, with STATUS fallback for older daemons. No fresh SYM1 frame means no plot. MER/EVM use the nearest unit 8PSK point, not a known transmitted reference. RS good-packet rate uses the selected TS interval. Use **d** for data broadcasting. Open an authorized clear TS and select its SID; the built-in static renderer does not execute broadcaster scripts or make return-channel requests. The four color shortcuts and news table reader target one BS 151 layout; pages depending on scripts may be incomplete.
+
+For the optional live tap, build from this folder against the pinned LibreYuriDTV checkout:
+
+```powershell
+cmake -S viewer -B viewer-build -A x64 -DTELEMETRY=C:/path/to/LibreYuriDTV/src/TvTestTelemetry
+cmake --build viewer-build --config Release
+```
+
+Use YuriData.tvtp in the private profile's Plugins directory and the matching receiver/profile/TVTest-template.ini as TVTest-viewing.ini in a new profile. Keep existing settings backed up. Without this plugin use the previous one-processor profile and local files. The launcher checks the processor settings, explicit EnableContract=False and plugin allowlist before startup. The updated BonDriver replaces CAT packets with null packets. Use the matching driver; external CAS behavior has not been physically certified. Do not test update behavior with a real card. The live tap uses a bounded in-memory filter and requires a new daemon reporting the selected PMT PID.
+
 ## What to bring
 
 - Windows x64 with the .NET 8 Desktop Runtime, the Evergreen Microsoft Edge WebView2 Runtime, PowerShell 7 (`pwsh.exe`), Python 3 (`python.exe`), and the Windows OpenSSH Client.

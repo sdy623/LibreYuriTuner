@@ -10,13 +10,15 @@
 
 [按需获取基础模块](README.md#source-and-optional-submodules)：生成合成 IQ 用 `vendor/isdb-rs`，系统基座用 `vendor/PYNQ-LibreSDR`，r5 HDL 使用其嵌套的 `vendor/hdl`。GitHub 源码压缩包不含子模块内容。保留本项目带 START 复位修订的定点前端。
 
+**[v0.1.0-rc.2 · Monitor-02](MONITOR-02.md)** 加入 B2c 槽位修正、同频快切和软判决前 1024 点观测。Windows 可看星座图、MER/EVM、计数与受限 BML。启动包内 BOOT.BIN 与 system.hwh 必须配对；独立 FSBL 不能代替启动镜像，armhf 守护程序在 Linux 中运行。仅供已有 B2 静态驱动和修正 ZOCL FIT 的 Rev.5 系统，不是通用整卡更新。整板时序及离线回放已验，冷启动、实时图和首帧仍待实板验证。
+
 ## 从仿真到接收
 
-- [FPGA 复现](fpga/README.md)：先运行 `python -B fpga/check.py`，再运行 `bash fpga/simulate.sh "$PWD/sim"`。可使用自生成的三路测试向量从 IQ 一直验到模拟 DDR。生成器需固定的 isdb-rs 源与 Rust 工具链；直接仿真随附的 6 份 RTL 和 90 份存储器文件不需要重新生成 HDL。
+- [FPGA 复现](fpga/README.md)：先运行 `python -B fpga/check.py`，再运行 `bash fpga/simulate.sh "$PWD/sim"`。可使用自生成的三路测试向量从 IQ 一直验到模拟 DDR。生成器需固定的 isdb-rs 源与 Rust 工具链；直接仿真随附的 7 份 RTL 和 90 份存储器文件不需要重新生成 HDL。
 - [Linux 模拟接收、Windows BonDriver 与课本打包](README.md#build-and-test)：先用 check_demo.py 验证模拟扫台、EIT、选流和停收排空。模拟输入是合成数据，不含真实节目。Windows 编译需另备 BonDriver SDK。服务只绑定回环，保持控制端独占。
 - [Windows 控制台](software/windows-adapter/README.md)：在已配对的 Yuri 上使用原 LibreYuriDTV 界面扫台、保存频道、选台。构建后的入口为 `LibreYuriTuner.exe`；需要播放时请另备 TVTest 与合法的本机读卡软件。
-- [验证数据](fpga/validation.json)：合成 IQ 输出 1,920 包，100 ms 私有实录输出 2,688 包。每路分别比输入或 Rust 少 128 个启动包，余下各 640、896 包逐字节一致。启动阶段有 4 个 ADC 丢样计数和 1 次重启，不称全程零丢样。
-- **VERIFIED｜历史硬件**：B2b-CFO-03 使用 Vivado 2022.2，80 MHz，整板 WNS +0.292 ns，WHS +0.059 ns。此前 600 秒直播走旧 UDP 通路。新版 ARM/QEMU 回放识别 9 个音视频服务和 1 个数据服务。**PENDING**：新封装重新布局布线、外部时序与继承 CDC 告警、现服务持续实收、实录字幕。
+- [rc.1 历史验证数据](fpga/validation.json)：合成 IQ 输出 1,920 包，100 ms 私有实录输出 2,688 包。每路分别比输入或 Rust 少 128 个启动包，余下各 640、896 包逐字节一致。启动阶段有 4 个 ADC 丢样计数和 1 次重启，不称全程零丢样。
+- **VERIFIED｜历史硬件**：B2b-CFO-03 使用 Vivado 2022.2，80 MHz，整板 WNS +0.292 ns，WHS +0.059 ns。此前 600 秒直播走旧 UDP 通路。新版 ARM/QEMU 回放识别 9 个音视频服务和 1 个数据服务。**PENDING**：Monitor-02 实板启动、外部时序与继承 CDC 告警、现服务持续实收、实录字幕。
 - [许可边界](NOTICE)：原集成代码、上游前端、台表数据和播放器分开署名。不要把私人 EPG、TS、IQ、密钥或启动产物放进公开仓库。
 
 ## ReceiverLab 与频道参考表

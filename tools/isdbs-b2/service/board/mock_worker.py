@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from worker import main
 
-ROOT = Path(os.environ.get("LIBREYURI_B2_WORKSPACE", HERE.parents[3]))
+ROOT = Path(os.environ.get("LIBREYURI_B2_WORKSPACE", HERE.parent.parent.parent.parent))
 RECORDINGS = (ROOT / "analysis/isdbs-b2/yuri-b2b-cfo-online-01" /
               "live-4d2bff11f4f7/windows-ts-2a4a9347")
 IDS = (0x4010, 0x4011, 0x4012)
@@ -32,6 +32,7 @@ class Replay:
                 if len(data) != self.packets*188:
                     raise ValueError("expected original short unfiltered TS")
                 self.files[i] = data
+        self.frequency = hz
         self.locked = hz in (1_049_480_000, 1_087_840_000)
         self.tsid = tsid
         self.running = True
@@ -39,6 +40,13 @@ class Replay:
         self.index = self.count = 0
         self.start = time.monotonic()
         return hz
+
+    def switch(self, hz, tsid, epoch):
+        if (self.running and self.locked and epoch == self.epoch and
+                hz == self.frequency and self.tsid and tsid):
+            self.tsid = tsid
+            return hz
+        return None
 
     def fifo(self):
         return [self.count, self.count, 0, 0, int(self.count > 0), 0, self.count,

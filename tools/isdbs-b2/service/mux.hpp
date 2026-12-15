@@ -26,7 +26,7 @@ inline u32 crc(const Section &s) {
 struct Service {
     int pcr=-1;
     bool data=false;
-    std::set<int> video,audio;
+    std::set<int> video,audio,carousel;
 };
 struct Pid {
     int cc=-1;
@@ -130,7 +130,7 @@ struct Mux : TransportCounts {
             size_t i=12+(be(&s[10])&4095);
             while(i+5<=end) {
                 int type=s[i], es=be(&s[i+1])&8191;
-                if(type==0x0d) info.data=true;
+                if(type==0x0d) {info.data=true; info.carousel.insert(es);}
                 if(type==1 || type==2 || type==0x1b || type==0x24) info.video.insert(es);
                 if(type==3 || type==4 || type==15 || type==17) info.audio.insert(es);
                 i+=5+(be(&s[i+3])&4095);
@@ -200,6 +200,7 @@ struct Mux : TransportCounts {
         write(out);
         out<<",\"rs_bad_ppm\":"<<(packets ? to_string(rs_bad*1e6/packets) : "null")
            <<",\"rs_corrected_packet_ppm\":"<<(packets ? to_string(corrected_packets*1e6/packets) : "null")
+           <<",\"pmt_pid\":"<<(pat.count(sid)?to_string(pat.at(sid)):"null")
            <<",\"pids\":[";
         bool first=true;
         auto sv=services.find(sid);
@@ -210,6 +211,7 @@ struct Mux : TransportCounts {
             if(sv!=services.end()) {
                 if(sv->second.video.count(id)) role="video";
                 else if(sv->second.audio.count(id)) role="audio";
+                else if(sv->second.carousel.count(id)) role="dsmcc";
                 else if(id==sv->second.pcr) role="pcr";
             }
             out<<"{\"pid\":"<<id<<",\"role\":\""<<role<<"\",\"packets\":"<<p.packets

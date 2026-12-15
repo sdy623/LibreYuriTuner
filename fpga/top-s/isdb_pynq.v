@@ -50,6 +50,7 @@ module isdb_pynq #(parameter integer IS_S=1, parameter integer STREAM_VERSION=2,
         adc_reset_sync<={adc_reset_sync[0],adc_rst};
         online_sync<={online_sync[0],online_adc};
     end
+    wire [44:0] monitor;
     wire core_reset=reset || !run || adc_reset_sync[1];
     wire locked;
     wire [31:0] errors,adc_losses,tmcc_errors,rs_bad,packets;
@@ -89,7 +90,7 @@ module isdb_pynq #(parameter integer IS_S=1, parameter integer STREAM_VERSION=2,
         assign cfo_training_samples=32'd0;
     end endgenerate
     generate if (IS_S != 0) begin : satellite
-        isdb_s_rx rx(.clk(clk),.rst(core_reset),.adc_clk(adc_clk),.adc_rst(sample_reset),
+        isdb_s_rx rx(.monitor(monitor),.clk(clk),.rst(core_reset),.adc_clk(adc_clk),.adc_rst(sample_reset),
             .sample_valid(corrected_valid),.sample_i(corrected_i),.sample_q(corrected_q),
             .sample_expected(corrected_valid),.sample_discontinuity(cfo_cut),.sample_online(online),
             .locked(locked),.errors(errors),.adc_losses(adc_losses),.tmcc_errors(tmcc_errors),
@@ -140,6 +141,32 @@ module isdb_pynq #(parameter integer IS_S=1, parameter integer STREAM_VERSION=2,
         .m_axi_wdata(m_axi_wdata),.m_axi_wstrb(m_axi_wstrb),.m_axi_wlast(m_axi_wlast),
         .m_axi_wvalid(m_axi_wvalid),.m_axi_wready(m_axi_wready),
         .m_axi_bresp(m_axi_bresp),.m_axi_bvalid(m_axi_bvalid),.m_axi_bready(m_axi_bready));
+    // SYM1: same 80 MHz clock as S_AXI. Register the passive fork so RAM
+    // address/data timing is independent of the carrier correction pipeline.
+    reg [44:0] sym_pipe;
+    reg [9:0] sym_index;
+    wire sym_busy, sym_frozen;
+    wire [42:0] sym_word;
+    wire [31:0] sym_epoch, sym_rejected, sym_cancelled;
+    wire sym_cmd=write && addr==12'h304 && strobes==15;
+    wire sym_release=sym_cmd && data==2;
+    wire sym_cut=core_reset || !locked || sym_pipe[44];
+    wire sym_ready=sym_frozen && !sym_cut && sym_epoch==epoch;
+    always @(posedge clk) begin
+        sym_pipe<=core_reset ? 45'd0 : monitor;
+        if(core_reset) sym_index<=0;
+        else if(write && addr==12'h308 && strobes==15 && data<=1023)
+            sym_index<=data[9:0];
+    end
+    symbol_tap symbols(
+        .clk(clk),.reset(core_reset),.arm(sym_cmd && data==1),
+        .release_bank(sym_release || sym_cut),.locked(locked),
+        .abort_capture(sym_pipe[44] || sym_release),.epoch(epoch),
+        .mv(sym_pipe[43]),.take(1'b1),.mi(sym_pipe[11:0]),.mq(sym_pipe[23:12]),
+        .mf(sym_pipe[42:40]),.mp(sym_pipe[39:24]),.read_index(sym_index),
+        .sample(sym_word),.busy(sym_busy),.frozen(sym_frozen),
+        .captured_epoch(sym_epoch),.rejected(sym_rejected),.cancelled(sym_cancelled));
+
     wire cmd=write && addr==12'h018 && strobes[0];
     wire arm=cmd && data[7:0]==1 && run;
     wire cancel=cmd && data[7:0]==2;
@@ -156,6 +183,8 @@ module isdb_pynq #(parameter integer IS_S=1, parameter integer STREAM_VERSION=2,
             if (write) begin
                 have_a<=0; have_d<=0; s_axi_bvalid<=1; s_axi_bresp<=0;
                 case(addr)
+                    12'h304: if(strobes!=15 || (data!=1 && data!=2)) s_axi_bresp<=2;
+                    12'h308: if(strobes!=15 || data>1023) s_axi_bresp<=2;
                     12'h010: if(strobes[0]) run<=data[0];
                     12'h018: if(strobes[0] && !arm && !cancel) s_axi_bresp<=2;
                     12'h080: if(strobes[0] && data[7:0]!=1) s_axi_bresp<=2;
@@ -258,6 +287,14 @@ module isdb_pynq #(parameter integer IS_S=1, parameter integer STREAM_VERSION=2,
         end else if (s_axi_arready && s_axi_arvalid) begin
             s_axi_rvalid<=1; s_axi_rresp<=0; s_axi_rdata<=0;
             case(s_axi_araddr)
+                12'h300: s_axi_rdata<=32'h53594d31; // SYM1
+                12'h304: s_axi_rdata<={30'd0,sym_ready,sym_busy};
+                12'h308: s_axi_rdata<={22'd0,sym_index};
+                12'h30c: s_axi_rdata<=sym_ready ? {8'd0,sym_word[23:0]} : 0;
+                12'h310: s_axi_rdata<=sym_ready ? {13'd0,sym_word[42:24]} : 0;
+                12'h314: s_axi_rdata<=sym_epoch;
+                12'h318: s_axi_rdata<=sym_rejected;
+                12'h31c: s_axi_rdata<=sym_cancelled;
                 12'h000: s_axi_rdata<=32'h49534442;
                 12'h004: s_axi_rdata<=32'h00010000;
                 12'h008: s_axi_rdata<=IS_S!=0 ? 1 : 2;

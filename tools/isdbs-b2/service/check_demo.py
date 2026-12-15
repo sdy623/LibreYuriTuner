@@ -7,8 +7,10 @@ from yurituner import Tuner, training, broadcast, transport
 here=Path(__file__).resolve().parent
 if len(sys.argv)!=2 or not __debug__:
     raise SystemExit("python3 -B check_demo.py /path/to/yuritunerd")
-with subprocess.Popen([str(Path(sys.argv[1]).resolve(strict=True)), "--mock", str(here/"board/demo_worker.py"),
-                       "--stations",str(here.parents[2]/"LibreYuriTuner/station-guide/public/stations.tsv"),
+stations=here.parent.parent.parent/"LibreYuriTuner/station-guide/public/stations.tsv"
+station_args=["--stations",str(stations)] if stations.is_file() else []
+with subprocess.Popen([str(Path(sys.argv[1]).resolve(strict=True)), "--fast-switch", "--mock", str(here/"board/demo_worker.py"),
+                       *station_args,
                        "--port","0"], stdout=subprocess.PIPE, text=True) as child:
     try:
         ready,port=child.stdout.readline().split()
@@ -22,6 +24,19 @@ with subprocess.Popen([str(Path(sys.argv[1]).resolve(strict=True)), "--mock", st
             events=broadcast.PresentFollowing(rows)
             for raw in result["attempts"][0]["eit_pf"]:
                 events.section(bytes.fromhex(raw))
+            with Tuner(int(port)) as observer:
+                for i,row in enumerate(rows):
+                    tv.tune(row["if_hz"],row["tsid"],row["sid"])
+                    tv.read_packets(256)
+                    state=observer.request("OBSERVE")
+                    assert state["sid"]==row["sid"] and state["symbols"] is None
+                    if not i:
+                        epoch=state["fpga"]["epoch"]
+                    else:
+                        assert state["fpga"]["epoch"]==epoch
+                        assert state["switch"]["path"]==("sid" if row["tsid"]==rows[i-1]["tsid"] else "tsid")
+                tv.stop()
+                assert observer.status()["drained"]
             for row in rows:
                 assert all(events.pair(row))
                 tv.select(row["sid"])

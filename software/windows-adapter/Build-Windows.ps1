@@ -87,6 +87,13 @@ $null = New-Item -ItemType Directory -Path $native -Force
 Copy-Item -LiteralPath (Join-Path $published 'runtimes/win-x64/native/WebView2Loader.dll') -Destination $native
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'receiver') -Destination $staging -Recurse
 foreach ($file in 'README.md','LICENSE') { Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file) -Destination $staging }
+$dataReader=Join-Path $staging 'data-reader/yurituner'
+$null=New-Item -ItemType Directory -Path $dataReader -Force
+$core=Join-Path $PSScriptRoot '../../tools/isdbs-b2'
+foreach ($module in '__init__','client','bml','carousel','transport') {
+    Copy-Item -LiteralPath (Join-Path $core "service/yurituner/$module.py") -Destination $dataReader
+}
+Copy-Item -LiteralPath (Join-Path $core 'tuner/psi.py') -Destination (Join-Path $dataReader '_psi.py')
 $notices = Join-Path $staging 'licenses'
 $null = New-Item -ItemType Directory -Path $notices
 Copy-Item -Path (Join-Path $PSScriptRoot 'upstream/*') -Destination $notices
@@ -104,6 +111,10 @@ if ($LocalTvTestProfile) {
     $profile = Join-Path $staging 'receiver/TVTest'
     $null = New-Item -ItemType Directory -Path (Join-Path $profile 'Plugins') -Force
     foreach ($file in $playerFiles) { Copy-Item -LiteralPath (Join-Path $LocalTvTestProfile $file) -Destination (Join-Path $profile $file) }
+    $tap='Plugins/YuriData.tvtp'
+    if (Test-Path -LiteralPath (Join-Path $LocalTvTestProfile $tap) -PathType Leaf) {
+        Copy-Item -LiteralPath (Join-Path $LocalTvTestProfile $tap) -Destination (Join-Path $profile $tap)
+    }
     $avProbe = 'Plugins/LibreYuri_ViewerProbe.tvtp'
     if (Test-Path -LiteralPath (Join-Path $LocalTvTestProfile $avProbe) -PathType Leaf) {
         Copy-Item -LiteralPath (Join-Path $LocalTvTestProfile $avProbe) -Destination (Join-Path $profile $avProbe)

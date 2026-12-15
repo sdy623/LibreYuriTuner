@@ -14,12 +14,13 @@ module isdb_s_rx (
     output wire [22:0] tuser,
     output wire tvalid, tlast,
     output wire [31:0] ts_drops,ts_errors,rx_overruns,adc_restarts,
+    output wire [44:0] monitor,
     input wire tready
 );
     // No masking with sample_online: real ADC losses must remain observable.
     // adc_losses already contains core-domain Gray-counter snapshots plus
     // samples discarded by the core-domain drain barrier. Do not recross it.
-    radio receiver (
+    radio receiver (.monitor(monitor),
         .clk(clk), .rst(rst), .adc_clk(adc_clk), .adc_rst(adc_rst),
         .adc_iv(sample_valid), .adc_i(sample_i), .adc_q(sample_q),
         .adc_expected(sample_expected), .adc_discontinuity(sample_discontinuity),

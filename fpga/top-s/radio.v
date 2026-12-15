@@ -3,9 +3,10 @@
 (* top =  1  *)
 (* src = "tools/isdbs-lab/radio.py:22" *)
 (* generator = "Amaranth" *)
-module radio(adc_i, adc_q, adc_expected, adc_discontinuity, tready, clk, rst, adc_clk, adc_rst, adc_online, adc_missing, adc_received, adc_dropped, adc_discarded, adc_events, adc_overruns, adc_losses, adc_delivered, adc_restarts, adc_catchups, adc_peak
+module radio(monitor, adc_i, adc_q, adc_expected, adc_discontinuity, tready, clk, rst, adc_clk, adc_rst, adc_online, adc_missing, adc_received, adc_dropped, adc_discarded, adc_events, adc_overruns, adc_losses, adc_delivered, adc_restarts, adc_catchups, adc_peak
 , rx_locked, rx_losses, rx_tmcc_errors, rx_rejected, rx_overruns, rx_failed, rx_packets, rx_level, tvalid, tlast, tkeep, tdata, tuser, ts_packets_in, ts_packets_out, ts_dropped_bytes, ts_dropped_packets, ts_protocol_errors, ts_gaps, ts_input_stalls, ts_output_stalls
 , ts_level, rx_peak, adc_iv);
+  output [44:0] monitor;
   (* src = "tools/isdbs-lab/adc_cdc.py:49" *)
   input [15:0] adc_i;
   wire [15:0] adc_i;
@@ -337,25 +338,25 @@ module radio(adc_i, adc_q, adc_expected, adc_discontinuity, tready, clk, rst, ad
     .level(level),
     .partial(partial),
     .\port$0$37 (tready),
-    .\port$18451$0 (\$signal$56 ),
-    .\port$18454$0 (\$signal$101 ),
-    .\port$18586$0 (\$signal$57 ),
-    .\port$18588$0 (\$signal$61 ),
-    .\port$18590$0 (\$signal$63 ),
-    .\port$18592$0 (\$signal$65 ),
-    .\port$18594$0 (\$signal$67 ),
-    .\port$18596$0 (\$signal$69 ),
-    .\port$18598$0 (\$signal$71 ),
-    .\port$18600$0 (\$signal$73 ),
-    .\port$21487$0 (\$signal$110 ),
-    .\port$21491$0 (\$signal$111 ),
-    .\port$21493$0 (\$signal$112 ),
-    .\port$21499$0 (\$signal$107 ),
-    .\port$21501$0 (\$signal$108 ),
-    .\port$21505$0 (\$signal$109 ),
-    .\port$21521$0 (\$signal$105 ),
-    .\port$21527$0 (\$signal$104 ),
-    .\port$21531$0 (\$signal$106 ),
+    .\port$18507$0 (\$signal$56 ),
+    .\port$18510$0 (\$signal$101 ),
+    .\port$18642$0 (\$signal$57 ),
+    .\port$18644$0 (\$signal$61 ),
+    .\port$18646$0 (\$signal$63 ),
+    .\port$18648$0 (\$signal$65 ),
+    .\port$18650$0 (\$signal$67 ),
+    .\port$18652$0 (\$signal$69 ),
+    .\port$18654$0 (\$signal$71 ),
+    .\port$18656$0 (\$signal$73 ),
+    .\port$21551$0 (\$signal$110 ),
+    .\port$21555$0 (\$signal$111 ),
+    .\port$21557$0 (\$signal$112 ),
+    .\port$21563$0 (\$signal$107 ),
+    .\port$21565$0 (\$signal$108 ),
+    .\port$21569$0 (\$signal$109 ),
+    .\port$21585$0 (\$signal$105 ),
+    .\port$21591$0 (\$signal$104 ),
+    .\port$21595$0 (\$signal$106 ),
     .rd__data(\$signal$103 ),
     .rst(rst)
   );
@@ -374,39 +375,39 @@ module radio(adc_i, adc_q, adc_expected, adc_discontinuity, tready, clk, rst, ad
     .\port$0$3 (adc_i),
     .\port$0$35 (adc_expected),
     .\port$0$36 (adc_discontinuity),
-    .\port$18612$0 (\$signal$88 ),
-    .\port$18616$0 (\$signal$90 ),
-    .\port$18618$0 (\$signal$84 ),
-    .\port$18628$0 (\$signal$89 ),
-    .\port$18657$0 (\$signal$82 ),
-    .\port$18658$0 (\$signal$83 ),
-    .\port$18659$0 (\$signal$86 ),
-    .\port$18660$0 (\$signal$85 ),
+    .\port$18668$0 (\$signal$88 ),
+    .\port$18672$0 (\$signal$90 ),
+    .\port$18674$0 (\$signal$84 ),
+    .\port$18684$0 (\$signal$89 ),
+    .\port$18713$0 (\$signal$82 ),
+    .\port$18714$0 (\$signal$83 ),
+    .\port$18715$0 (\$signal$86 ),
+    .\port$18716$0 (\$signal$85 ),
     .\port$288$0 (\$signal$47 ),
     .\port$327$0 (\$signal$49 ),
     .r_data({ \$signal$53 , \$signal$51  }),
     .rst(rst)
   );
   (* src = "tools/isdbs-lab/radio.py:24" *)
-  \radio.receiver  receiver (
+  \radio.receiver  receiver (.monitor(monitor),
     .clk(clk),
     .level(\$signal$74 ),
-    .\port$11435$0 (\$signal$68 ),
-    .\port$11440$0 (\$signal$60 ),
-    .\port$11511$0 (\$signal$59 ),
-    .\port$11513$0 (\$signal$66 ),
-    .\port$12573$0 (\$signal$62 ),
-    .\port$12574$0 (\$signal$64 ),
-    .\port$18668$0 ({ \$signal$53 , \$signal$51  }),
-    .\port$18781$0 (\$signal$93 ),
-    .\port$18783$0 (\$signal$94 ),
-    .\port$18785$0 (\$signal$95 ),
-    .\port$19977$0 (\$signal$92 ),
-    .\port$20893$0 (\$signal$96 ),
-    .\port$20899$0 (\$signal$98 ),
-    .\port$20901$0 (\$signal$97 ),
-    .\port$21167$0 (\$signal$70 ),
-    .\port$21169$0 (\$signal$72 ),
+    .\port$11475$0 (\$signal$59 ),
+    .\port$11480$0 (\$signal$66 ),
+    .\port$11491$0 (\$signal$68 ),
+    .\port$11496$0 (\$signal$60 ),
+    .\port$12629$0 (\$signal$62 ),
+    .\port$12630$0 (\$signal$64 ),
+    .\port$18724$0 ({ \$signal$53 , \$signal$51  }),
+    .\port$18837$0 (\$signal$93 ),
+    .\port$18839$0 (\$signal$94 ),
+    .\port$18841$0 (\$signal$95 ),
+    .\port$20033$0 (\$signal$92 ),
+    .\port$20957$0 (\$signal$96 ),
+    .\port$20963$0 (\$signal$98 ),
+    .\port$20965$0 (\$signal$97 ),
+    .\port$21231$0 (\$signal$70 ),
+    .\port$21233$0 (\$signal$72 ),
     .\port$288$0 (\$signal$47 ),
     .\port$327$0 (\$signal$49 ),
     .\port$4$0 (\$signal$55 ),
@@ -463,8 +464,8 @@ endmodule
 
 (* src = "tools/isdbs-lab/ts_axis.py:31" *)
 (* generator = "Amaranth" *)
-module \radio.egress (clk, rst, \port$18451$0 , \port$18454$0 , rd__data, \port$18586$0 , \port$18588$0 , \port$18590$0 , \port$18592$0 , \port$18594$0 , \port$18596$0 , \port$18598$0 , \port$18600$0 , \port$21487$0 , \port$21491$0 , \port$21493$0 , partial, \port$21499$0 , \port$21501$0 , \port$21505$0 , \port$21521$0 
-, active, \port$21527$0 , \port$21531$0 , level, \port$0$37 );
+module \radio.egress (clk, rst, \port$18507$0 , \port$18510$0 , rd__data, \port$18642$0 , \port$18644$0 , \port$18646$0 , \port$18648$0 , \port$18650$0 , \port$18652$0 , \port$18654$0 , \port$18656$0 , \port$21551$0 , \port$21555$0 , \port$21557$0 , partial, \port$21563$0 , \port$21565$0 , \port$21569$0 , \port$21585$0 
+, active, \port$21591$0 , \port$21595$0 , level, \port$0$37 );
   (* src = "amaranth/hdl/_ir.py:283" *)
   input clk;
   wire clk;
@@ -472,71 +473,71 @@ module \radio.egress (clk, rst, \port$18451$0 , \port$18454$0 , rd__data, \port$
   input rst;
   wire rst;
   (* src = "tools/isdbs-lab/ts_axis.py:18" *)
-  output \port$18451$0 ;
-  wire \port$18451$0 ;
+  output \port$18507$0 ;
+  wire \port$18507$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:21" *)
-  output \port$18454$0 ;
-  wire \port$18454$0 ;
+  output \port$18510$0 ;
+  wire \port$18510$0 ;
   (* src = "amaranth/lib/memory.py:241" *)
   output [31:0] rd__data;
   wire [31:0] rd__data;
   (* src = "tools/isdbs-lab/ts_axis.py:18" *)
-  input \port$18586$0 ;
-  wire \port$18586$0 ;
+  input \port$18642$0 ;
+  wire \port$18642$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:18" *)
-  input [7:0] \port$18588$0 ;
-  wire [7:0] \port$18588$0 ;
+  input [7:0] \port$18644$0 ;
+  wire [7:0] \port$18644$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:19" *)
-  input \port$18590$0 ;
-  wire \port$18590$0 ;
+  input \port$18646$0 ;
+  wire \port$18646$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:19" *)
-  input \port$18592$0 ;
-  wire \port$18592$0 ;
+  input \port$18648$0 ;
+  wire \port$18648$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:20" *)
-  input [15:0] \port$18594$0 ;
-  wire [15:0] \port$18594$0 ;
+  input [15:0] \port$18650$0 ;
+  wire [15:0] \port$18650$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:20" *)
-  input \port$18596$0 ;
-  wire \port$18596$0 ;
+  input \port$18652$0 ;
+  wire \port$18652$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:20" *)
-  input [3:0] \port$18598$0 ;
-  wire [3:0] \port$18598$0 ;
+  input [3:0] \port$18654$0 ;
+  wire [3:0] \port$18654$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:19" *)
-  input \port$18600$0 ;
-  wire \port$18600$0 ;
+  input \port$18656$0 ;
+  wire \port$18656$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:27" *)
-  output [31:0] \port$21487$0 ;
-  wire [31:0] \port$21487$0 ;
+  output [31:0] \port$21551$0 ;
+  wire [31:0] \port$21551$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:28" *)
-  output [31:0] \port$21491$0 ;
-  wire [31:0] \port$21491$0 ;
+  output [31:0] \port$21555$0 ;
+  wire [31:0] \port$21555$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:28" *)
-  output [31:0] \port$21493$0 ;
-  wire [31:0] \port$21493$0 ;
+  output [31:0] \port$21557$0 ;
+  wire [31:0] \port$21557$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:24" *)
   output [7:0] partial;
   reg [7:0] partial = 8'h00;
   (* src = "tools/isdbs-lab/ts_axis.py:26" *)
-  output [31:0] \port$21499$0 ;
-  wire [31:0] \port$21499$0 ;
+  output [31:0] \port$21563$0 ;
+  wire [31:0] \port$21563$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:26" *)
-  output [31:0] \port$21501$0 ;
-  wire [31:0] \port$21501$0 ;
+  output [31:0] \port$21565$0 ;
+  wire [31:0] \port$21565$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:27" *)
-  output [31:0] \port$21505$0 ;
-  wire [31:0] \port$21505$0 ;
+  output [31:0] \port$21569$0 ;
+  wire [31:0] \port$21569$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:25" *)
-  output [31:0] \port$21521$0 ;
-  wire [31:0] \port$21521$0 ;
+  output [31:0] \port$21585$0 ;
+  wire [31:0] \port$21585$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:41" *)
   output active;
   wire active;
   (* src = "tools/isdbs-lab/ts_axis.py:22" *)
-  output [22:0] \port$21527$0 ;
-  wire [22:0] \port$21527$0 ;
+  output [22:0] \port$21591$0 ;
+  wire [22:0] \port$21591$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:25" *)
-  output [31:0] \port$21531$0 ;
-  wire [31:0] \port$21531$0 ;
+  output [31:0] \port$21595$0 ;
+  wire [31:0] \port$21595$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:23" *)
   output [2:0] level;
   reg [2:0] level = 3'h0;
@@ -758,7 +759,7 @@ module \radio.egress (clk, rst, \port$18451$0 , \port$18454$0 , rd__data, \port$
   initial $readmemb("radio-1.mem", memory);
   always @(posedge clk) begin
     if (\$signature__en )
-      memory[{ \$signal$7 , partial[7:2] }] <= { \port$18588$0 , pack[31:8] };
+      memory[{ \$signal$7 , partial[7:2] }] <= { \port$18644$0 , pack[31:8] };
   end
   reg [31:0] _282_;
   always @(posedge clk) begin
@@ -771,30 +772,30 @@ module \radio.egress (clk, rst, \port$18451$0 , \port$18454$0 , rd__data, \port$
   assign \$signal  = _000_ & (* src = "tools/isdbs-lab/ts_axis.py:46" *) _011_;
   assign _021_ = partial[1:0] == (* src = "tools/isdbs-lab/ts_axis.py:47" *) 2'h3;
   assign \$signature__en  = store & (* src = "tools/isdbs-lab/ts_axis.py:47" *) _021_;
-  assign \$signal$18  = _028_ & (* src = "tools/isdbs-lab/ts_axis.py:51" *) \port$18454$0 ;
+  assign \$signal$18  = _028_ & (* src = "tools/isdbs-lab/ts_axis.py:51" *) \port$18510$0 ;
   assign _001_ = beat != (* src = "tools/isdbs-lab/ts_axis.py:53" *) 6'h2e;
   assign _002_ = _028_ & (* src = "tools/isdbs-lab/ts_axis.py:53" *) _001_;
   assign rd__en = _039_ | (* src = "tools/isdbs-lab/ts_axis.py:52" *) _002_;
   assign { _004_[6], rd__addr[5:0] } = \$signal$11  ? (* src = "tools/isdbs-lab/ts_axis.py:54" *) _003_ : 7'h00;
   assign _014_ = ~ (* src = "tools/isdbs-lab/ts_axis.py:57" *) gap_before;
-  assign _015_ = \port$18600$0  & (* src = "tools/isdbs-lab/ts_axis.py:57" *) _014_;
+  assign _015_ = \port$18656$0  & (* src = "tools/isdbs-lab/ts_axis.py:57" *) _014_;
   assign _016_ = \$signal$34  + (* src = "tools/isdbs-lab/ts_axis.py:58" *) 1'h1;
   assign _017_ = ~ (* src = "tools/isdbs-lab/ts_axis.py:60" *) \$signal ;
-  assign _018_ = \port$18586$0  & (* src = "tools/isdbs-lab/ts_axis.py:60" *) _017_;
+  assign _018_ = \port$18642$0  & (* src = "tools/isdbs-lab/ts_axis.py:60" *) _017_;
   assign _019_ = _018_ & (* src = "tools/isdbs-lab/ts_axis.py:60" *) _011_;
   assign _020_ = \$signal$35  + (* src = "tools/isdbs-lab/ts_axis.py:61" *) 1'h1;
   assign _022_ = ~ (* src = "tools/isdbs-lab/ts_axis.py:62" *) \port$0$37 ;
   assign _023_ = \$signal$11  & (* src = "tools/isdbs-lab/ts_axis.py:62" *) _022_;
   assign _024_ = \$signal$36  + (* src = "tools/isdbs-lab/ts_axis.py:63" *) 1'h1;
-  assign _005_ = \port$18586$0  & (* src = "tools/isdbs-lab/ts_axis.py:43" *) \$signal ;
+  assign _005_ = \port$18642$0  & (* src = "tools/isdbs-lab/ts_axis.py:43" *) \$signal ;
   assign _006_ = ! (* src = "tools/isdbs-lab/ts_axis.py:86" *) partial;
-  assign _007_ = { \port$18598$0 , \port$18596$0 , \port$18594$0  } != (* src = "tools/isdbs-lab/ts_axis.py:86" *) tag;
+  assign _007_ = { \port$18654$0 , \port$18652$0 , \port$18650$0  } != (* src = "tools/isdbs-lab/ts_axis.py:86" *) tag;
   assign _008_ = _006_ | (* src = "tools/isdbs-lab/ts_axis.py:86" *) _007_;
   assign _009_ = partial != (* src = "tools/isdbs-lab/ts_axis.py:86" *) 8'hbb;
-  assign _010_ = \port$18592$0  & (* src = "tools/isdbs-lab/ts_axis.py:86" *) _009_;
+  assign _010_ = \port$18648$0  & (* src = "tools/isdbs-lab/ts_axis.py:86" *) _009_;
   assign _012_ = _008_ | (* src = "tools/isdbs-lab/ts_axis.py:86" *) _010_;
-  assign _030_ = \port$18588$0  == (* src = "tools/isdbs-lab/ts_axis.py:79" *) 7'h47;
-  assign _031_ = ~ (* src = "tools/isdbs-lab/ts_axis.py:79" *) \port$18592$0 ;
+  assign _030_ = \port$18644$0  == (* src = "tools/isdbs-lab/ts_axis.py:79" *) 7'h47;
+  assign _031_ = ~ (* src = "tools/isdbs-lab/ts_axis.py:79" *) \port$18648$0 ;
   assign _032_ = _030_ & (* src = "tools/isdbs-lab/ts_axis.py:79" *) _031_;
   assign _026_ = \$signal$38  + (* src = "tools/isdbs-lab/ts_axis.py:88" *) partial;
   assign _033_ = _026_ + (* src = "tools/isdbs-lab/ts_axis.py:88" *) 1'h1;
@@ -809,7 +810,7 @@ module \radio.egress (clk, rst, \port$18451$0 , \port$18454$0 , rd__data, \port$
   assign _038_ = | (* src = "tools/isdbs-lab/ts_axis.py:103" *) level;
   assign _039_ = _034_ & (* src = "tools/isdbs-lab/ts_axis.py:103" *) _038_;
   assign _028_ = \$signal$11  & (* src = "tools/isdbs-lab/ts_axis.py:105" *) \port$0$37 ;
-  assign \port$18454$0  = beat == (* src = "tools/isdbs-lab/ts_axis.py:106" *) 6'h2e;
+  assign \port$18510$0  = beat == (* src = "tools/isdbs-lab/ts_axis.py:106" *) 6'h2e;
   assign _041_ = rbank + (* src = "tools/isdbs-lab/ts_axis.py:107" *) 1'h1;
   assign _042_ = \$signal$48  + (* src = "tools/isdbs-lab/ts_axis.py:108" *) 1'h1;
   assign _003_ = beat + (* src = "tools/isdbs-lab/ts_axis.py:110" *) 1'h1;
@@ -826,7 +827,7 @@ module \radio.egress (clk, rst, \port$18451$0 , \port$18454$0 , rd__data, \port$
   (* src = "tools/isdbs-lab/ts_axis.py:39" *)
   always @(posedge clk)
     if (rst) gap_before <= 1'h0;
-    else gap_before <= \port$18600$0 ;
+    else gap_before <= \port$18656$0 ;
   (* src = "tools/isdbs-lab/ts_axis.py:28" *)
   always @(posedge clk)
     if (rst) \$signal$35  <= 32'd0;
@@ -858,7 +859,7 @@ module \radio.egress (clk, rst, \port$18451$0 , \port$18454$0 , rd__data, \port$
   (* src = "tools/isdbs-lab/ts_axis.py:37" *)
   always @(posedge clk)
     if (rst) tag <= 21'h000000;
-    else if (_066_) tag <= { \port$18598$0 , \port$18596$0 , \port$18594$0  };
+    else if (_066_) tag <= { \port$18654$0 , \port$18652$0 , \port$18650$0  };
   (* src = "tools/isdbs-lab/ts_axis.py:36" *)
   always @(posedge clk)
     if (rst) pack <= 32'd0;
@@ -866,19 +867,19 @@ module \radio.egress (clk, rst, \port$18451$0 , \port$18454$0 , rd__data, \port$
   (* src = "tools/isdbs-lab/ts_axis.py:33" *)
   always @(posedge clk)
     if (rst) tag0 <= 23'h000000;
-    else if (_068_) tag0 <= { \port$18592$0 , pending, tag };
+    else if (_068_) tag0 <= { \port$18648$0 , pending, tag };
   (* src = "tools/isdbs-lab/ts_axis.py:33" *)
   always @(posedge clk)
     if (rst) tag1 <= 23'h000000;
-    else if (_069_) tag1 <= { \port$18592$0 , pending, tag };
+    else if (_069_) tag1 <= { \port$18648$0 , pending, tag };
   (* src = "tools/isdbs-lab/ts_axis.py:33" *)
   always @(posedge clk)
     if (rst) tag2 <= 23'h000000;
-    else if (_070_) tag2 <= { \port$18592$0 , pending, tag };
+    else if (_070_) tag2 <= { \port$18648$0 , pending, tag };
   (* src = "tools/isdbs-lab/ts_axis.py:33" *)
   always @(posedge clk)
     if (rst) tag3 <= 23'h000000;
-    else if (_071_) tag3 <= { \port$18592$0 , pending, tag };
+    else if (_071_) tag3 <= { \port$18648$0 , pending, tag };
   (* src = "tools/isdbs-lab/ts_axis.py:32" *)
   always @(posedge clk)
     if (rst) \$signal$7  <= 2'h0;
@@ -911,20 +912,20 @@ module \radio.egress (clk, rst, \port$18451$0 , \port$18454$0 , rd__data, \port$
   always @(posedge clk)
     if (rst) level <= 3'h0;
     else if (_062_) level <= _125_;
-  assign _053_ = | { _013_, _012_, \port$18590$0  };
-  assign _054_ = { _032_, _025_, \port$18590$0  } != 3'h5;
-  assign _055_ = | { \port$18600$0 , _005_ };
-  assign _056_ = | { _012_, \port$18600$0 , \port$18590$0  };
-  assign _057_ = | { _012_, \port$18590$0  };
-  assign _058_ = { _012_, \port$18590$0  } != 2'h2;
-  assign _059_ = { _032_, \port$18590$0  } != 2'h1;
+  assign _053_ = | { _013_, _012_, \port$18646$0  };
+  assign _054_ = { _032_, _025_, \port$18646$0  } != 3'h5;
+  assign _055_ = | { \port$18656$0 , _005_ };
+  assign _056_ = | { _012_, \port$18656$0 , \port$18646$0  };
+  assign _057_ = | { _012_, \port$18646$0  };
+  assign _058_ = { _012_, \port$18646$0  } != 2'h2;
+  assign _059_ = { _032_, \port$18646$0  } != 2'h1;
   assign _060_ = | { _039_, _028_ };
-  assign _061_ = | { _039_, \port$18454$0  };
+  assign _061_ = | { _039_, \port$18510$0  };
   assign _062_ = | { _046_, _044_ };
   assign _063_ = & { _005_, _053_, _054_ };
   assign _064_ = & { _055_, _056_ };
   assign _065_ = & { _005_, _011_, _054_, _057_ };
-  assign _066_ = & { _032_, \port$18590$0 , _005_, _011_ };
+  assign _066_ = & { _032_, \port$18646$0 , _005_, _011_ };
   assign _067_ = & { _005_, _011_, _058_, _059_ };
   assign _068_ = & { _084_, _013_, _005_, _011_, _049_, _050_ };
   assign _069_ = & { _083_, _013_, _005_, _011_, _049_, _050_ };
@@ -933,58 +934,58 @@ module \radio.egress (clk, rst, \port$18451$0 , \port$18454$0 , rd__data, \port$
   assign _072_ = & { _013_, _005_, _011_, _049_, _050_ };
   assign _073_ = & { _060_, _061_ };
   assign _074_ = & { _028_, _051_ };
-  assign _075_ = & { \port$18454$0 , _028_, _052_ };
-  assign _076_ = | { \port$18600$0 , rst };
+  assign _075_ = & { \port$18510$0 , _028_, _052_ };
+  assign _076_ = | { \port$18656$0 , rst };
   assign _077_ = | { _039_, rst };
-  assign _011_ = ~ \port$18600$0 ;
-  assign _049_ = ~ \port$18590$0 ;
+  assign _011_ = ~ \port$18656$0 ;
+  assign _049_ = ~ \port$18646$0 ;
   assign _050_ = ~ _012_;
-  assign _051_ = ~ \port$18454$0 ;
+  assign _051_ = ~ \port$18510$0 ;
   assign _052_ = ~ _039_;
-  assign _078_ = \port$18454$0  ? 1'h0 : 1'hx;
+  assign _078_ = \port$18510$0  ? 1'h0 : 1'hx;
   assign _079_ = _028_ ? _078_ : 1'hx;
   assign _080_ = _039_ ? 1'h1 : _079_;
   assign _081_ = \$signal$7  == (* full_case = 32'd1 *) 2'h3;
   assign _082_ = \$signal$7  == 2'h2;
   assign _083_ = \$signal$7  == 2'h1;
   assign _084_ = ! \$signal$7 ;
-  assign _085_ = _012_ ? (* full_case = 32'd1 *) 32'hxxxxxxxx : { \port$18588$0 , pack[31:8] };
-  assign _086_ = _032_ ? { \port$18588$0 , 24'h000000 } : 32'hxxxxxxxx;
-  assign _087_ = \port$18590$0  ? (* full_case = 32'd1 *) _086_ : _085_;
+  assign _085_ = _012_ ? (* full_case = 32'd1 *) 32'hxxxxxxxx : { \port$18644$0 , pack[31:8] };
+  assign _086_ = _032_ ? { \port$18644$0 , 24'h000000 } : 32'hxxxxxxxx;
+  assign _087_ = \port$18646$0  ? (* full_case = 32'd1 *) _086_ : _085_;
   assign _088_ = _012_ ? _029_[31:0] : 32'hxxxxxxxx;
   assign _089_ = _025_ ? _029_[31:0] : 32'hxxxxxxxx;
   assign _090_ = _032_ ? (* full_case = 32'd1 *) _089_ : _029_[31:0];
-  assign _091_ = \port$18590$0  ? _090_ : _088_;
+  assign _091_ = \port$18646$0  ? _090_ : _088_;
   assign _093_ = _012_ ? _092_ : 32'hxxxxxxxx;
   assign _094_ = _032_ ? (* full_case = 32'd1 *) _092_ : _027_[31:0];
-  assign _095_ = \port$18590$0  ? _094_ : _093_;
+  assign _095_ = \port$18646$0  ? _094_ : _093_;
   assign _096_ = _005_ ? _095_ : 32'hxxxxxxxx;
   assign _092_ = _025_ ? _027_[31:0] : \$signal$39 ;
-  assign _097_ = \port$18600$0  ? _092_ : _096_;
+  assign _097_ = \port$18656$0  ? _092_ : _096_;
   assign _098_ = _012_ ? _033_[31:0] : 32'hxxxxxxxx;
   assign _100_ = _032_ ? (* full_case = 32'd1 *) _099_ : _033_[31:0];
-  assign _101_ = \port$18590$0  ? _100_ : _098_;
+  assign _101_ = \port$18646$0  ? _100_ : _098_;
   assign _102_ = _005_ ? _101_ : 32'hxxxxxxxx;
   assign _099_ = _025_ ? _026_[31:0] : \$signal$38 ;
-  assign _103_ = \port$18600$0  ? _099_ : _102_;
+  assign _103_ = \port$18656$0  ? _099_ : _102_;
   assign _104_ = _013_ ? 1'h0 : 1'hx;
   assign _105_ = _012_ ? (* full_case = 32'd1 *) 1'h1 : _104_;
   assign _106_ = _025_ ? 1'h1 : 1'hx;
   assign _107_ = _032_ ? (* full_case = 32'd1 *) _106_ : 1'h1;
-  assign _108_ = \port$18590$0  ? (* full_case = 32'd1 *) _107_ : _105_;
+  assign _108_ = \port$18646$0  ? (* full_case = 32'd1 *) _107_ : _105_;
   assign _109_ = _013_ ? (* full_case = 32'd1 *) 8'h00 : _037_[7:0];
   assign _110_ = _012_ ? (* full_case = 32'd1 *) 8'h00 : _109_;
   assign _111_ = _032_ ? (* full_case = 32'd1 *) 8'h01 : 8'h00;
-  assign _112_ = \port$18590$0  ? (* full_case = 32'd1 *) _111_ : _110_;
+  assign _112_ = \port$18646$0  ? (* full_case = 32'd1 *) _111_ : _110_;
   assign _113_ = _013_ ? 1'h1 : 1'h0;
   assign _114_ = _012_ ? (* full_case = 32'd1 *) 1'h0 : _113_;
-  assign _115_ = \port$18590$0  ? (* full_case = 32'd1 *) 1'h0 : _114_;
+  assign _115_ = \port$18646$0  ? (* full_case = 32'd1 *) 1'h0 : _114_;
   assign _116_ = _005_ ? _115_ : 1'h0;
-  assign \$signal$30  = \port$18600$0  ? 1'h0 : _116_;
+  assign \$signal$30  = \port$18656$0  ? 1'h0 : _116_;
   assign _117_ = _012_ ? (* full_case = 32'd1 *) 1'h0 : 1'h1;
-  assign _118_ = \port$18590$0  ? (* full_case = 32'd1 *) 1'h0 : _117_;
+  assign _118_ = \port$18646$0  ? (* full_case = 32'd1 *) 1'h0 : _117_;
   assign _119_ = _005_ ? _118_ : 1'h0;
-  assign store = \port$18600$0  ? 1'h0 : _119_;
+  assign store = \port$18656$0  ? 1'h0 : _119_;
   function [22:0] _275_;
     input [22:0] a;
     input [91:0] b;
@@ -1012,38 +1013,38 @@ module \radio.egress (clk, rst, \port$18451$0 , \port$18454$0 , rd__data, \port$
   assign _124_ = _046_ ? _048_[2:0] : 3'hx;
   assign _125_ = _044_ ? _047_[2:0] : _124_;
   assign _004_[5:0] = rd__addr[5:0];
-  assign \port$21531$0  = \$signal$48 ;
-  assign \port$21527$0  = \$signal$47 ;
+  assign \port$21595$0  = \$signal$48 ;
+  assign \port$21591$0  = \$signal$47 ;
   assign active = \$signal$11 ;
-  assign \port$21521$0  = \$signal$46 ;
-  assign \port$21505$0  = \$signal$41 ;
-  assign \port$21501$0  = \$signal$39 ;
-  assign \port$21499$0  = \$signal$38 ;
-  assign \port$21493$0  = \$signal$36 ;
-  assign \port$21491$0  = \$signal$35 ;
-  assign \port$21487$0  = \$signal$34 ;
+  assign \port$21585$0  = \$signal$46 ;
+  assign \port$21569$0  = \$signal$41 ;
+  assign \port$21565$0  = \$signal$39 ;
+  assign \port$21563$0  = \$signal$38 ;
+  assign \port$21557$0  = \$signal$36 ;
+  assign \port$21555$0  = \$signal$35 ;
+  assign \port$21551$0  = \$signal$34 ;
   assign rd__data = \$signal$13 ;
-  assign \port$18451$0  = \$signal ;
-  assign \$signal$29  = \port$18592$0 ;
-  assign \$signal$27  = \port$18598$0 ;
-  assign \$signal$26  = \port$18596$0 ;
-  assign \$signal$25  = \port$18594$0 ;
-  assign \$signal$24  = \port$18590$0 ;
-  assign \$signal$23  = \port$18586$0 ;
+  assign \port$18507$0  = \$signal ;
+  assign \$signal$29  = \port$18648$0 ;
+  assign \$signal$27  = \port$18654$0 ;
+  assign \$signal$26  = \port$18652$0 ;
+  assign \$signal$25  = \port$18650$0 ;
+  assign \$signal$24  = \port$18646$0 ;
+  assign \$signal$23  = \port$18642$0 ;
   assign rd__addr[7:6] = rbank;
   assign \$signal$19  = \port$0$37 ;
-  assign \$signal$16  = \port$18454$0 ;
+  assign \$signal$16  = \port$18510$0 ;
   assign \$signal$15  = 4'hf;
-  assign \$signal$10  = \port$18588$0 ;
-  assign \$signature__data  = { \port$18588$0 , pack[31:8] };
+  assign \$signal$10  = \port$18644$0 ;
+  assign \$signature__data  = { \port$18644$0 , pack[31:8] };
   assign \$signature__addr  = { \$signal$7 , partial[7:2] };
-  assign \$signal$2  = \port$18600$0 ;
+  assign \$signal$2  = \port$18656$0 ;
 endmodule
 
 (* src = "tools/isdbs-lab/adc_cdc.py:68" *)
 (* generator = "Amaranth" *)
-module \radio.ingress (\port$0$3 , \port$0$19 , \port$0$35 , \port$0$36 , clk, rst, adc_clk, adc_rst, online, \port$288$0 , \port$327$0 , losses, accept, peak, \port$18612$0 , \port$18616$0 , \port$18618$0 , \port$18628$0 , \port$18657$0 , \port$18658$0 , \port$18659$0 
-, \port$18660$0 , missing, r_data, \port$0$2 );
+module \radio.ingress (\port$0$3 , \port$0$19 , \port$0$35 , \port$0$36 , clk, rst, adc_clk, adc_rst, online, \port$288$0 , \port$327$0 , losses, accept, peak, \port$18668$0 , \port$18672$0 , \port$18674$0 , \port$18684$0 , \port$18713$0 , \port$18714$0 , \port$18715$0 
+, \port$18716$0 , missing, r_data, \port$0$2 );
   (* src = "tools/isdbs-lab/adc_cdc.py:49" *)
   input [15:0] \port$0$3 ;
   wire [15:0] \port$0$3 ;
@@ -1087,29 +1088,29 @@ module \radio.ingress (\port$0$3 , \port$0$19 , \port$0$35 , \port$0$36 , clk, r
   output [10:0] peak;
   reg [10:0] peak = 11'h000;
   (* src = "tools/isdbs-lab/adc_cdc.py:60" *)
-  output [31:0] \port$18612$0 ;
-  wire [31:0] \port$18612$0 ;
+  output [31:0] \port$18668$0 ;
+  wire [31:0] \port$18668$0 ;
   (* src = "tools/isdbs-lab/adc_cdc.py:60" *)
-  output [31:0] \port$18616$0 ;
-  wire [31:0] \port$18616$0 ;
+  output [31:0] \port$18672$0 ;
+  wire [31:0] \port$18672$0 ;
   (* src = "tools/isdbs-lab/adc_cdc.py:60" *)
-  output [31:0] \port$18618$0 ;
-  wire [31:0] \port$18618$0 ;
+  output [31:0] \port$18674$0 ;
+  wire [31:0] \port$18674$0 ;
   (* src = "tools/isdbs-lab/adc_cdc.py:60" *)
-  output [31:0] \port$18628$0 ;
-  wire [31:0] \port$18628$0 ;
+  output [31:0] \port$18684$0 ;
+  wire [31:0] \port$18684$0 ;
   (* src = "tools/isdbs-lab/adc_cdc.py:63" *)
-  output [31:0] \port$18657$0 ;
-  wire [31:0] \port$18657$0 ;
+  output [31:0] \port$18713$0 ;
+  wire [31:0] \port$18713$0 ;
   (* src = "tools/isdbs-lab/adc_cdc.py:63" *)
-  output [31:0] \port$18658$0 ;
-  wire [31:0] \port$18658$0 ;
+  output [31:0] \port$18714$0 ;
+  wire [31:0] \port$18714$0 ;
   (* src = "tools/isdbs-lab/adc_cdc.py:63" *)
-  output [31:0] \port$18659$0 ;
-  wire [31:0] \port$18659$0 ;
+  output [31:0] \port$18715$0 ;
+  wire [31:0] \port$18715$0 ;
   (* src = "tools/isdbs-lab/adc_cdc.py:63" *)
-  output [31:0] \port$18660$0 ;
-  wire [31:0] \port$18660$0 ;
+  output [31:0] \port$18716$0 ;
+  wire [31:0] \port$18716$0 ;
   (* src = "tools/isdbs-lab/adc_cdc.py:64" *)
   output [31:0] missing;
   wire [31:0] missing;
@@ -1368,37 +1369,37 @@ module \radio.ingress (\port$0$3 , \port$0$19 , \port$0$35 , \port$0$36 , clk, r
   assign _054_ = ~ (* src = "tools/isdbs-lab/adc_cdc.py:96" *) w_en;
   assign \$signal$51  = \port$0$2  & (* src = "tools/isdbs-lab/adc_cdc.py:96" *) _054_;
   assign { _055_[32], \$signal$30  } = \$signal$29  + (* src = "tools/isdbs-lab/adc_cdc.py:106" *) \port$0$2 ;
-  assign \port$18657$0 [0] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled;
-  assign \port$18657$0 [1] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:1];
-  assign \port$18657$0 [2] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:2];
-  assign \port$18657$0 [3] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:3];
-  assign \port$18657$0 [4] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:4];
-  assign \port$18657$0 [5] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:5];
-  assign \port$18657$0 [6] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:6];
-  assign \port$18657$0 [7] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:7];
-  assign \port$18657$0 [8] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:8];
-  assign \port$18657$0 [9] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:9];
-  assign \port$18657$0 [10] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:10];
-  assign \port$18657$0 [11] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:11];
-  assign \port$18657$0 [12] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:12];
-  assign \port$18657$0 [13] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:13];
-  assign \port$18657$0 [14] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:14];
-  assign \port$18657$0 [15] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:15];
-  assign \port$18657$0 [16] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:16];
-  assign \port$18657$0 [17] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:17];
-  assign \port$18657$0 [18] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:18];
-  assign \port$18657$0 [19] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:19];
-  assign \port$18657$0 [20] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:20];
-  assign \port$18657$0 [21] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:21];
-  assign \port$18657$0 [22] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:22];
-  assign \port$18657$0 [23] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:23];
-  assign \port$18657$0 [24] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:24];
-  assign \port$18657$0 [25] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:25];
-  assign \port$18657$0 [26] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:26];
-  assign \port$18657$0 [27] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:27];
-  assign \port$18657$0 [28] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:28];
-  assign \port$18657$0 [29] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:29];
-  assign \port$18657$0 [30] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:30];
+  assign \port$18713$0 [0] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled;
+  assign \port$18713$0 [1] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:1];
+  assign \port$18713$0 [2] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:2];
+  assign \port$18713$0 [3] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:3];
+  assign \port$18713$0 [4] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:4];
+  assign \port$18713$0 [5] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:5];
+  assign \port$18713$0 [6] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:6];
+  assign \port$18713$0 [7] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:7];
+  assign \port$18713$0 [8] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:8];
+  assign \port$18713$0 [9] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:9];
+  assign \port$18713$0 [10] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:10];
+  assign \port$18713$0 [11] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:11];
+  assign \port$18713$0 [12] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:12];
+  assign \port$18713$0 [13] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:13];
+  assign \port$18713$0 [14] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:14];
+  assign \port$18713$0 [15] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:15];
+  assign \port$18713$0 [16] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:16];
+  assign \port$18713$0 [17] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:17];
+  assign \port$18713$0 [18] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:18];
+  assign \port$18713$0 [19] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:19];
+  assign \port$18713$0 [20] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:20];
+  assign \port$18713$0 [21] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:21];
+  assign \port$18713$0 [22] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:22];
+  assign \port$18713$0 [23] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:23];
+  assign \port$18713$0 [24] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:24];
+  assign \port$18713$0 [25] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:25];
+  assign \port$18713$0 [26] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:26];
+  assign \port$18713$0 [27] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:27];
+  assign \port$18713$0 [28] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:28];
+  assign \port$18713$0 [29] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:29];
+  assign \port$18713$0 [30] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) sampled[31:30];
   assign { _001_[32], \$signal$33  } = \$signal$32  + (* src = "tools/isdbs-lab/adc_cdc.py:106" *) \$signal$51 ;
   assign \$signal$54 [0] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$55 ;
   assign \$signal$54 [1] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$55 [31:1];
@@ -1437,72 +1438,72 @@ module \radio.ingress (\port$0$3 , \port$0$19 , \port$0$35 , \port$0$36 , clk, r
   assign _009_ = ~ (* src = "tools/isdbs-lab/adc_cdc.py:91" *) \port$0$36 ;
   assign _010_ = _008_ & (* src = "tools/isdbs-lab/adc_cdc.py:91" *) _009_;
   assign { _011_[32], \$signal$36  } = \$signal$35  + (* src = "tools/isdbs-lab/adc_cdc.py:106" *) _010_;
-  assign \port$18659$0 [0] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 ;
-  assign \port$18659$0 [1] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:1];
-  assign \port$18659$0 [2] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:2];
-  assign \port$18659$0 [3] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:3];
-  assign \port$18659$0 [4] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:4];
-  assign \port$18659$0 [5] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:5];
-  assign \port$18659$0 [6] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:6];
-  assign \port$18659$0 [7] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:7];
-  assign \port$18659$0 [8] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:8];
-  assign \port$18659$0 [9] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:9];
-  assign \port$18659$0 [10] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:10];
-  assign \port$18659$0 [11] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:11];
-  assign \port$18659$0 [12] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:12];
-  assign \port$18659$0 [13] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:13];
-  assign \port$18659$0 [14] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:14];
-  assign \port$18659$0 [15] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:15];
-  assign \port$18659$0 [16] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:16];
-  assign \port$18659$0 [17] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:17];
-  assign \port$18659$0 [18] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:18];
-  assign \port$18659$0 [19] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:19];
-  assign \port$18659$0 [20] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:20];
-  assign \port$18659$0 [21] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:21];
-  assign \port$18659$0 [22] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:22];
-  assign \port$18659$0 [23] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:23];
-  assign \port$18659$0 [24] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:24];
-  assign \port$18659$0 [25] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:25];
-  assign \port$18659$0 [26] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:26];
-  assign \port$18659$0 [27] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:27];
-  assign \port$18659$0 [28] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:28];
-  assign \port$18659$0 [29] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:29];
-  assign \port$18659$0 [30] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:30];
+  assign \port$18715$0 [0] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 ;
+  assign \port$18715$0 [1] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:1];
+  assign \port$18715$0 [2] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:2];
+  assign \port$18715$0 [3] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:3];
+  assign \port$18715$0 [4] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:4];
+  assign \port$18715$0 [5] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:5];
+  assign \port$18715$0 [6] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:6];
+  assign \port$18715$0 [7] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:7];
+  assign \port$18715$0 [8] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:8];
+  assign \port$18715$0 [9] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:9];
+  assign \port$18715$0 [10] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:10];
+  assign \port$18715$0 [11] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:11];
+  assign \port$18715$0 [12] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:12];
+  assign \port$18715$0 [13] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:13];
+  assign \port$18715$0 [14] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:14];
+  assign \port$18715$0 [15] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:15];
+  assign \port$18715$0 [16] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:16];
+  assign \port$18715$0 [17] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:17];
+  assign \port$18715$0 [18] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:18];
+  assign \port$18715$0 [19] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:19];
+  assign \port$18715$0 [20] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:20];
+  assign \port$18715$0 [21] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:21];
+  assign \port$18715$0 [22] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:22];
+  assign \port$18715$0 [23] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:23];
+  assign \port$18715$0 [24] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:24];
+  assign \port$18715$0 [25] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:25];
+  assign \port$18715$0 [26] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:26];
+  assign \port$18715$0 [27] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:27];
+  assign \port$18715$0 [28] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:28];
+  assign \port$18715$0 [29] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:29];
+  assign \port$18715$0 [30] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$57 [31:30];
   assign _017_ = ~ (* src = "tools/isdbs-lab/adc_cdc.py:90" *) hole_active;
   assign _019_ = _016_ & (* src = "tools/isdbs-lab/adc_cdc.py:90" *) _017_;
   assign _020_ = \port$0$36  | (* src = "tools/isdbs-lab/adc_cdc.py:90" *) _019_;
   assign { _021_[32], \$signal$39  } = \$signal$38  + (* src = "tools/isdbs-lab/adc_cdc.py:106" *) _020_;
-  assign \port$18660$0 [0] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 ;
-  assign \port$18660$0 [1] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:1];
-  assign \port$18660$0 [2] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:2];
-  assign \port$18660$0 [3] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:3];
-  assign \port$18660$0 [4] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:4];
-  assign \port$18660$0 [5] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:5];
-  assign \port$18660$0 [6] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:6];
-  assign \port$18660$0 [7] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:7];
-  assign \port$18660$0 [8] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:8];
-  assign \port$18660$0 [9] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:9];
-  assign \port$18660$0 [10] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:10];
-  assign \port$18660$0 [11] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:11];
-  assign \port$18660$0 [12] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:12];
-  assign \port$18660$0 [13] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:13];
-  assign \port$18660$0 [14] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:14];
-  assign \port$18660$0 [15] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:15];
-  assign \port$18660$0 [16] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:16];
-  assign \port$18660$0 [17] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:17];
-  assign \port$18660$0 [18] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:18];
-  assign \port$18660$0 [19] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:19];
-  assign \port$18660$0 [20] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:20];
-  assign \port$18660$0 [21] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:21];
-  assign \port$18660$0 [22] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:22];
-  assign \port$18660$0 [23] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:23];
-  assign \port$18660$0 [24] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:24];
-  assign \port$18660$0 [25] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:25];
-  assign \port$18660$0 [26] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:26];
-  assign \port$18660$0 [27] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:27];
-  assign \port$18660$0 [28] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:28];
-  assign \port$18660$0 [29] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:29];
-  assign \port$18660$0 [30] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:30];
+  assign \port$18716$0 [0] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 ;
+  assign \port$18716$0 [1] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:1];
+  assign \port$18716$0 [2] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:2];
+  assign \port$18716$0 [3] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:3];
+  assign \port$18716$0 [4] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:4];
+  assign \port$18716$0 [5] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:5];
+  assign \port$18716$0 [6] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:6];
+  assign \port$18716$0 [7] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:7];
+  assign \port$18716$0 [8] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:8];
+  assign \port$18716$0 [9] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:9];
+  assign \port$18716$0 [10] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:10];
+  assign \port$18716$0 [11] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:11];
+  assign \port$18716$0 [12] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:12];
+  assign \port$18716$0 [13] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:13];
+  assign \port$18716$0 [14] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:14];
+  assign \port$18716$0 [15] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:15];
+  assign \port$18716$0 [16] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:16];
+  assign \port$18716$0 [17] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:17];
+  assign \port$18716$0 [18] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:18];
+  assign \port$18716$0 [19] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:19];
+  assign \port$18716$0 [20] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:20];
+  assign \port$18716$0 [21] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:21];
+  assign \port$18716$0 [22] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:22];
+  assign \port$18716$0 [23] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:23];
+  assign \port$18716$0 [24] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:24];
+  assign \port$18716$0 [25] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:25];
+  assign \port$18716$0 [26] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:26];
+  assign \port$18716$0 [27] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:27];
+  assign \port$18716$0 [28] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:28];
+  assign \port$18716$0 [29] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:29];
+  assign \port$18716$0 [30] = ^ (* src = "tools/isdbs-lab/adc_cdc.py:110" *) \sampled$59 [31:30];
   assign _015_ = ~ (* src = "tools/isdbs-lab/adc_cdc.py:87" *) \port$0$2 ;
   assign _016_ = \port$0$35  & (* src = "tools/isdbs-lab/adc_cdc.py:87" *) _015_;
   assign { _025_[32], \$signal$42  } = \$signal$41  + (* src = "tools/isdbs-lab/adc_cdc.py:106" *) _016_;
@@ -1709,41 +1710,41 @@ module \radio.ingress (\port$0$3 , \port$0$19 , \port$0$35 , \port$0$36 , clk, r
   \radio.ingress.ack_cdc  ack_cdc (
     .adc_clk(adc_clk),
     .adc_rst(adc_rst),
-    .\port$18630$0 (\$signal$19 ),
+    .\port$18686$0 (\$signal$19 ),
     .stage1(\$signal$45 )
   );
   (* src = "tools/isdbs-lab/adc_cdc.py:108" *)
   \radio.ingress.count0_cdc  count0_cdc (
     .clk(clk),
-    .\port$18640$0 (\$signal$31 ),
+    .\port$18696$0 (\$signal$31 ),
     .rst(rst),
     .stage1(sampled)
   );
   (* src = "tools/isdbs-lab/adc_cdc.py:108" *)
   \radio.ingress.count1_cdc  count1_cdc (
     .clk(clk),
-    .\port$18644$0 (\$signal$34 ),
+    .\port$18700$0 (\$signal$34 ),
     .rst(rst),
     .stage1(\sampled$55 )
   );
   (* src = "tools/isdbs-lab/adc_cdc.py:108" *)
   \radio.ingress.count2_cdc  count2_cdc (
     .clk(clk),
-    .\port$18648$0 (\$signal$37 ),
+    .\port$18704$0 (\$signal$37 ),
     .rst(rst),
     .stage1(\sampled$57 )
   );
   (* src = "tools/isdbs-lab/adc_cdc.py:108" *)
   \radio.ingress.count3_cdc  count3_cdc (
     .clk(clk),
-    .\port$18652$0 (\$signal$40 ),
+    .\port$18708$0 (\$signal$40 ),
     .rst(rst),
     .stage1(\sampled$59 )
   );
   (* src = "tools/isdbs-lab/adc_cdc.py:108" *)
   \radio.ingress.count4_cdc  count4_cdc (
     .clk(clk),
-    .\port$18656$0 (\$signal$43 ),
+    .\port$18712$0 (\$signal$43 ),
     .rst(rst),
     .stage1(\sampled$61 )
   );
@@ -1766,7 +1767,7 @@ module \radio.ingress (\port$0$3 , \port$0$19 , \port$0$35 , \port$0$36 , clk, r
   (* src = "tools/isdbs-lab/adc_cdc.py:76" *)
   \radio.ingress.request_cdc  request_cdc (
     .clk(clk),
-    .\port$18636$0 (\$signal$28 ),
+    .\port$18692$0 (\$signal$28 ),
     .rst(rst),
     .stage1(\$signal$8 )
   );
@@ -1774,7 +1775,7 @@ module \radio.ingress (\port$0$3 , \port$0$19 , \port$0$35 , \port$0$36 , clk, r
   \radio.ingress.start_cdc  start_cdc (
     .adc_clk(adc_clk),
     .adc_rst(adc_rst),
-    .\port$18608$0 (\$signal ),
+    .\port$18664$0 (\$signal ),
     .stage1(\$signal$44 )
   );
   assign _021_[31:0] = \$signal$39 ;
@@ -1783,24 +1784,24 @@ module \radio.ingress (\port$0$3 , \port$0$19 , \port$0$35 , \port$0$36 , clk, r
   assign _001_[31:0] = \$signal$33 ;
   assign _035_[31:0] = losses;
   assign missing[31] = \sampled$61 [31];
-  assign \port$18660$0 [31] = \sampled$59 [31];
-  assign \port$18659$0 [31] = \sampled$57 [31];
-  assign \port$18658$0  = { \sampled$55 [31], \$signal$54 [30:0] };
-  assign \port$18657$0 [31] = sampled[31];
-  assign \port$18628$0  = \$signal$18 ;
-  assign \port$18618$0  = \$signal$15 ;
-  assign \port$18616$0  = \$signal$14 ;
-  assign \port$18612$0  = \$signal$13 ;
+  assign \port$18716$0 [31] = \sampled$59 [31];
+  assign \port$18715$0 [31] = \sampled$57 [31];
+  assign \port$18714$0  = { \sampled$55 [31], \$signal$54 [30:0] };
+  assign \port$18713$0 [31] = sampled[31];
+  assign \port$18684$0  = \$signal$18 ;
+  assign \port$18674$0  = \$signal$15 ;
+  assign \port$18672$0  = \$signal$14 ;
+  assign \port$18668$0  = \$signal$13 ;
   assign \port$327$0  = \$signal$67 ;
   assign level = r_level;
   assign \$signal$71  = r_data[31:16];
   assign \$signal$69  = r_data[15:0];
   assign _025_[31:0] = \$signal$42 ;
   assign \$signal$62  = \port$288$0 ;
-  assign \$signal$58  = { \sampled$59 [31], \port$18660$0 [30:0] };
-  assign \$signal$56  = { \sampled$57 [31], \port$18659$0 [30:0] };
+  assign \$signal$58  = { \sampled$59 [31], \port$18716$0 [30:0] };
+  assign \$signal$56  = { \sampled$57 [31], \port$18715$0 [30:0] };
   assign \$signal$54 [31] = \sampled$55 [31];
-  assign \$signal$52  = { sampled[31], \port$18657$0 [30:0] };
+  assign \$signal$52  = { sampled[31], \port$18713$0 [30:0] };
   assign \$signal$50  = w_en;
   assign \$signal$49  = \port$0$19 ;
   assign \$signal$48  = \port$0$3 ;
@@ -1812,13 +1813,13 @@ endmodule
 
 (* src = "tools/isdbs-lab/adc_cdc.py:20" *)
 (* generator = "Amaranth" *)
-module \radio.ingress.ack_cdc (adc_rst, \port$18630$0 , stage1, adc_clk);
+module \radio.ingress.ack_cdc (adc_rst, \port$18686$0 , stage1, adc_clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input adc_rst;
   wire adc_rst;
   (* src = "tools/isdbs-lab/adc_cdc.py:71" *)
-  input \port$18630$0 ;
-  wire \port$18630$0 ;
+  input \port$18686$0 ;
+  wire \port$18686$0 ;
   (* ASYNC_REG = "TRUE" *)
   (* SHREG_EXTRACT = "NO" *)
   (* src = "tools/isdbs-lab/adc_cdc.py:71" *)
@@ -1840,24 +1841,24 @@ module \radio.ingress.ack_cdc (adc_rst, \port$18630$0 , stage1, adc_clk);
   (* src = "tools/isdbs-lab/adc_cdc.py:21" *)
   always @(posedge adc_clk)
     if (adc_rst) stage0 <= 1'h0;
-    else stage0 <= \port$18630$0 ;
+    else stage0 <= \port$18686$0 ;
   (* src = "tools/isdbs-lab/adc_cdc.py:21" *)
   always @(posedge adc_clk)
     if (adc_rst) stage1 <= 1'h0;
     else stage1 <= stage0;
   assign \$signal$5  = stage1;
-  assign \$signal  = \port$18630$0 ;
+  assign \$signal  = \port$18686$0 ;
 endmodule
 
 (* src = "tools/isdbs-lab/adc_cdc.py:20" *)
 (* generator = "Amaranth" *)
-module \radio.ingress.count0_cdc (rst, \port$18640$0 , stage1, clk);
+module \radio.ingress.count0_cdc (rst, \port$18696$0 , stage1, clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
   (* src = "tools/isdbs-lab/adc_cdc.py:105" *)
-  input [31:0] \port$18640$0 ;
-  wire [31:0] \port$18640$0 ;
+  input [31:0] \port$18696$0 ;
+  wire [31:0] \port$18696$0 ;
   (* ASYNC_REG = "TRUE" *)
   (* SHREG_EXTRACT = "NO" *)
   (* src = "tools/isdbs-lab/adc_cdc.py:105" *)
@@ -1879,24 +1880,24 @@ module \radio.ingress.count0_cdc (rst, \port$18640$0 , stage1, clk);
   (* src = "tools/isdbs-lab/adc_cdc.py:21" *)
   always @(posedge clk)
     if (rst) stage0 <= 32'd0;
-    else stage0 <= \port$18640$0 ;
+    else stage0 <= \port$18696$0 ;
   (* src = "tools/isdbs-lab/adc_cdc.py:21" *)
   always @(posedge clk)
     if (rst) stage1 <= 32'd0;
     else stage1 <= stage0;
   assign sampled = stage1;
-  assign \$signal  = \port$18640$0 ;
+  assign \$signal  = \port$18696$0 ;
 endmodule
 
 (* src = "tools/isdbs-lab/adc_cdc.py:20" *)
 (* generator = "Amaranth" *)
-module \radio.ingress.count1_cdc (rst, \port$18644$0 , stage1, clk);
+module \radio.ingress.count1_cdc (rst, \port$18700$0 , stage1, clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
   (* src = "tools/isdbs-lab/adc_cdc.py:105" *)
-  input [31:0] \port$18644$0 ;
-  wire [31:0] \port$18644$0 ;
+  input [31:0] \port$18700$0 ;
+  wire [31:0] \port$18700$0 ;
   (* ASYNC_REG = "TRUE" *)
   (* SHREG_EXTRACT = "NO" *)
   (* src = "tools/isdbs-lab/adc_cdc.py:105" *)
@@ -1918,24 +1919,24 @@ module \radio.ingress.count1_cdc (rst, \port$18644$0 , stage1, clk);
   (* src = "tools/isdbs-lab/adc_cdc.py:21" *)
   always @(posedge clk)
     if (rst) stage0 <= 32'd0;
-    else stage0 <= \port$18644$0 ;
+    else stage0 <= \port$18700$0 ;
   (* src = "tools/isdbs-lab/adc_cdc.py:21" *)
   always @(posedge clk)
     if (rst) stage1 <= 32'd0;
     else stage1 <= stage0;
   assign sampled = stage1;
-  assign \$signal  = \port$18644$0 ;
+  assign \$signal  = \port$18700$0 ;
 endmodule
 
 (* src = "tools/isdbs-lab/adc_cdc.py:20" *)
 (* generator = "Amaranth" *)
-module \radio.ingress.count2_cdc (rst, \port$18648$0 , stage1, clk);
+module \radio.ingress.count2_cdc (rst, \port$18704$0 , stage1, clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
   (* src = "tools/isdbs-lab/adc_cdc.py:105" *)
-  input [31:0] \port$18648$0 ;
-  wire [31:0] \port$18648$0 ;
+  input [31:0] \port$18704$0 ;
+  wire [31:0] \port$18704$0 ;
   (* ASYNC_REG = "TRUE" *)
   (* SHREG_EXTRACT = "NO" *)
   (* src = "tools/isdbs-lab/adc_cdc.py:105" *)
@@ -1957,24 +1958,24 @@ module \radio.ingress.count2_cdc (rst, \port$18648$0 , stage1, clk);
   (* src = "tools/isdbs-lab/adc_cdc.py:21" *)
   always @(posedge clk)
     if (rst) stage0 <= 32'd0;
-    else stage0 <= \port$18648$0 ;
+    else stage0 <= \port$18704$0 ;
   (* src = "tools/isdbs-lab/adc_cdc.py:21" *)
   always @(posedge clk)
     if (rst) stage1 <= 32'd0;
     else stage1 <= stage0;
   assign sampled = stage1;
-  assign \$signal  = \port$18648$0 ;
+  assign \$signal  = \port$18704$0 ;
 endmodule
 
 (* src = "tools/isdbs-lab/adc_cdc.py:20" *)
 (* generator = "Amaranth" *)
-module \radio.ingress.count3_cdc (rst, \port$18652$0 , stage1, clk);
+module \radio.ingress.count3_cdc (rst, \port$18708$0 , stage1, clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
   (* src = "tools/isdbs-lab/adc_cdc.py:105" *)
-  input [31:0] \port$18652$0 ;
-  wire [31:0] \port$18652$0 ;
+  input [31:0] \port$18708$0 ;
+  wire [31:0] \port$18708$0 ;
   (* ASYNC_REG = "TRUE" *)
   (* SHREG_EXTRACT = "NO" *)
   (* src = "tools/isdbs-lab/adc_cdc.py:105" *)
@@ -1996,24 +1997,24 @@ module \radio.ingress.count3_cdc (rst, \port$18652$0 , stage1, clk);
   (* src = "tools/isdbs-lab/adc_cdc.py:21" *)
   always @(posedge clk)
     if (rst) stage0 <= 32'd0;
-    else stage0 <= \port$18652$0 ;
+    else stage0 <= \port$18708$0 ;
   (* src = "tools/isdbs-lab/adc_cdc.py:21" *)
   always @(posedge clk)
     if (rst) stage1 <= 32'd0;
     else stage1 <= stage0;
   assign sampled = stage1;
-  assign \$signal  = \port$18652$0 ;
+  assign \$signal  = \port$18708$0 ;
 endmodule
 
 (* src = "tools/isdbs-lab/adc_cdc.py:20" *)
 (* generator = "Amaranth" *)
-module \radio.ingress.count4_cdc (rst, \port$18656$0 , stage1, clk);
+module \radio.ingress.count4_cdc (rst, \port$18712$0 , stage1, clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
   (* src = "tools/isdbs-lab/adc_cdc.py:105" *)
-  input [31:0] \port$18656$0 ;
-  wire [31:0] \port$18656$0 ;
+  input [31:0] \port$18712$0 ;
+  wire [31:0] \port$18712$0 ;
   (* ASYNC_REG = "TRUE" *)
   (* SHREG_EXTRACT = "NO" *)
   (* src = "tools/isdbs-lab/adc_cdc.py:105" *)
@@ -2035,13 +2036,13 @@ module \radio.ingress.count4_cdc (rst, \port$18656$0 , stage1, clk);
   (* src = "tools/isdbs-lab/adc_cdc.py:21" *)
   always @(posedge clk)
     if (rst) stage0 <= 32'd0;
-    else stage0 <= \port$18656$0 ;
+    else stage0 <= \port$18712$0 ;
   (* src = "tools/isdbs-lab/adc_cdc.py:21" *)
   always @(posedge clk)
     if (rst) stage1 <= 32'd0;
     else stage1 <= stage0;
   assign sampled = stage1;
-  assign \$signal  = \port$18656$0 ;
+  assign \$signal  = \port$18712$0 ;
 endmodule
 
 (* src = "amaranth/lib/fifo.py:558" *)
@@ -2567,13 +2568,13 @@ endmodule
 
 (* src = "tools/isdbs-lab/adc_cdc.py:20" *)
 (* generator = "Amaranth" *)
-module \radio.ingress.request_cdc (rst, \port$18636$0 , stage1, clk);
+module \radio.ingress.request_cdc (rst, \port$18692$0 , stage1, clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
   (* src = "tools/isdbs-lab/adc_cdc.py:71" *)
-  input \port$18636$0 ;
-  wire \port$18636$0 ;
+  input \port$18692$0 ;
+  wire \port$18692$0 ;
   (* ASYNC_REG = "TRUE" *)
   (* SHREG_EXTRACT = "NO" *)
   (* src = "tools/isdbs-lab/adc_cdc.py:71" *)
@@ -2595,24 +2596,24 @@ module \radio.ingress.request_cdc (rst, \port$18636$0 , stage1, clk);
   (* src = "tools/isdbs-lab/adc_cdc.py:21" *)
   always @(posedge clk)
     if (rst) stage0 <= 1'h0;
-    else stage0 <= \port$18636$0 ;
+    else stage0 <= \port$18692$0 ;
   (* src = "tools/isdbs-lab/adc_cdc.py:21" *)
   always @(posedge clk)
     if (rst) stage1 <= 1'h0;
     else stage1 <= stage0;
   assign \$signal$5  = stage1;
-  assign \$signal  = \port$18636$0 ;
+  assign \$signal  = \port$18692$0 ;
 endmodule
 
 (* src = "tools/isdbs-lab/adc_cdc.py:20" *)
 (* generator = "Amaranth" *)
-module \radio.ingress.start_cdc (adc_rst, \port$18608$0 , stage1, adc_clk);
+module \radio.ingress.start_cdc (adc_rst, \port$18664$0 , stage1, adc_clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input adc_rst;
   wire adc_rst;
   (* src = "tools/isdbs-lab/adc_cdc.py:72" *)
-  input \port$18608$0 ;
-  wire \port$18608$0 ;
+  input \port$18664$0 ;
+  wire \port$18664$0 ;
   (* ASYNC_REG = "TRUE" *)
   (* SHREG_EXTRACT = "NO" *)
   (* src = "tools/isdbs-lab/adc_cdc.py:72" *)
@@ -2634,19 +2635,23 @@ module \radio.ingress.start_cdc (adc_rst, \port$18608$0 , stage1, adc_clk);
   (* src = "tools/isdbs-lab/adc_cdc.py:21" *)
   always @(posedge adc_clk)
     if (adc_rst) stage0 <= 1'h0;
-    else stage0 <= \port$18608$0 ;
+    else stage0 <= \port$18664$0 ;
   (* src = "tools/isdbs-lab/adc_cdc.py:21" *)
   always @(posedge adc_clk)
     if (adc_rst) stage1 <= 1'h0;
     else stage1 <= stage0;
   assign \$signal$5  = stage1;
-  assign \$signal  = \port$18608$0 ;
+  assign \$signal  = \port$18664$0 ;
 endmodule
 
 (* src = "tools/isdbs-lab/air.py:37" *)
 (* generator = "Amaranth" *)
-module \radio.receiver (rst, \port$4$0 , \port$288$0 , \port$327$0 , \port$598$0 , \port$11435$0 , \port$11440$0 , \port$11511$0 , \port$11513$0 , level, \port$12573$0 , \port$12574$0 , \port$18668$0 , \port$18781$0 , \port$18783$0 , \port$18785$0 , \port$19977$0 , \port$20893$0 , \port$20899$0 , \port$20901$0 , \port$21167$0 
-, \port$21169$0 , clk);
+module \radio.receiver (monitor, rst, \port$4$0 , \port$288$0 , \port$327$0 , \port$598$0 , \port$11475$0 , \port$11480$0 , \port$11491$0 , \port$11496$0 , level, \port$12629$0 , \port$12630$0 , \port$18724$0 , \port$18837$0 , \port$18839$0 , \port$18841$0 , \port$20033$0 , \port$20957$0 , \port$20963$0 , \port$20965$0 , \port$21231$0 
+, \port$21233$0 , clk);
+  output [44:0] monitor;
+  // Air: abort, mv & take, frame, position, corrected Q/I.
+  assign monitor = {\$signal$71 , \$signal$57 & \$signal$73 ,
+                    \$signal$14 , \$signal$60 , \$signal$77 , \$signal$75 };
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
@@ -2662,56 +2667,56 @@ module \radio.receiver (rst, \port$4$0 , \port$288$0 , \port$327$0 , \port$598$0
   (* src = "tools/isdbs-lab/air.py:19" *)
   output \port$598$0 ;
   wire \port$598$0 ;
-  (* src = "tools/isdbs-lab/service.py:21" *)
-  output [15:0] \port$11435$0 ;
-  wire [15:0] \port$11435$0 ;
-  (* src = "tools/isdbs-lab/air.py:29" *)
-  output \port$11440$0 ;
-  wire \port$11440$0 ;
   (* src = "tools/isdbs-lab/service.py:20" *)
-  output \port$11511$0 ;
-  wire \port$11511$0 ;
+  output \port$11475$0 ;
+  wire \port$11475$0 ;
   (* src = "tools/isdbs-lab/service.py:21" *)
-  output \port$11513$0 ;
-  wire \port$11513$0 ;
-  (* src = "tools/isdbs-lab/service.py:23" *)
+  output \port$11480$0 ;
+  wire \port$11480$0 ;
+  (* src = "tools/isdbs-lab/service.py:21" *)
+  output [15:0] \port$11491$0 ;
+  wire [15:0] \port$11491$0 ;
+  (* src = "tools/isdbs-lab/air.py:29" *)
+  output \port$11496$0 ;
+  wire \port$11496$0 ;
+  (* src = "tools/isdbs-lab/service.py:24" *)
   output [11:0] level;
   wire [11:0] level;
   (* src = "tools/isdbs-lab/service.py:20" *)
-  output [7:0] \port$12573$0 ;
-  wire [7:0] \port$12573$0 ;
+  output [7:0] \port$12629$0 ;
+  wire [7:0] \port$12629$0 ;
   (* src = "tools/isdbs-lab/service.py:21" *)
-  output \port$12574$0 ;
-  wire \port$12574$0 ;
-  input [31:0] \port$18668$0 ;
-  wire [31:0] \port$18668$0 ;
+  output \port$12630$0 ;
+  wire \port$12630$0 ;
+  input [31:0] \port$18724$0 ;
+  wire [31:0] \port$18724$0 ;
   (* src = "tools/isdbs-lab/air.py:34" *)
-  output [31:0] \port$18781$0 ;
-  wire [31:0] \port$18781$0 ;
+  output [31:0] \port$18837$0 ;
+  wire [31:0] \port$18837$0 ;
   (* src = "tools/isdbs-lab/air.py:34" *)
-  output [31:0] \port$18783$0 ;
-  wire [31:0] \port$18783$0 ;
+  output [31:0] \port$18839$0 ;
+  wire [31:0] \port$18839$0 ;
   (* src = "tools/isdbs-lab/air.py:34" *)
-  output [31:0] \port$18785$0 ;
-  wire [31:0] \port$18785$0 ;
+  output [31:0] \port$18841$0 ;
+  wire [31:0] \port$18841$0 ;
   (* src = "tools/isdbs-lab/compact/align.py:114" *)
-  output \port$19977$0 ;
-  wire \port$19977$0 ;
-  (* src = "tools/isdbs-lab/service.py:24" *)
-  output [31:0] \port$20893$0 ;
-  wire [31:0] \port$20893$0 ;
-  (* src = "tools/isdbs-lab/service.py:24" *)
-  output [31:0] \port$20899$0 ;
-  wire [31:0] \port$20899$0 ;
-  (* src = "tools/isdbs-lab/service.py:24" *)
-  output [31:0] \port$20901$0 ;
-  wire [31:0] \port$20901$0 ;
-  (* src = "tools/isdbs-lab/service.py:22" *)
-  output \port$21167$0 ;
-  wire \port$21167$0 ;
-  (* src = "tools/isdbs-lab/service.py:22" *)
-  output [3:0] \port$21169$0 ;
-  wire [3:0] \port$21169$0 ;
+  output \port$20033$0 ;
+  wire \port$20033$0 ;
+  (* src = "tools/isdbs-lab/service.py:25" *)
+  output [31:0] \port$20957$0 ;
+  wire [31:0] \port$20957$0 ;
+  (* src = "tools/isdbs-lab/service.py:25" *)
+  output [31:0] \port$20963$0 ;
+  wire [31:0] \port$20963$0 ;
+  (* src = "tools/isdbs-lab/service.py:25" *)
+  output [31:0] \port$20965$0 ;
+  wire [31:0] \port$20965$0 ;
+  (* src = "tools/isdbs-lab/service.py:23" *)
+  output \port$21231$0 ;
+  wire \port$21231$0 ;
+  (* src = "tools/isdbs-lab/service.py:23" *)
+  output [3:0] \port$21233$0 ;
+  wire [3:0] \port$21233$0 ;
   (* src = "amaranth/hdl/_ir.py:283" *)
   input clk;
   wire clk;
@@ -2739,72 +2744,76 @@ module \radio.receiver (rst, \port$4$0 , \port$288$0 , \port$327$0 , \port$598$0
   wire [13:0] _21_;
   (* src = "tools/isdbs-lab/compact/carrier.py:119" *)
   wire \$signal ;
-  (* src = "tools/isdbs-lab/air.py:24" *)
-  wire [7:0] \$signal$100 ;
-  (* src = "tools/isdbs-lab/air.py:24" *)
-  wire [2:0] \$signal$101 ;
-  (* src = "tools/isdbs-lab/air.py:24" *)
-  wire signed [11:0] \$signal$102 ;
-  (* src = "tools/isdbs-lab/air.py:26" *)
-  wire \$signal$103 ;
-  (* src = "tools/isdbs-lab/air.py:26" *)
-  wire [15:0] \$signal$104 ;
-  (* src = "tools/isdbs-lab/air.py:26" *)
-  wire [2:0] \$signal$105 ;
-  (* src = "tools/isdbs-lab/air.py:27" *)
-  wire signed [11:0] \$signal$106 ;
-  (* src = "tools/isdbs-lab/air.py:27" *)
-  wire signed [11:0] \$signal$107 ;
-  (* src = "tools/isdbs-lab/air.py:28" *)
-  wire \$signal$108 ;
   (* src = "tools/isdbs-lab/air.py:29" *)
-  wire \$signal$109 ;
-  (* src = "tools/isdbs-lab/air.py:31" *)
+  wire \$signal$100 ;
+  (* src = "tools/isdbs-lab/air.py:24" *)
+  wire \$signal$101 ;
+  (* src = "tools/isdbs-lab/air.py:24" *)
+  wire [7:0] \$signal$102 ;
+  (* src = "tools/isdbs-lab/air.py:24" *)
+  wire [2:0] \$signal$103 ;
+  (* src = "tools/isdbs-lab/air.py:24" *)
+  wire signed [11:0] \$signal$104 ;
+  (* src = "tools/isdbs-lab/air.py:26" *)
+  wire \$signal$105 ;
+  (* src = "tools/isdbs-lab/air.py:26" *)
+  wire [15:0] \$signal$106 ;
+  (* src = "tools/isdbs-lab/air.py:26" *)
+  wire [2:0] \$signal$107 ;
+  (* src = "tools/isdbs-lab/air.py:27" *)
+  wire signed [11:0] \$signal$108 ;
+  (* src = "tools/isdbs-lab/air.py:27" *)
+  wire signed [11:0] \$signal$109 ;
+  (* src = "tools/isdbs-lab/air.py:28" *)
   wire \$signal$110 ;
-  (* src = "tools/isdbs-lab/service.py:20" *)
+  (* src = "tools/isdbs-lab/air.py:29" *)
   wire \$signal$111 ;
   (* src = "tools/isdbs-lab/air.py:31" *)
-  wire [7:0] \$signal$112 ;
+  wire \$signal$112 ;
   (* src = "tools/isdbs-lab/service.py:20" *)
-  wire [7:0] \$signal$113 ;
+  wire \$signal$113 ;
   (* src = "tools/isdbs-lab/air.py:31" *)
-  wire \$signal$114 ;
-  (* src = "tools/isdbs-lab/service.py:21" *)
-  wire \$signal$115 ;
+  wire [7:0] \$signal$114 ;
+  (* src = "tools/isdbs-lab/service.py:20" *)
+  wire [7:0] \$signal$115 ;
   (* src = "tools/isdbs-lab/air.py:31" *)
   wire \$signal$116 ;
   (* src = "tools/isdbs-lab/service.py:21" *)
   wire \$signal$117 ;
   (* src = "tools/isdbs-lab/air.py:31" *)
-  wire [15:0] \$signal$118 ;
+  wire \$signal$118 ;
   (* src = "tools/isdbs-lab/service.py:21" *)
-  wire [15:0] \$signal$119 ;
+  wire \$signal$119 ;
   (* src = "tools/isdbs-lab/header.py:79" *)
   reg \$signal$12  = 1'h0;
+  (* src = "tools/isdbs-lab/air.py:31" *)
+  wire [15:0] \$signal$120 ;
+  (* src = "tools/isdbs-lab/service.py:21" *)
+  wire [15:0] \$signal$121 ;
   (* src = "tools/isdbs-lab/air.py:32" *)
-  wire \$signal$120 ;
-  (* src = "tools/isdbs-lab/service.py:22" *)
-  wire \$signal$121 ;
+  wire \$signal$122 ;
+  (* src = "tools/isdbs-lab/service.py:23" *)
+  wire \$signal$123 ;
   (* src = "tools/isdbs-lab/air.py:32" *)
-  wire [3:0] \$signal$122 ;
-  (* src = "tools/isdbs-lab/service.py:22" *)
-  wire [3:0] \$signal$123 ;
+  wire [3:0] \$signal$124 ;
+  (* src = "tools/isdbs-lab/service.py:23" *)
+  wire [3:0] \$signal$125 ;
   (* src = "tools/isdbs-lab/air.py:32" *)
-  wire [11:0] \$signal$124 ;
-  (* src = "tools/isdbs-lab/air.py:33" *)
-  wire [31:0] \$signal$126 ;
-  (* src = "tools/isdbs-lab/service.py:24" *)
-  wire [31:0] \$signal$127 ;
+  wire [11:0] \$signal$126 ;
   (* src = "tools/isdbs-lab/air.py:33" *)
   wire [31:0] \$signal$128 ;
-  (* src = "tools/isdbs-lab/service.py:24" *)
+  (* src = "tools/isdbs-lab/service.py:25" *)
   wire [31:0] \$signal$129 ;
   (* src = "tools/isdbs-lab/header.py:80" *)
   reg [2:0] \$signal$13  = 3'h0;
   (* src = "tools/isdbs-lab/air.py:33" *)
   wire [31:0] \$signal$130 ;
-  (* src = "tools/isdbs-lab/service.py:24" *)
+  (* src = "tools/isdbs-lab/service.py:25" *)
   wire [31:0] \$signal$131 ;
+  (* src = "tools/isdbs-lab/air.py:33" *)
+  wire [31:0] \$signal$132 ;
+  (* src = "tools/isdbs-lab/service.py:25" *)
+  wire [31:0] \$signal$133 ;
   (* src = "tools/isdbs-lab/compact/carrier.py:119" *)
   wire [2:0] \$signal$14 ;
   (* src = "tools/isdbs-lab/header.py:80" *)
@@ -2910,72 +2919,68 @@ module \radio.receiver (rst, \port$4$0 , \port$288$0 , \port$327$0 , \port$598$0
   (* src = "tools/isdbs-lab/service.py:18" *)
   wire \$signal$65 ;
   (* src = "tools/isdbs-lab/service.py:17" *)
-  wire [7:0] \$signal$66 ;
+  wire [7:0] \$signal$68 ;
   (* src = "tools/isdbs-lab/service.py:17" *)
-  wire \$signal$67 ;
-  (* src = "tools/isdbs-lab/air_epoch.py:9" *)
-  wire \$signal$68 ;
-  (* src = "tools/isdbs-lab/service.py:18" *)
   wire \$signal$69 ;
   (* src = "tools/isdbs-lab/air_epoch.py:9" *)
   wire \$signal$70 ;
-  (* src = "tools/isdbs-lab/service.py:19" *)
+  (* src = "tools/isdbs-lab/service.py:18" *)
   wire \$signal$71 ;
   (* src = "tools/isdbs-lab/air_epoch.py:9" *)
   wire \$signal$72 ;
   (* src = "tools/isdbs-lab/service.py:19" *)
-  wire [11:0] \$signal$73 ;
-  (* src = "tools/isdbs-lab/compact/carrier.py:122" *)
-  wire signed [11:0] \$signal$74 ;
+  wire \$signal$73 ;
+  (* src = "tools/isdbs-lab/air_epoch.py:9" *)
+  wire \$signal$74 ;
   (* src = "tools/isdbs-lab/service.py:19" *)
   wire [11:0] \$signal$75 ;
   (* src = "tools/isdbs-lab/compact/carrier.py:122" *)
   wire signed [11:0] \$signal$76 ;
+  (* src = "tools/isdbs-lab/service.py:19" *)
+  wire [11:0] \$signal$77 ;
+  (* src = "tools/isdbs-lab/compact/carrier.py:122" *)
+  wire signed [11:0] \$signal$78 ;
   (* src = "tools/isdbs-lab/service.py:20" *)
-  wire \$signal$77 ;
-  (* src = "tools/isdbs-lab/air.py:19" *)
-  wire \$signal$78 ;
-  (* src = "tools/isdbs-lab/air.py:21" *)
   wire \$signal$79 ;
+  (* src = "tools/isdbs-lab/air.py:19" *)
+  wire \$signal$80 ;
   (* src = "tools/isdbs-lab/air.py:21" *)
-  wire signed [15:0] \$signal$80 ;
+  wire \$signal$81 ;
   (* src = "tools/isdbs-lab/air.py:21" *)
-  wire signed [15:0] \$signal$81 ;
-  (* src = "tools/isdbs-lab/air.py:22" *)
-  wire \$signal$82 ;
-  (* src = "tools/isdbs-lab/air.py:23" *)
+  wire signed [15:0] \$signal$82 ;
+  (* src = "tools/isdbs-lab/air.py:21" *)
   wire signed [15:0] \$signal$83 ;
+  (* src = "tools/isdbs-lab/air.py:22" *)
+  wire \$signal$84 ;
   (* src = "tools/isdbs-lab/air.py:23" *)
-  wire signed [15:0] \$signal$84 ;
+  wire signed [15:0] \$signal$85 ;
+  (* src = "tools/isdbs-lab/air.py:23" *)
+  wire signed [15:0] \$signal$86 ;
   (* src = "tools/isdbs-lab/air.py:22" *)
-  wire [15:0] \$signal$85 ;
+  wire [15:0] \$signal$87 ;
   (* src = "tools/isdbs-lab/air.py:22" *)
-  wire [2:0] \$signal$86 ;
-  (* src = "tools/isdbs-lab/air.py:29" *)
-  wire \$signal$87 ;
-  (* src = "tools/isdbs-lab/compact/align.py:114" *)
-  wire \$signal$88 ;
+  wire [2:0] \$signal$88 ;
   (* src = "tools/isdbs-lab/air.py:29" *)
   wire \$signal$89 ;
-  (* src = "tools/isdbs-lab/air.py:25" *)
-  wire [7:0] \$signal$90 ;
-  (* src = "tools/isdbs-lab/air.py:25" *)
+  (* src = "tools/isdbs-lab/compact/align.py:114" *)
+  wire \$signal$90 ;
+  (* src = "tools/isdbs-lab/air.py:29" *)
   wire \$signal$91 ;
   (* src = "tools/isdbs-lab/air.py:25" *)
-  wire \$signal$92 ;
+  wire [7:0] \$signal$92 ;
   (* src = "tools/isdbs-lab/air.py:25" *)
-  wire [3:0] \$signal$93 ;
+  wire \$signal$93 ;
+  (* src = "tools/isdbs-lab/air.py:25" *)
+  wire \$signal$94 ;
+  (* src = "tools/isdbs-lab/air.py:25" *)
+  wire [3:0] \$signal$95 ;
   (* src = "tools/isdbs-lab/header.py:82" *)
-  wire [3:0] \$signal$94 ;
+  wire [3:0] \$signal$96 ;
   (* src = "tools/isdbs-lab/air.py:28" *)
-  wire \$signal$95 ;
-  (* src = "tools/isdbs-lab/air.py:28" *)
-  wire \$signal$96 ;
-  (* src = "tools/isdbs-lab/air_epoch.py:10" *)
   wire \$signal$97 ;
-  (* src = "tools/isdbs-lab/air.py:29" *)
+  (* src = "tools/isdbs-lab/air.py:28" *)
   wire \$signal$98 ;
-  (* src = "tools/isdbs-lab/air.py:24" *)
+  (* src = "tools/isdbs-lab/air_epoch.py:10" *)
   wire \$signal$99 ;
   (* src = "tools/isdbs-lab/air.py:49" *)
   reg cv = 1'h0;
@@ -2983,6 +2988,10 @@ module \radio.receiver (rst, \port$4$0 , \port$288$0 , \port$327$0 , \port$598$0
   reg signed [11:0] even = 12'h000;
   (* src = "tools/isdbs-lab/compact/carrier.py:120" *)
   wire signed [11:0] hi;
+  (* src = "tools/isdbs-lab/service.py:22" *)
+  wire [5:0] last_slot;
+  (* src = "tools/isdbs-lab/air_epoch.py:11" *)
+  wire [5:0] \last_slot$67 ;
   (* src = "tools/isdbs-lab/compact/align.py:111" *)
   wire ov;
   (* src = "tools/isdbs-lab/header.py:76" *)
@@ -3007,9 +3016,9 @@ module \radio.receiver (rst, \port$4$0 , \port$288$0 , \port$327$0 , \port$598$0
   assign _06_ = \$signal  & (* src = "tools/isdbs-lab/air.py:58" *) _05_;
   assign _07_ = \$signal$20  & (* src = "tools/isdbs-lab/air.py:59" *) _05_;
   assign _10_ = _07_ & (* src = "tools/isdbs-lab/air.py:59" *) _09_;
-  assign _11_ = \$signal$22  + (* src = "tools/isdbs-lab/air.py:83" *) 1'h1;
-  assign _12_ = \$signal$23  + (* src = "tools/isdbs-lab/air.py:83" *) 1'h1;
-  assign _13_ = \$signal$25  + (* src = "tools/isdbs-lab/air.py:83" *) 1'h1;
+  assign _11_ = \$signal$22  + (* src = "tools/isdbs-lab/air.py:84" *) 1'h1;
+  assign _12_ = \$signal$23  + (* src = "tools/isdbs-lab/air.py:84" *) 1'h1;
+  assign _13_ = \$signal$25  + (* src = "tools/isdbs-lab/air.py:84" *) 1'h1;
   assign \$signal$30  = \port$327$0  & (* src = "tools/isdbs-lab/air.py:61" *) _14_;
   assign _14_ = ~ (* src = "tools/isdbs-lab/air.py:62" *) \port$288$0 ;
   assign \$signal$32  = ready & (* src = "tools/isdbs-lab/air.py:62" *) _14_;
@@ -3083,14 +3092,14 @@ module \radio.receiver (rst, \port$4$0 , \port$288$0 , \port$327$0 , \port$598$0
     .clk(clk),
     .frame5(\$signal$14 ),
     .hi(hi),
-    .\port$19777$0 (\$signal$41 ),
-    .\port$19871$0 (\$signal$49 ),
-    .\port$19873$0 (\$signal$47 ),
+    .\port$19833$0 (\$signal$41 ),
+    .\port$19927$0 (\$signal$49 ),
+    .\port$19929$0 (\$signal$47 ),
     .\port$3769$0 ({ \$signal$45 , \$signal$43  }),
     .\port$3958$0 (\$signal ),
     .\port$3962$0 (\$signal$57 ),
-    .\port$3970$0 (\$signal$73 ),
-    .\port$3974$0 (\$signal$75 ),
+    .\port$3970$0 (\$signal$75 ),
+    .\port$3974$0 (\$signal$77 ),
     .\port$599$0 (\$signal$51 ),
     .position5(\$signal$60 ),
     .rst(rst)
@@ -3098,15 +3107,16 @@ module \radio.receiver (rst, \port$4$0 , \port$288$0 , \port$327$0 , \port$598$0
   (* src = "tools/isdbs-lab/air.py:43" *)
   \radio.receiver.epoch  epoch (
     .clk(clk),
-    .\port$11353$0 (\$signal$24 ),
-    .\port$11355$0 (\$signal$69 ),
-    .\port$11361$0 (\$signal$67 ),
-    .\port$11369$0 (\$signal$71 ),
-    .\port$11440$0 (\$signal$64 ),
-    .\port$18777$0 (\$signal$17 ),
-    .\port$20503$0 (\$signal$21 ),
-    .\port$20877$0 (\$signal$96 ),
-    .\port$20887$0 (\$signal$62 ),
+    .last_slot(last_slot),
+    .\port$11377$0 (\$signal$24 ),
+    .\port$11379$0 (\$signal$71 ),
+    .\port$11385$0 (\$signal$69 ),
+    .\port$11393$0 (\$signal$73 ),
+    .\port$11496$0 (\$signal$64 ),
+    .\port$18833$0 (\$signal$17 ),
+    .\port$20559$0 (\$signal$21 ),
+    .\port$20939$0 (\$signal$98 ),
+    .\port$20951$0 (\$signal$62 ),
     .\port$3962$0 (\$signal$57 ),
     .\port$605$0 (\$signal$54 ),
     .\port$606$0 (\$signal$51 ),
@@ -3116,7 +3126,7 @@ module \radio.receiver (rst, \port$4$0 , \port$288$0 , \port$327$0 , \port$598$0
   (* src = "tools/isdbs-lab/air.py:39" *)
   \radio.receiver.front  front (
     .clk(clk),
-    .\port$18668$0 (\port$18668$0 ),
+    .\port$18724$0 (\port$18724$0 ),
     .\port$288$0 (\port$288$0 ),
     .\port$596$0 (\$signal$30 ),
     .\port$613$0 (\$signal$34 ),
@@ -3128,16 +3138,16 @@ module \radio.receiver (rst, \port$4$0 , \port$288$0 , \port$327$0 , \port$598$0
   (* src = "tools/isdbs-lab/air.py:42" *)
   \radio.receiver.header  header (
     .clk(clk),
-    .corrected(\$signal$93 ),
+    .corrected(\$signal$95 ),
     .hbranch0(pair0),
     .hbranch1(pair1),
     .hbranch4(pair3),
     .hbranch5(pair2),
-    .\port$18769$0 (\$signal$12 ),
-    .\port$18771$0 (\$signal$13 ),
-    .\port$18773$0 (\$signal$15 ),
-    .\port$18775$0 (\$signal$16 ),
-    .\port$20503$0 (\$signal$21 ),
+    .\port$18825$0 (\$signal$12 ),
+    .\port$18827$0 (\$signal$13 ),
+    .\port$18829$0 (\$signal$15 ),
+    .\port$18831$0 (\$signal$16 ),
+    .\port$20559$0 (\$signal$21 ),
     .\port$4771$0 (\$signal$20 ),
     .\port$5343$0 (\$signal$18 ),
     .\port$600$0 (\$signal$51 ),
@@ -3146,25 +3156,26 @@ module \radio.receiver (rst, \port$4$0 , \port$288$0 , \port$327$0 , \port$598$0
   (* src = "tools/isdbs-lab/air.py:44" *)
   \radio.receiver.service  service (
     .clk(clk),
-    .level(\$signal$124 ),
-    .\port$11355$0 (\$signal$69 ),
-    .\port$11361$0 (\$signal$67 ),
-    .\port$11369$0 (\$signal$71 ),
-    .\port$11435$0 (\$signal$118 ),
-    .\port$11440$0 (\$signal$64 ),
-    .\port$11511$0 (\$signal$110 ),
-    .\port$11513$0 (\$signal$116 ),
-    .\port$12573$0 (\$signal$112 ),
-    .\port$12574$0 (\$signal$114 ),
-    .\port$18777$0 (\$signal$17 ),
-    .\port$20887$0 (\$signal$62 ),
-    .\port$20893$0 (\$signal$128 ),
-    .\port$20899$0 (\$signal$126 ),
-    .\port$20901$0 (\$signal$130 ),
-    .\port$21167$0 (\$signal$120 ),
-    .\port$21169$0 (\$signal$122 ),
-    .\port$3970$0 (\$signal$73 ),
-    .\port$3974$0 (\$signal$75 ),
+    .last_slot(last_slot),
+    .level(\$signal$126 ),
+    .\port$11379$0 (\$signal$71 ),
+    .\port$11385$0 (\$signal$69 ),
+    .\port$11393$0 (\$signal$73 ),
+    .\port$11475$0 (\$signal$112 ),
+    .\port$11480$0 (\$signal$118 ),
+    .\port$11491$0 (\$signal$120 ),
+    .\port$11496$0 (\$signal$64 ),
+    .\port$12629$0 (\$signal$114 ),
+    .\port$12630$0 (\$signal$116 ),
+    .\port$18833$0 (\$signal$17 ),
+    .\port$20951$0 (\$signal$62 ),
+    .\port$20957$0 (\$signal$130 ),
+    .\port$20963$0 (\$signal$128 ),
+    .\port$20965$0 (\$signal$132 ),
+    .\port$21231$0 (\$signal$122 ),
+    .\port$21233$0 (\$signal$124 ),
+    .\port$3970$0 (\$signal$75 ),
+    .\port$3974$0 (\$signal$77 ),
     .\port$4$0 (\port$4$0 ),
     .rst(rst)
   );
@@ -3172,80 +3183,81 @@ module \radio.receiver (rst, \port$4$0 , \port$288$0 , \port$327$0 , \port$598$0
   \radio.receiver.syncer  syncer (
     .clk(clk),
     .ov(\$signal$41 ),
-    .\port$19707$0 (\$signal$36 ),
-    .\port$19743$0 (\$signal$38 ),
-    .\port$19779$0 (\$signal$5 ),
-    .\port$19871$0 (\$signal$49 ),
-    .\port$19873$0 (\$signal$47 ),
-    .\port$19977$0 (\$signal$87 ),
+    .\port$19763$0 (\$signal$36 ),
+    .\port$19799$0 (\$signal$38 ),
+    .\port$19835$0 (\$signal$5 ),
+    .\port$19927$0 (\$signal$49 ),
+    .\port$19929$0 (\$signal$47 ),
+    .\port$20033$0 (\$signal$89 ),
     .\port$288$0 (\port$288$0 ),
     .\port$3769$0 ({ \$signal$45 , \$signal$43  }),
     .\port$613$0 (\$signal$34 ),
     .rst(rst)
   );
-  assign \port$21169$0  = \$signal$122 ;
-  assign \port$21167$0  = \$signal$120 ;
-  assign \port$20901$0  = \$signal$130 ;
-  assign \port$20899$0  = \$signal$126 ;
-  assign \port$20893$0  = \$signal$128 ;
-  assign \port$19977$0  = \$signal$87 ;
-  assign \port$18785$0  = \$signal$25 ;
-  assign \port$18783$0  = \$signal$23 ;
-  assign \port$18781$0  = \$signal$22 ;
-  assign \port$12574$0  = \$signal$114 ;
-  assign \port$12573$0  = \$signal$112 ;
-  assign level = \$signal$124 ;
-  assign \port$11513$0  = \$signal$116 ;
-  assign \port$11511$0  = \$signal$110 ;
-  assign \port$11440$0  = \$signal$64 ;
-  assign \port$11435$0  = \$signal$118 ;
+  assign \port$21233$0  = \$signal$124 ;
+  assign \port$21231$0  = \$signal$122 ;
+  assign \port$20965$0  = \$signal$132 ;
+  assign \port$20963$0  = \$signal$128 ;
+  assign \port$20957$0  = \$signal$130 ;
+  assign \port$20033$0  = \$signal$89 ;
+  assign \port$18841$0  = \$signal$25 ;
+  assign \port$18839$0  = \$signal$23 ;
+  assign \port$18837$0  = \$signal$22 ;
+  assign \port$12630$0  = \$signal$116 ;
+  assign \port$12629$0  = \$signal$114 ;
+  assign level = \$signal$126 ;
+  assign \port$11496$0  = \$signal$64 ;
+  assign \port$11491$0  = \$signal$120 ;
+  assign \port$11480$0  = \$signal$118 ;
+  assign \port$11475$0  = \$signal$112 ;
   assign \port$598$0  = \$signal$32 ;
+  assign \$signal$133  = \$signal$132 ;
   assign \$signal$131  = \$signal$130 ;
   assign \$signal$129  = \$signal$128 ;
-  assign \$signal$127  = \$signal$126 ;
+  assign \$signal$125  = \$signal$124 ;
   assign \$signal$123  = \$signal$122 ;
   assign \$signal$121  = \$signal$120 ;
   assign \$signal$119  = \$signal$118 ;
   assign \$signal$117  = \$signal$116 ;
   assign \$signal$115  = \$signal$114 ;
   assign \$signal$113  = \$signal$112 ;
-  assign \$signal$111  = \$signal$110 ;
-  assign \$signal$109  = \$signal$64 ;
-  assign \$signal$108  = \$signal$62 ;
-  assign \$signal$107  = \$signal$75 ;
-  assign \$signal$106  = \$signal$73 ;
-  assign \$signal$105  = \$signal$14 ;
-  assign \$signal$104  = \$signal$60 ;
-  assign \$signal$103  = \$signal$57 ;
-  assign \$signal$102  = hi;
-  assign \$signal$101  = \$signal$14 ;
-  assign \$signal$100  = \$signal$60 [7:0];
-  assign \$signal$99  = \$signal ;
-  assign \$signal$98  = \$signal$24 ;
-  assign \$signal$97  = \$signal$96 ;
-  assign \$signal$95  = \$signal$71 ;
-  assign \$signal$94  = \$signal$93 ;
-  assign \$signal$92  = \$signal$21 ;
-  assign \$signal$91  = \$signal$54 ;
-  assign \$signal$90  = \$signal$17 ;
-  assign \$signal$89  = \$signal$5 ;
-  assign \$signal$88  = \$signal$87 ;
-  assign \$signal$86  = \$signal$47 ;
-  assign \$signal$85  = \$signal$49 ;
-  assign \$signal$84  = \$signal$45 ;
-  assign \$signal$83  = \$signal$43 ;
-  assign \$signal$82  = \$signal$41 ;
-  assign \$signal$81  = \$signal$38 ;
-  assign \$signal$80  = \$signal$36 ;
-  assign \$signal$79  = \$signal$34 ;
-  assign \$signal$78  = \port$4$0 ;
-  assign \$signal$77  = \port$4$0 ;
+  assign \$signal$111  = \$signal$64 ;
+  assign \$signal$110  = \$signal$62 ;
+  assign \$signal$109  = \$signal$77 ;
+  assign \$signal$108  = \$signal$75 ;
+  assign \$signal$107  = \$signal$14 ;
+  assign \$signal$106  = \$signal$60 ;
+  assign \$signal$105  = \$signal$57 ;
+  assign \$signal$104  = hi;
+  assign \$signal$103  = \$signal$14 ;
+  assign \$signal$102  = \$signal$60 [7:0];
+  assign \$signal$101  = \$signal ;
+  assign \$signal$100  = \$signal$24 ;
+  assign \$signal$99  = \$signal$98 ;
+  assign \$signal$97  = \$signal$73 ;
+  assign \$signal$96  = \$signal$95 ;
+  assign \$signal$94  = \$signal$21 ;
+  assign \$signal$93  = \$signal$54 ;
+  assign \$signal$92  = \$signal$17 ;
+  assign \$signal$91  = \$signal$5 ;
+  assign \$signal$90  = \$signal$89 ;
+  assign \$signal$88  = \$signal$47 ;
+  assign \$signal$87  = \$signal$49 ;
+  assign \$signal$86  = \$signal$45 ;
+  assign \$signal$85  = \$signal$43 ;
+  assign \$signal$84  = \$signal$41 ;
+  assign \$signal$83  = \$signal$38 ;
+  assign \$signal$82  = \$signal$36 ;
+  assign \$signal$81  = \$signal$34 ;
+  assign \$signal$80  = \port$4$0 ;
+  assign \$signal$79  = \port$4$0 ;
+  assign \$signal$78  = \$signal$77 ;
   assign \$signal$76  = \$signal$75 ;
   assign \$signal$74  = \$signal$73 ;
   assign \$signal$72  = \$signal$71 ;
   assign \$signal$70  = \$signal$69 ;
-  assign \$signal$68  = \$signal$67 ;
-  assign \$signal$66  = \$signal$17 ;
+  assign \$signal$68  = \$signal$17 ;
+  assign \last_slot$67  = last_slot;
   assign \$signal$65  = \$signal$64 ;
   assign \$signal$63  = \$signal$62 ;
   assign \$signal$61  = \$signal$14 ;
@@ -3264,17 +3276,17 @@ module \radio.receiver (rst, \port$4$0 , \port$288$0 , \port$327$0 , \port$598$0
   assign \$signal$37  = \$signal$36 ;
   assign \$signal$35  = \$signal$34 ;
   assign \$signal$31  = \port$327$0 ;
-  assign \$signal$29  = \port$18668$0 [31:16];
-  assign \$signal$28  = \port$18668$0 [31:16];
-  assign \$signal$27  = \port$18668$0 [15:0];
-  assign \$signal$26  = \port$18668$0 [15:0];
+  assign \$signal$29  = \port$18724$0 [31:16];
+  assign \$signal$28  = \port$18724$0 [31:16];
+  assign \$signal$27  = \port$18724$0 [15:0];
+  assign \$signal$26  = \port$18724$0 [15:0];
   assign \$signal$4  = \port$288$0 ;
   assign \$signal$3  = \$signal$60 [7:0];
 endmodule
 
 (* src = "tools/isdbs-lab/compact/carrier.py:127" *)
 (* generator = "Amaranth" *)
-module \radio.receiver.carrier (rst, \port$599$0 , \port$3769$0 , \port$3958$0 , \port$3962$0 , hi, \port$3970$0 , \port$3974$0 , \port$19777$0 , \port$19871$0 , \port$19873$0 , position5, frame5, clk);
+module \radio.receiver.carrier (rst, \port$599$0 , \port$3769$0 , \port$3958$0 , \port$3962$0 , hi, \port$3970$0 , \port$3974$0 , \port$19833$0 , \port$19927$0 , \port$19929$0 , position5, frame5, clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
@@ -3300,14 +3312,14 @@ module \radio.receiver.carrier (rst, \port$599$0 , \port$3769$0 , \port$3958$0 ,
   output [11:0] \port$3974$0 ;
   wire [11:0] \port$3974$0 ;
   (* src = "tools/isdbs-lab/compact/carrier.py:116" *)
-  input \port$19777$0 ;
-  wire \port$19777$0 ;
+  input \port$19833$0 ;
+  wire \port$19833$0 ;
   (* src = "tools/isdbs-lab/compact/carrier.py:118" *)
-  input [15:0] \port$19871$0 ;
-  wire [15:0] \port$19871$0 ;
+  input [15:0] \port$19927$0 ;
+  wire [15:0] \port$19927$0 ;
   (* src = "tools/isdbs-lab/compact/carrier.py:118" *)
-  input [2:0] \port$19873$0 ;
-  wire [2:0] \port$19873$0 ;
+  input [2:0] \port$19929$0 ;
+  wire [2:0] \port$19929$0 ;
   (* src = "tools/isdbs-lab/compact/carrier.py:121" *)
   output [15:0] position5;
   reg [15:0] position5 = 16'h0000;
@@ -3802,26 +3814,26 @@ module \radio.receiver.carrier (rst, \port$599$0 , \port$3769$0 , \port$3958$0 ,
     end
   end
   assign weight__data = _510_;
-  assign _076_ = \port$19871$0  >= (* src = "tools/isdbs-lab/compact/carrier.py:140" *) 4'hc;
-  assign _085_ = \port$19871$0  < (* src = "tools/isdbs-lab/compact/carrier.py:140" *) 6'h20;
+  assign _076_ = \port$19927$0  >= (* src = "tools/isdbs-lab/compact/carrier.py:140" *) 4'hc;
+  assign _085_ = \port$19927$0  < (* src = "tools/isdbs-lab/compact/carrier.py:140" *) 6'h20;
   assign _093_ = _076_ & (* src = "tools/isdbs-lab/compact/carrier.py:140" *) _085_;
-  assign _095_ = \port$19871$0  >= (* src = "tools/isdbs-lab/compact/carrier.py:143" *) 8'hac;
-  assign _097_ = \port$19871$0  < (* src = "tools/isdbs-lab/compact/carrier.py:143" *) 8'hc0;
+  assign _095_ = \port$19927$0  >= (* src = "tools/isdbs-lab/compact/carrier.py:143" *) 8'hac;
+  assign _097_ = \port$19927$0  < (* src = "tools/isdbs-lab/compact/carrier.py:143" *) 8'hc0;
   assign _099_ = _095_ & (* src = "tools/isdbs-lab/compact/carrier.py:143" *) _097_;
   assign _109_ = \$signal$3  >= (* src = "tools/isdbs-lab/compact/carrier.py:147" *) 8'hcb;
   assign _001_ = _013_ & (* src = "tools/isdbs-lab/compact/carrier.py:147" *) _109_;
-  assign _012_ = \port$19871$0  == (* src = "tools/isdbs-lab/compact/carrier.py:141" *) 4'hc;
-  assign _021_ = \port$19871$0  == (* src = "tools/isdbs-lab/compact/carrier.py:141" *) 5'h1f;
-  assign _029_ = \port$19871$0  - (* src = "tools/isdbs-lab/compact/carrier.py:142" *) 4'hc;
-  assign _041_ = \port$19871$0  == (* src = "tools/isdbs-lab/compact/carrier.py:144" *) 8'hac;
-  assign _045_ = \port$19871$0  == (* src = "tools/isdbs-lab/compact/carrier.py:144" *) 8'hbf;
-  assign _055_ = ! (* src = "tools/isdbs-lab/compact/carrier.py:145" *) \port$19873$0 ;
-  assign _059_ = \port$19871$0  - (* src = "tools/isdbs-lab/compact/carrier.py:145" *) 8'hac;
+  assign _012_ = \port$19927$0  == (* src = "tools/isdbs-lab/compact/carrier.py:141" *) 4'hc;
+  assign _021_ = \port$19927$0  == (* src = "tools/isdbs-lab/compact/carrier.py:141" *) 5'h1f;
+  assign _029_ = \port$19927$0  - (* src = "tools/isdbs-lab/compact/carrier.py:142" *) 4'hc;
+  assign _041_ = \port$19927$0  == (* src = "tools/isdbs-lab/compact/carrier.py:144" *) 8'hac;
+  assign _045_ = \port$19927$0  == (* src = "tools/isdbs-lab/compact/carrier.py:144" *) 8'hbf;
+  assign _055_ = ! (* src = "tools/isdbs-lab/compact/carrier.py:145" *) \port$19929$0 ;
+  assign _059_ = \port$19927$0  - (* src = "tools/isdbs-lab/compact/carrier.py:145" *) 8'hac;
   assign _080_ = _055_ ? (* src = "tools/isdbs-lab/compact/carrier.py:145" *) _066_ : _079_;
   assign _081_ = { _000_[8:1], 1'h0 } + (* src = "tools/isdbs-lab/compact/carrier.py:146" *) 1'h1;
   assign _082_ = \$signal$3  == (* src = "tools/isdbs-lab/compact/carrier.py:148" *) 8'hcb;
   assign _083_ = prbs[3] ^ (* src = "tools/isdbs-lab/compact/carrier.py:149" *) prbs[8];
-  assign _000_[8:1] = \port$19873$0 [0] * (* src = "tools/isdbs-lab/compact/carrier.py:149" *) 7'h61;
+  assign _000_[8:1] = \port$19929$0 [0] * (* src = "tools/isdbs-lab/compact/carrier.py:149" *) 7'h61;
   assign _084_ = { _000_[8:1], 1'h0 } + (* src = "tools/isdbs-lab/compact/carrier.py:149" *) 2'h2;
   assign _086_ = _084_ + (* src = "tools/isdbs-lab/compact/carrier.py:149" *) bi;
   assign _087_ = \$signal$5  ? (* src = "tools/isdbs-lab/compact/carrier.py:151" *) 21'h000000 : \$signal$11 ;
@@ -3854,7 +3866,7 @@ module \radio.receiver.carrier (rst, \port$599$0 , \port$3769$0 , \port$3958$0 ,
   assign { _003_[15:12], hi } = _077_ ? (* src = "tools/isdbs-lab/compact/carrier.py:274" *) 16'h07ff : _002_;
   assign _006_ = _005_ ? (* src = "tools/isdbs-lab/compact/carrier.py:274" *) 16'hf800 : oq;
   assign { _007_[15:12], \port$3974$0  } = _004_ ? (* src = "tools/isdbs-lab/compact/carrier.py:274" *) 16'h07ff : _006_;
-  assign _013_ = \port$19871$0  >= (* src = "tools/isdbs-lab/compact/carrier.py:157" *) 8'hc0;
+  assign _013_ = \port$19927$0  >= (* src = "tools/isdbs-lab/compact/carrier.py:157" *) 8'hc0;
   assign _014_ = \$signal$3  == (* src = "tools/isdbs-lab/compact/carrier.py:158" *) 8'hce;
   assign _015_ = bi == (* src = "tools/isdbs-lab/compact/carrier.py:159" *) 8'hbf;
   assign _016_ = bi + (* src = "tools/isdbs-lab/compact/carrier.py:159" *) 1'h1;
@@ -3891,9 +3903,9 @@ module \radio.receiver.carrier (rst, \port$599$0 , \port$3769$0 , \port$3958$0 ,
   assign _056_ = \$signal$50  + (* src = "tools/isdbs-lab/compact/carrier.py:219" *) 1'h1;
   assign _057_ = _054_ ? (* src = "tools/isdbs-lab/compact/carrier.py:219" *) 9'h000 : _056_;
   assign _058_ = \$signal$53  + (* src = "tools/isdbs-lab/compact/carrier.py:221" *) 1'h1;
-  assign _008_ = ! (* src = "tools/isdbs-lab/compact/carrier.py:130" *) \port$19871$0 ;
+  assign _008_ = ! (* src = "tools/isdbs-lab/compact/carrier.py:130" *) \port$19927$0 ;
   assign _009_ = running | (* src = "tools/isdbs-lab/compact/carrier.py:130" *) _008_;
-  assign _010_ = \port$19777$0  & (* src = "tools/isdbs-lab/compact/carrier.py:130" *) _009_;
+  assign _010_ = \port$19833$0  & (* src = "tools/isdbs-lab/compact/carrier.py:130" *) _009_;
   assign _011_ = ~ (* src = "tools/isdbs-lab/compact/carrier.py:130" *) \port$599$0 ;
   assign \$signature__en  = _010_ & (* src = "tools/isdbs-lab/compact/carrier.py:130" *) _011_;
   assign _046_ = fill == (* src = "tools/isdbs-lab/compact/carrier.py:203" *) 10'h200;
@@ -4314,10 +4326,10 @@ module \radio.receiver.carrier (rst, \port$599$0 , \port$3769$0 , \port$3958$0 ,
   (* src = "tools/isdbs-lab/compact/carrier.py:177" *)
   \radio.receiver.carrier.smoother  smoother (
     .clk(clk),
-    .\port$20238$0 (\$signal$22 ),
-    .\port$20338$0 (\$signal$27 ),
-    .\port$20346$0 (aw__data),
-    .\port$20348$0 (aw__addr),
+    .\port$20294$0 (\$signal$22 ),
+    .\port$20394$0 (\$signal$27 ),
+    .\port$20402$0 (aw__data),
+    .\port$20404$0 (aw__addr),
     .\port$3877$0 (\$signal$16 ),
     .\port$3902$0 (\$signal$19 ),
     .\port$599$0 (\port$599$0 ),
@@ -4346,7 +4358,7 @@ module \radio.receiver.carrier (rst, \port$599$0 , \port$3769$0 , \port$3958$0 ,
   assign sr__en = \$signature__en$44 ;
   assign \$signature__data  = \port$3769$0 ;
   assign \$signal$39  = \$signature__addr ;
-  assign \$signal$36  = \port$19777$0 ;
+  assign \$signal$36  = \port$19833$0 ;
   assign \$signal$34  = aw__addr;
   assign \$signal$33  = aw__data;
   assign \$signal$32  = \$signal$27 ;
@@ -4357,13 +4369,13 @@ module \radio.receiver.carrier (rst, \port$599$0 , \port$3769$0 , \port$3958$0 ,
   assign dest = \$signal$22 ;
   assign \$signal$15  = \port$3769$0 [31:16];
   assign \$signal$12  = \port$3769$0 [15:0];
-  assign \$signal$2  = \port$19871$0 ;
-  assign \$signal  = \port$19873$0 ;
+  assign \$signal$2  = \port$19927$0 ;
+  assign \$signal  = \port$19929$0 ;
 endmodule
 
 (* src = "tools/isdbs-lab/compact/carrier.py:49" *)
 (* generator = "Amaranth" *)
-module \radio.receiver.carrier.smoother (rst, \port$599$0 , \port$3877$0 , \port$3902$0 , \port$20238$0 , \port$20338$0 , \port$20346$0 , \port$20348$0 , clk);
+module \radio.receiver.carrier.smoother (rst, \port$599$0 , \port$3877$0 , \port$3902$0 , \port$20294$0 , \port$20394$0 , \port$20402$0 , \port$20404$0 , clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
@@ -4377,17 +4389,17 @@ module \radio.receiver.carrier.smoother (rst, \port$599$0 , \port$3877$0 , \port
   input [17:0] \port$3902$0 ;
   wire [17:0] \port$3902$0 ;
   (* src = "tools/isdbs-lab/compact/carrier.py:46" *)
-  input [8:0] \port$20238$0 ;
-  wire [8:0] \port$20238$0 ;
+  input [8:0] \port$20294$0 ;
+  wire [8:0] \port$20294$0 ;
   (* src = "tools/isdbs-lab/compact/carrier.py:44" *)
-  output \port$20338$0 ;
-  wire \port$20338$0 ;
+  output \port$20394$0 ;
+  wire \port$20394$0 ;
   (* src = "tools/isdbs-lab/compact/carrier.py:45" *)
-  output [17:0] \port$20346$0 ;
-  wire [17:0] \port$20346$0 ;
+  output [17:0] \port$20402$0 ;
+  wire [17:0] \port$20402$0 ;
   (* src = "tools/isdbs-lab/compact/carrier.py:46" *)
-  output [8:0] \port$20348$0 ;
-  wire [8:0] \port$20348$0 ;
+  output [8:0] \port$20404$0 ;
+  wire [8:0] \port$20404$0 ;
   (* src = "amaranth/hdl/_ir.py:283" *)
   input clk;
   wire clk;
@@ -4509,14 +4521,14 @@ module \radio.receiver.carrier.smoother (rst, \port$599$0 , \port$3877$0 , \port
   reg [2:0] stage = 3'h0;
   assign _000_ = $signed(gain_operand) * (* src = "tools/isdbs-lab/compact/carrier.py:74" *) $signed({ 1'h0, gain_coefficient });
   assign _010_ = ! (* src = "tools/isdbs-lab/compact/carrier.py:76" *) \$signal$8 ;
-  assign _021_ = ! (* src = "tools/isdbs-lab/compact/carrier.py:85" *) \port$20238$0 ;
-  assign _022_ = \port$20238$0  == (* src = "tools/isdbs-lab/compact/carrier.py:85" *) 8'hc2;
+  assign _021_ = ! (* src = "tools/isdbs-lab/compact/carrier.py:85" *) \port$20294$0 ;
+  assign _022_ = \port$20294$0  == (* src = "tools/isdbs-lab/compact/carrier.py:85" *) 8'hc2;
   assign _023_ = _021_ | (* src = "tools/isdbs-lab/compact/carrier.py:85" *) _022_;
-  assign _024_ = \port$20238$0  == (* src = "tools/isdbs-lab/compact/carrier.py:86" *) 1'h1;
-  assign _025_ = \port$20238$0  == (* src = "tools/isdbs-lab/compact/carrier.py:86" *) 8'hc3;
+  assign _024_ = \port$20294$0  == (* src = "tools/isdbs-lab/compact/carrier.py:86" *) 1'h1;
+  assign _025_ = \port$20294$0  == (* src = "tools/isdbs-lab/compact/carrier.py:86" *) 8'hc3;
   assign _026_ = _024_ | (* src = "tools/isdbs-lab/compact/carrier.py:86" *) _025_;
-  assign _001_ = \port$20238$0  == (* src = "tools/isdbs-lab/compact/carrier.py:87" *) 2'h2;
-  assign _002_ = \port$20238$0  == (* src = "tools/isdbs-lab/compact/carrier.py:87" *) 8'hc4;
+  assign _001_ = \port$20294$0  == (* src = "tools/isdbs-lab/compact/carrier.py:87" *) 2'h2;
+  assign _002_ = \port$20294$0  == (* src = "tools/isdbs-lab/compact/carrier.py:87" *) 8'hc4;
   assign _003_ = _001_ | (* src = "tools/isdbs-lab/compact/carrier.py:87" *) _002_;
   assign _004_ = _003_ ? (* src = "tools/isdbs-lab/compact/carrier.py:87" *) 17'h109e5 : 17'h10000;
   assign _005_ = _026_ ? (* src = "tools/isdbs-lab/compact/carrier.py:86" *) 17'h0c5e0 : _004_;
@@ -4563,7 +4575,7 @@ module \radio.receiver.carrier.smoother (rst, \port$599$0 , \port$3877$0 , \port
   (* src = "tools/isdbs-lab/compact/carrier.py:53" *)
   always @(posedge clk)
     if (rst) address <= 9'h000;
-    else if (_041_) address <= \port$20238$0 ;
+    else if (_041_) address <= \port$20294$0 ;
   (* src = "tools/isdbs-lab/compact/carrier.py:50" *)
   always @(posedge clk)
     if (_044_) stage <= 3'h0;
@@ -4665,7 +4677,7 @@ module \radio.receiver.carrier.smoother (rst, \port$599$0 , \port$3877$0 , \port
   assign _054_ = stage == 3'h3;
   assign _055_ = stage == 3'h2;
   assign _056_ = stage == 3'h1;
-  assign _061_ = _010_ ? \port$20238$0  : 9'hxxx;
+  assign _061_ = _010_ ? \port$20294$0  : 9'hxxx;
   assign _062_ = \port$3877$0  ? _061_ : 9'hxxx;
   assign _063_ = _027_ ? address : _062_;
   assign _065_ = \port$3877$0  ? _064_ : 18'hxxxxx;
@@ -4692,18 +4704,18 @@ module \radio.receiver.carrier.smoother (rst, \port$599$0 , \port$3877$0 , \port
   assign _070_ = \port$3877$0  ? _069_ : 1'h0;
   assign _071_ = _027_ ? 1'h1 : _070_;
   assign _052_ = stage == 3'h7;
-  assign \port$20348$0  = \$signal$12 ;
-  assign \port$20346$0  = \$signal$11 ;
-  assign \port$20338$0  = \$signal ;
+  assign \port$20404$0  = \$signal$12 ;
+  assign \port$20402$0  = \$signal$11 ;
+  assign \port$20394$0  = \$signal ;
   assign \$signal$23  = \port$599$0 ;
-  assign \$signal$13  = \port$20238$0 ;
+  assign \$signal$13  = \port$20294$0 ;
   assign \$signal$10  = \port$3902$0 ;
   assign \$signal$7  = \port$3877$0 ;
 endmodule
 
-(* src = "tools/isdbs-lab/air_epoch.py:13" *)
+(* src = "tools/isdbs-lab/air_epoch.py:14" *)
 (* generator = "Amaranth" *)
-module \radio.receiver.epoch (rst, \port$605$0 , \port$606$0 , \port$610$0 , \port$3962$0 , \port$11353$0 , \port$11355$0 , \port$11361$0 , \port$11369$0 , \port$11440$0 , \port$18777$0 , \port$20503$0 , \port$20877$0 , \port$20887$0 , clk);
+module \radio.receiver.epoch (rst, \port$605$0 , \port$606$0 , \port$610$0 , \port$3962$0 , \port$11377$0 , \port$11379$0 , \port$11385$0 , \port$11393$0 , \port$11496$0 , \port$18833$0 , \port$20559$0 , \port$20939$0 , last_slot, \port$20951$0 , clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
@@ -4720,32 +4732,35 @@ module \radio.receiver.epoch (rst, \port$605$0 , \port$606$0 , \port$610$0 , \po
   input \port$3962$0 ;
   wire \port$3962$0 ;
   (* src = "tools/isdbs-lab/air_epoch.py:10" *)
-  output \port$11353$0 ;
-  wire \port$11353$0 ;
+  output \port$11377$0 ;
+  wire \port$11377$0 ;
   (* src = "tools/isdbs-lab/air_epoch.py:9" *)
-  output \port$11355$0 ;
-  wire \port$11355$0 ;
+  output \port$11379$0 ;
+  wire \port$11379$0 ;
   (* src = "tools/isdbs-lab/air_epoch.py:9" *)
-  output \port$11361$0 ;
-  wire \port$11361$0 ;
+  output \port$11385$0 ;
+  wire \port$11385$0 ;
   (* src = "tools/isdbs-lab/air_epoch.py:9" *)
-  output \port$11369$0 ;
-  wire \port$11369$0 ;
+  output \port$11393$0 ;
+  wire \port$11393$0 ;
   (* src = "tools/isdbs-lab/air_epoch.py:8" *)
-  input \port$11440$0 ;
-  wire \port$11440$0 ;
+  input \port$11496$0 ;
+  wire \port$11496$0 ;
   (* src = "tools/isdbs-lab/air_epoch.py:7" *)
-  input [7:0] \port$18777$0 ;
-  wire [7:0] \port$18777$0 ;
+  input [7:0] \port$18833$0 ;
+  wire [7:0] \port$18833$0 ;
   (* src = "tools/isdbs-lab/air_epoch.py:7" *)
-  input \port$20503$0 ;
-  wire \port$20503$0 ;
+  input \port$20559$0 ;
+  wire \port$20559$0 ;
   (* src = "tools/isdbs-lab/air_epoch.py:10" *)
-  output \port$20877$0 ;
-  wire \port$20877$0 ;
+  output \port$20939$0 ;
+  wire \port$20939$0 ;
+  (* src = "tools/isdbs-lab/air_epoch.py:11" *)
+  output [5:0] last_slot;
+  reg [5:0] last_slot = 6'h2f;
   (* src = "tools/isdbs-lab/air_epoch.py:8" *)
-  input \port$20887$0 ;
-  wire \port$20887$0 ;
+  input \port$20951$0 ;
+  wire \port$20951$0 ;
   (* src = "amaranth/hdl/_ir.py:283" *)
   input clk;
   wire clk;
@@ -4760,7 +4775,7 @@ module \radio.receiver.epoch (rst, \port$605$0 , \port$606$0 , \port$610$0 , \po
   wire _008_;
   wire _009_;
   wire _010_;
-  wire _011_;
+  wire [6:0] _011_;
   wire _012_;
   wire _013_;
   wire _014_;
@@ -4853,7 +4868,7 @@ module \radio.receiver.epoch (rst, \port$605$0 , \port$606$0 , \port$610$0 , \po
   wire _101_;
   wire _102_;
   wire _103_;
-  wire [6:0] _104_;
+  wire _104_;
   wire _105_;
   wire _106_;
   wire _107_;
@@ -4861,7 +4876,7 @@ module \radio.receiver.epoch (rst, \port$605$0 , \port$606$0 , \port$610$0 , \po
   wire _109_;
   wire _110_;
   wire _111_;
-  wire [6:0] _112_;
+  wire _112_;
   wire _113_;
   wire _114_;
   wire _115_;
@@ -4870,247 +4885,309 @@ module \radio.receiver.epoch (rst, \port$605$0 , \port$606$0 , \port$610$0 , \po
   wire _118_;
   wire _119_;
   wire _120_;
-  wire [5:0] _121_;
-  wire [5:0] _122_;
-  wire [5:0] _123_;
-  wire [5:0] _124_;
+  wire _121_;
+  wire _122_;
+  wire _123_;
+  wire _124_;
   wire _125_;
-  wire _126_;
+  wire [6:0] _126_;
   wire _127_;
   wire _128_;
-  wire [143:0] _129_;
-  wire [143:0] _130_;
+  wire _129_;
+  wire _130_;
+  wire _131_;
+  wire _132_;
+  wire _133_;
+  wire _134_;
+  wire _135_;
+  wire _136_;
+  wire _137_;
+  wire _138_;
+  wire _139_;
+  wire [5:0] _140_;
+  wire [5:0] _141_;
+  wire [5:0] _142_;
+  wire [5:0] _143_;
+  wire [5:0] _144_;
+  wire _145_;
+  wire _146_;
+  wire _147_;
+  wire _148_;
+  wire [143:0] _149_;
+  wire [143:0] _150_;
   (* src = "tools/isdbs-lab/air_epoch.py:7" *)
   wire \$signal ;
   (* src = "tools/isdbs-lab/air_epoch.py:7" *)
-  wire \$signal$10 ;
-  (* src = "tools/isdbs-lab/air_epoch.py:8" *)
-  wire \$signal$12 ;
-  (* src = "tools/isdbs-lab/air_epoch.py:9" *)
   wire \$signal$13 ;
-  (* src = "tools/isdbs-lab/air_epoch.py:10" *)
-  reg \$signal$14  = 1'h0;
-  (* src = "tools/isdbs-lab/air_epoch.py:10" *)
-  reg \$signal$15  = 1'h0;
+  (* src = "tools/isdbs-lab/air_epoch.py:7" *)
+  wire \$signal$14 ;
   (* src = "tools/isdbs-lab/air_epoch.py:8" *)
+  wire \$signal$16 ;
+  (* src = "tools/isdbs-lab/air_epoch.py:9" *)
   wire \$signal$17 ;
-  (* src = "tools/isdbs-lab/air_epoch.py:8" *)
-  wire \$signal$18 ;
   (* src = "tools/isdbs-lab/air_epoch.py:10" *)
-  wire \$signal$19 ;
-  (* src = "tools/isdbs-lab/air_epoch.py:9" *)
-  wire \$signal$20 ;
-  (* src = "tools/isdbs-lab/air_epoch.py:9" *)
+  reg \$signal$18  = 1'h0;
+  (* src = "tools/isdbs-lab/air_epoch.py:10" *)
+  reg \$signal$19  = 1'h0;
+  (* src = "tools/isdbs-lab/air_epoch.py:8" *)
   wire \$signal$21 ;
   (* src = "tools/isdbs-lab/air_epoch.py:8" *)
   wire \$signal$22 ;
+  (* src = "tools/isdbs-lab/air_epoch.py:10" *)
+  wire \$signal$23 ;
+  (* src = "tools/isdbs-lab/air_epoch.py:9" *)
+  wire \$signal$24 ;
+  (* src = "tools/isdbs-lab/air_epoch.py:9" *)
+  wire \$signal$25 ;
+  (* src = "tools/isdbs-lab/air_epoch.py:8" *)
+  wire \$signal$26 ;
   (* src = "tools/isdbs-lab/air_epoch.py:7" *)
-  wire [7:0] \$signal$6 ;
-  (* src = "tools/isdbs-lab/air_epoch.py:7" *)
-  wire \$signal$9 ;
-  (* src = "tools/isdbs-lab/air_epoch.py:29" *)
+  wire [7:0] \$signal$7 ;
+  (* src = "tools/isdbs-lab/air_epoch.py:30" *)
   reg [7:0] bad_ids = 8'h00;
-  (* src = "tools/isdbs-lab/air_epoch.py:18" *)
-  reg discard = 1'h0;
-  (* src = "tools/isdbs-lab/air_epoch.py:17" *)
-  reg [5:0] n = 6'h00;
   (* src = "tools/isdbs-lab/air_epoch.py:19" *)
-  reg scan = 1'h0;
-  (* src = "tools/isdbs-lab/air_epoch.py:28" *)
-  reg [143:0] selectors = 144'h000000000000000000000000000000000000;
+  reg discard = 1'h0;
+  (* src = "tools/isdbs-lab/air_epoch.py:32" *)
+  reg found = 1'h0;
+  (* src = "tools/isdbs-lab/air_epoch.py:33" *)
+  reg [5:0] last = 6'h00;
+  (* src = "tools/isdbs-lab/air_epoch.py:18" *)
+  reg [5:0] n = 6'h00;
   (* src = "tools/isdbs-lab/air_epoch.py:20" *)
+  reg scan = 1'h0;
+  (* src = "tools/isdbs-lab/air_epoch.py:29" *)
+  reg [143:0] selectors = 144'h000000000000000000000000000000000000;
+  (* src = "tools/isdbs-lab/air_epoch.py:21" *)
   reg [5:0] slot = 6'h00;
-  (* src = "tools/isdbs-lab/air_epoch.py:16" *)
+  (* src = "tools/isdbs-lab/air_epoch.py:31" *)
+  reg [7:0] unused = 8'h00;
+  (* src = "tools/isdbs-lab/air_epoch.py:17" *)
   reg [383:0] word = 384'h000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
-  assign _044_ = word[186:171] == (* src = "tools/isdbs-lab/air_epoch.py:34" *) 16'hffff;
-  assign _055_ = word[186:171] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[170:155];
-  assign _066_ = word[186:171] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[154:139];
-  assign _077_ = word[186:171] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[138:123];
-  assign _088_ = word[186:171] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[122:107];
-  assign _099_ = word[186:171] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[106:91];
-  assign _106_ = word[186:171] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[90:75];
-  assign _001_ = word[186:171] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[74:59];
-  assign _012_ = | (* src = "tools/isdbs-lab/air_epoch.py:33" *) { _001_, _106_, _099_, _088_, _077_, _066_, _055_ };
-  assign _021_ = _044_ | (* src = "tools/isdbs-lab/air_epoch.py:34" *) _012_;
-  assign _026_ = word[170:155] == (* src = "tools/isdbs-lab/air_epoch.py:34" *) 16'hffff;
-  assign _027_ = word[170:155] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[186:171];
-  assign _028_ = word[170:155] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[154:139];
-  assign _029_ = word[170:155] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[138:123];
-  assign _030_ = word[170:155] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[122:107];
-  assign _031_ = word[170:155] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[106:91];
-  assign _032_ = word[170:155] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[90:75];
-  assign _034_ = word[170:155] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[74:59];
-  assign _035_ = | (* src = "tools/isdbs-lab/air_epoch.py:33" *) { _034_, _032_, _031_, _030_, _029_, _028_, _027_ };
-  assign _036_ = _026_ | (* src = "tools/isdbs-lab/air_epoch.py:34" *) _035_;
-  assign _037_ = word[154:139] == (* src = "tools/isdbs-lab/air_epoch.py:34" *) 16'hffff;
-  assign _038_ = word[154:139] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[186:171];
-  assign _039_ = word[154:139] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[170:155];
-  assign _040_ = word[154:139] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[138:123];
-  assign _041_ = word[154:139] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[122:107];
-  assign _042_ = word[154:139] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[106:91];
-  assign _043_ = word[154:139] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[90:75];
-  assign _045_ = word[154:139] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[74:59];
-  assign _046_ = | (* src = "tools/isdbs-lab/air_epoch.py:33" *) { _045_, _043_, _042_, _041_, _040_, _039_, _038_ };
-  assign _047_ = _037_ | (* src = "tools/isdbs-lab/air_epoch.py:34" *) _046_;
-  assign _048_ = word[138:123] == (* src = "tools/isdbs-lab/air_epoch.py:34" *) 16'hffff;
-  assign _049_ = word[138:123] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[186:171];
-  assign _050_ = word[138:123] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[170:155];
-  assign _051_ = word[138:123] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[154:139];
-  assign _052_ = word[138:123] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[122:107];
-  assign _053_ = word[138:123] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[106:91];
-  assign _054_ = word[138:123] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[90:75];
-  assign _056_ = word[138:123] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[74:59];
-  assign _057_ = | (* src = "tools/isdbs-lab/air_epoch.py:33" *) { _056_, _054_, _053_, _052_, _051_, _050_, _049_ };
-  assign _058_ = _048_ | (* src = "tools/isdbs-lab/air_epoch.py:34" *) _057_;
-  assign _059_ = word[122:107] == (* src = "tools/isdbs-lab/air_epoch.py:34" *) 16'hffff;
-  assign _060_ = word[122:107] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[186:171];
-  assign _061_ = word[122:107] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[170:155];
-  assign _062_ = word[122:107] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[154:139];
-  assign _063_ = word[122:107] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[138:123];
-  assign _064_ = word[122:107] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[106:91];
-  assign _065_ = word[122:107] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[90:75];
-  assign _067_ = word[122:107] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[74:59];
-  assign _068_ = | (* src = "tools/isdbs-lab/air_epoch.py:33" *) { _067_, _065_, _064_, _063_, _062_, _061_, _060_ };
-  assign _069_ = _059_ | (* src = "tools/isdbs-lab/air_epoch.py:34" *) _068_;
-  assign _070_ = word[106:91] == (* src = "tools/isdbs-lab/air_epoch.py:34" *) 16'hffff;
-  assign _071_ = word[106:91] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[186:171];
-  assign _072_ = word[106:91] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[170:155];
-  assign _073_ = word[106:91] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[154:139];
-  assign _074_ = word[106:91] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[138:123];
-  assign _075_ = word[106:91] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[122:107];
-  assign _076_ = word[106:91] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[90:75];
-  assign _078_ = word[106:91] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[74:59];
-  assign _079_ = | (* src = "tools/isdbs-lab/air_epoch.py:33" *) { _078_, _076_, _075_, _074_, _073_, _072_, _071_ };
-  assign _080_ = _070_ | (* src = "tools/isdbs-lab/air_epoch.py:34" *) _079_;
-  assign _081_ = word[90:75] == (* src = "tools/isdbs-lab/air_epoch.py:34" *) 16'hffff;
-  assign _082_ = word[90:75] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[186:171];
-  assign _083_ = word[90:75] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[170:155];
-  assign _084_ = word[90:75] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[154:139];
-  assign _085_ = word[90:75] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[138:123];
-  assign _086_ = word[90:75] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[122:107];
-  assign _087_ = word[90:75] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[106:91];
-  assign _089_ = word[90:75] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[74:59];
-  assign _090_ = | (* src = "tools/isdbs-lab/air_epoch.py:33" *) { _089_, _087_, _086_, _085_, _084_, _083_, _082_ };
-  assign _091_ = _081_ | (* src = "tools/isdbs-lab/air_epoch.py:34" *) _090_;
-  assign _092_ = word[74:59] == (* src = "tools/isdbs-lab/air_epoch.py:34" *) 16'hffff;
-  assign _093_ = word[74:59] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[186:171];
-  assign _094_ = word[74:59] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[170:155];
-  assign _095_ = word[74:59] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[154:139];
-  assign _096_ = word[74:59] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[138:123];
-  assign _097_ = word[74:59] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[122:107];
-  assign _098_ = word[74:59] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[106:91];
-  assign _100_ = word[74:59] == (* src = "tools/isdbs-lab/air_epoch.py:33" *) word[90:75];
-  assign _101_ = | (* src = "tools/isdbs-lab/air_epoch.py:33" *) { _100_, _098_, _097_, _096_, _095_, _094_, _093_ };
-  assign _102_ = _092_ | (* src = "tools/isdbs-lab/air_epoch.py:34" *) _101_;
-  assign _033_ = \port$605$0  & (* src = "tools/isdbs-lab/air_epoch.py:53" *) _000_;
-  assign _103_ = _014_ | (* src = "tools/isdbs-lab/air_epoch.py:53" *) _033_;
-  assign _104_ = n + (* src = "tools/isdbs-lab/air_epoch.py:57" *) 1'h1;
-  assign _107_ = | (* src = "tools/isdbs-lab/air_epoch.py:58" *) n;
-  assign _108_ = _107_ | (* src = "tools/isdbs-lab/air_epoch.py:58" *) \port$605$0 ;
-  assign _109_ = _105_ & (* src = "tools/isdbs-lab/air_epoch.py:58" *) _108_;
-  assign _105_ = \port$11440$0  | (* src = "tools/isdbs-lab/air_epoch.py:60" *) \$signal$13 ;
-  assign _110_ = \port$605$0  & (* src = "tools/isdbs-lab/air_epoch.py:63" *) _018_;
-  assign _000_ = n == (* src = "tools/isdbs-lab/air_epoch.py:65" *) 6'h2f;
-  assign _111_ = slot == (* src = "tools/isdbs-lab/air_epoch.py:68" *) 6'h2f;
-  assign _112_ = slot + (* src = "tools/isdbs-lab/air_epoch.py:71" *) 1'h1;
-  assign _113_ = \$signal$14  & (* src = "tools/isdbs-lab/air_epoch.py:73" *) \port$20887$0 ;
-  assign _002_ = \port$20887$0  & (* src = "tools/isdbs-lab/air_epoch.py:39" *) \port$605$0 ;
-  assign _003_ = \port$18777$0  != (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[383:376];
-  assign _004_ = _002_ & (* src = "tools/isdbs-lab/air_epoch.py:39" *) _003_;
-  assign _006_ = bad_ids >> selectors[2:0];
-  assign _007_ = _005_ | (* src = "tools/isdbs-lab/air_epoch.py:40" *) _006_;
-  assign _008_ = scan & (* src = "tools/isdbs-lab/air_epoch.py:40" *) _007_;
-  assign _009_ = _004_ | (* src = "tools/isdbs-lab/air_epoch.py:43" *) _008_;
-  assign _010_ = \port$610$0  & (* src = "tools/isdbs-lab/air_epoch.py:41" *) \$signal$15 ;
-  assign _011_ = ~ (* src = "tools/isdbs-lab/air_epoch.py:41" *) \$signal$14 ;
-  assign _013_ = _010_ & (* src = "tools/isdbs-lab/air_epoch.py:41" *) _011_;
-  assign \$signal$19  = _009_ | (* src = "tools/isdbs-lab/air_epoch.py:43" *) _013_;
-  assign _014_ = \port$606$0  | (* src = "tools/isdbs-lab/air_epoch.py:44" *) \port$20503$0 ;
-  assign \$signal$13  = _014_ | (* src = "tools/isdbs-lab/air_epoch.py:44" *) \$signal$19 ;
-  assign _005_ = ~ (* src = "tools/isdbs-lab/air_epoch.py:45" *) \port$20887$0 ;
-  assign _015_ = \port$605$0  & (* src = "tools/isdbs-lab/air_epoch.py:45" *) _005_;
-  assign _017_ = _015_ & (* src = "tools/isdbs-lab/air_epoch.py:45" *) _016_;
-  assign _018_ = ~ (* src = "tools/isdbs-lab/air_epoch.py:45" *) discard;
-  assign \$signal$20  = _017_ & (* src = "tools/isdbs-lab/air_epoch.py:45" *) _018_;
-  assign _019_ = \port$3962$0  & (* src = "tools/isdbs-lab/air_epoch.py:46" *) \port$20887$0 ;
-  assign _016_ = ~ (* src = "tools/isdbs-lab/air_epoch.py:46" *) \$signal$13 ;
-  assign _020_ = _019_ & (* src = "tools/isdbs-lab/air_epoch.py:46" *) _016_;
-  assign _022_ = \port$610$0  & (* src = "tools/isdbs-lab/air_epoch.py:47" *) \$signal$14 ;
-  assign _023_ = ~ (* src = "tools/isdbs-lab/air_epoch.py:47" *) \port$610$0 ;
-  assign _024_ = _023_ & (* src = "tools/isdbs-lab/air_epoch.py:47" *) \$signal$15 ;
-  assign _025_ = _022_ | (* src = "tools/isdbs-lab/air_epoch.py:47" *) _024_;
-  assign \$signal$21  = _020_ & (* src = "tools/isdbs-lab/air_epoch.py:46" *) _025_;
-  (* src = "tools/isdbs-lab/air_epoch.py:28" *)
+  assign _057_ = word[186:171] != (* src = "tools/isdbs-lab/air_epoch.py:41" *) 16'hffff;
+  assign _068_ = word[186:171] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[170:155];
+  assign _079_ = word[186:171] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[154:139];
+  assign _090_ = word[186:171] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[138:123];
+  assign _101_ = word[186:171] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[122:107];
+  assign _112_ = word[186:171] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[106:91];
+  assign _123_ = word[186:171] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[90:75];
+  assign _001_ = word[186:171] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[74:59];
+  assign _010_ = | (* src = "tools/isdbs-lab/air_epoch.py:39" *) { _001_, _123_, _112_, _101_, _090_, _079_, _068_ };
+  assign _020_ = _057_ & (* src = "tools/isdbs-lab/air_epoch.py:41" *) _010_;
+  assign _028_ = word[186:171] == (* src = "tools/isdbs-lab/air_epoch.py:42" *) 16'hffff;
+  assign _036_ = word[170:155] != (* src = "tools/isdbs-lab/air_epoch.py:41" *) 16'hffff;
+  assign _041_ = word[170:155] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[186:171];
+  assign _042_ = word[170:155] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[154:139];
+  assign _043_ = word[170:155] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[138:123];
+  assign _044_ = word[170:155] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[122:107];
+  assign _045_ = word[170:155] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[106:91];
+  assign _047_ = word[170:155] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[90:75];
+  assign _048_ = word[170:155] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[74:59];
+  assign _049_ = | (* src = "tools/isdbs-lab/air_epoch.py:39" *) { _048_, _047_, _045_, _044_, _043_, _042_, _041_ };
+  assign _050_ = _036_ & (* src = "tools/isdbs-lab/air_epoch.py:41" *) _049_;
+  assign _051_ = word[170:155] == (* src = "tools/isdbs-lab/air_epoch.py:42" *) 16'hffff;
+  assign _052_ = word[154:139] != (* src = "tools/isdbs-lab/air_epoch.py:41" *) 16'hffff;
+  assign _053_ = word[154:139] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[186:171];
+  assign _054_ = word[154:139] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[170:155];
+  assign _055_ = word[154:139] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[138:123];
+  assign _056_ = word[154:139] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[122:107];
+  assign _058_ = word[154:139] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[106:91];
+  assign _059_ = word[154:139] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[90:75];
+  assign _060_ = word[154:139] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[74:59];
+  assign _061_ = | (* src = "tools/isdbs-lab/air_epoch.py:39" *) { _060_, _059_, _058_, _056_, _055_, _054_, _053_ };
+  assign _062_ = _052_ & (* src = "tools/isdbs-lab/air_epoch.py:41" *) _061_;
+  assign _063_ = word[154:139] == (* src = "tools/isdbs-lab/air_epoch.py:42" *) 16'hffff;
+  assign _064_ = word[138:123] != (* src = "tools/isdbs-lab/air_epoch.py:41" *) 16'hffff;
+  assign _065_ = word[138:123] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[186:171];
+  assign _066_ = word[138:123] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[170:155];
+  assign _067_ = word[138:123] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[154:139];
+  assign _069_ = word[138:123] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[122:107];
+  assign _070_ = word[138:123] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[106:91];
+  assign _071_ = word[138:123] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[90:75];
+  assign _072_ = word[138:123] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[74:59];
+  assign _073_ = | (* src = "tools/isdbs-lab/air_epoch.py:39" *) { _072_, _071_, _070_, _069_, _067_, _066_, _065_ };
+  assign _074_ = _064_ & (* src = "tools/isdbs-lab/air_epoch.py:41" *) _073_;
+  assign _075_ = word[138:123] == (* src = "tools/isdbs-lab/air_epoch.py:42" *) 16'hffff;
+  assign _076_ = word[122:107] != (* src = "tools/isdbs-lab/air_epoch.py:41" *) 16'hffff;
+  assign _077_ = word[122:107] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[186:171];
+  assign _078_ = word[122:107] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[170:155];
+  assign _080_ = word[122:107] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[154:139];
+  assign _081_ = word[122:107] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[138:123];
+  assign _082_ = word[122:107] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[106:91];
+  assign _083_ = word[122:107] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[90:75];
+  assign _084_ = word[122:107] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[74:59];
+  assign _085_ = | (* src = "tools/isdbs-lab/air_epoch.py:39" *) { _084_, _083_, _082_, _081_, _080_, _078_, _077_ };
+  assign _086_ = _076_ & (* src = "tools/isdbs-lab/air_epoch.py:41" *) _085_;
+  assign _087_ = word[122:107] == (* src = "tools/isdbs-lab/air_epoch.py:42" *) 16'hffff;
+  assign _088_ = word[106:91] != (* src = "tools/isdbs-lab/air_epoch.py:41" *) 16'hffff;
+  assign _089_ = word[106:91] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[186:171];
+  assign _091_ = word[106:91] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[170:155];
+  assign _092_ = word[106:91] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[154:139];
+  assign _093_ = word[106:91] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[138:123];
+  assign _094_ = word[106:91] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[122:107];
+  assign _095_ = word[106:91] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[90:75];
+  assign _096_ = word[106:91] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[74:59];
+  assign _097_ = | (* src = "tools/isdbs-lab/air_epoch.py:39" *) { _096_, _095_, _094_, _093_, _092_, _091_, _089_ };
+  assign _098_ = _088_ & (* src = "tools/isdbs-lab/air_epoch.py:41" *) _097_;
+  assign _099_ = word[106:91] == (* src = "tools/isdbs-lab/air_epoch.py:42" *) 16'hffff;
+  assign _100_ = word[90:75] != (* src = "tools/isdbs-lab/air_epoch.py:41" *) 16'hffff;
+  assign _102_ = word[90:75] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[186:171];
+  assign _103_ = word[90:75] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[170:155];
+  assign _104_ = word[90:75] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[154:139];
+  assign _105_ = word[90:75] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[138:123];
+  assign _106_ = word[90:75] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[122:107];
+  assign _107_ = word[90:75] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[106:91];
+  assign _108_ = word[90:75] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[74:59];
+  assign _109_ = | (* src = "tools/isdbs-lab/air_epoch.py:39" *) { _108_, _107_, _106_, _105_, _104_, _103_, _102_ };
+  assign _110_ = _100_ & (* src = "tools/isdbs-lab/air_epoch.py:41" *) _109_;
+  assign _111_ = word[90:75] == (* src = "tools/isdbs-lab/air_epoch.py:42" *) 16'hffff;
+  assign _113_ = word[74:59] != (* src = "tools/isdbs-lab/air_epoch.py:41" *) 16'hffff;
+  assign _114_ = word[74:59] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[186:171];
+  assign _115_ = word[74:59] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[170:155];
+  assign _116_ = word[74:59] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[154:139];
+  assign _117_ = word[74:59] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[138:123];
+  assign _118_ = word[74:59] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[122:107];
+  assign _119_ = word[74:59] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[106:91];
+  assign _120_ = word[74:59] == (* src = "tools/isdbs-lab/air_epoch.py:39" *) word[90:75];
+  assign _121_ = | (* src = "tools/isdbs-lab/air_epoch.py:39" *) { _120_, _119_, _118_, _117_, _116_, _115_, _114_ };
+  assign _122_ = _113_ & (* src = "tools/isdbs-lab/air_epoch.py:41" *) _121_;
+  assign _124_ = word[74:59] == (* src = "tools/isdbs-lab/air_epoch.py:42" *) 16'hffff;
+  assign _046_ = \port$605$0  & (* src = "tools/isdbs-lab/air_epoch.py:64" *) _000_;
+  assign _125_ = _030_ | (* src = "tools/isdbs-lab/air_epoch.py:64" *) _046_;
+  assign _126_ = n + (* src = "tools/isdbs-lab/air_epoch.py:68" *) 1'h1;
+  assign _002_ = | (* src = "tools/isdbs-lab/air_epoch.py:69" *) n;
+  assign _003_ = _002_ | (* src = "tools/isdbs-lab/air_epoch.py:69" *) \port$605$0 ;
+  assign _004_ = _005_ & (* src = "tools/isdbs-lab/air_epoch.py:69" *) _003_;
+  assign _005_ = \port$11496$0  | (* src = "tools/isdbs-lab/air_epoch.py:71" *) \$signal$17 ;
+  assign _007_ = \port$605$0  & (* src = "tools/isdbs-lab/air_epoch.py:74" *) _006_;
+  assign _000_ = n == (* src = "tools/isdbs-lab/air_epoch.py:76" *) 6'h2f;
+  assign _011_ = slot + (* src = "tools/isdbs-lab/air_epoch.py:87" *) 1'h1;
+  assign _012_ = \$signal$18  & (* src = "tools/isdbs-lab/air_epoch.py:89" *) \port$20951$0 ;
+  assign _013_ = \port$20951$0  & (* src = "tools/isdbs-lab/air_epoch.py:49" *) \port$605$0 ;
+  assign _014_ = \port$18833$0  != (* src = "tools/isdbs-lab/air_epoch.py:49" *) word[383:376];
+  assign _015_ = _013_ & (* src = "tools/isdbs-lab/air_epoch.py:49" *) _014_;
+  assign _017_ = bad_ids >> selectors[2:0];
+  assign _018_ = _016_ | (* src = "tools/isdbs-lab/air_epoch.py:51" *) _017_;
+  assign _008_ = slot == (* src = "tools/isdbs-lab/air_epoch.py:50" *) 6'h2f;
+  assign _019_ = ~ (* src = "tools/isdbs-lab/air_epoch.py:50" *) found;
+  assign _021_ = _008_ & (* src = "tools/isdbs-lab/air_epoch.py:50" *) _019_;
+  assign _009_ = unused >> selectors[2:0];
+  assign _022_ = _021_ & (* src = "tools/isdbs-lab/air_epoch.py:50" *) _009_;
+  assign _023_ = _018_ | (* src = "tools/isdbs-lab/air_epoch.py:51" *) _022_;
+  assign _024_ = scan & (* src = "tools/isdbs-lab/air_epoch.py:51" *) _023_;
+  assign _025_ = _015_ | (* src = "tools/isdbs-lab/air_epoch.py:54" *) _024_;
+  assign _026_ = \port$610$0  & (* src = "tools/isdbs-lab/air_epoch.py:52" *) \$signal$19 ;
+  assign _027_ = ~ (* src = "tools/isdbs-lab/air_epoch.py:52" *) \$signal$18 ;
+  assign _029_ = _026_ & (* src = "tools/isdbs-lab/air_epoch.py:52" *) _027_;
+  assign \$signal$23  = _025_ | (* src = "tools/isdbs-lab/air_epoch.py:54" *) _029_;
+  assign _030_ = \port$606$0  | (* src = "tools/isdbs-lab/air_epoch.py:55" *) \port$20559$0 ;
+  assign \$signal$17  = _030_ | (* src = "tools/isdbs-lab/air_epoch.py:55" *) \$signal$23 ;
+  assign _016_ = ~ (* src = "tools/isdbs-lab/air_epoch.py:56" *) \port$20951$0 ;
+  assign _031_ = \port$605$0  & (* src = "tools/isdbs-lab/air_epoch.py:56" *) _016_;
+  assign _033_ = _031_ & (* src = "tools/isdbs-lab/air_epoch.py:56" *) _032_;
+  assign _006_ = ~ (* src = "tools/isdbs-lab/air_epoch.py:56" *) discard;
+  assign \$signal$24  = _033_ & (* src = "tools/isdbs-lab/air_epoch.py:56" *) _006_;
+  assign _034_ = \port$3962$0  & (* src = "tools/isdbs-lab/air_epoch.py:57" *) \port$20951$0 ;
+  assign _032_ = ~ (* src = "tools/isdbs-lab/air_epoch.py:57" *) \$signal$17 ;
+  assign _035_ = _034_ & (* src = "tools/isdbs-lab/air_epoch.py:57" *) _032_;
+  assign _037_ = \port$610$0  & (* src = "tools/isdbs-lab/air_epoch.py:58" *) \$signal$18 ;
+  assign _038_ = ~ (* src = "tools/isdbs-lab/air_epoch.py:58" *) \port$610$0 ;
+  assign _039_ = _038_ & (* src = "tools/isdbs-lab/air_epoch.py:58" *) \$signal$19 ;
+  assign _040_ = _037_ | (* src = "tools/isdbs-lab/air_epoch.py:58" *) _039_;
+  assign \$signal$25  = _035_ & (* src = "tools/isdbs-lab/air_epoch.py:57" *) _040_;
+  (* src = "tools/isdbs-lab/air_epoch.py:32" *)
+  always @(posedge clk)
+    if (_136_) found <= 1'h0;
+    else if (_131_) found <= 1'h1;
+  (* src = "tools/isdbs-lab/air_epoch.py:29" *)
   always @(posedge clk)
     if (rst) selectors <= 144'h000000000000000000000000000000000000;
-    else if (_115_) selectors <= _130_;
-  (* src = "tools/isdbs-lab/air_epoch.py:29" *)
+    else if (_130_) selectors <= _150_;
+  (* src = "tools/isdbs-lab/air_epoch.py:30" *)
   always @(posedge clk)
     if (rst) bad_ids <= 8'h00;
-    else if (_033_) bad_ids <= { _102_, _091_, _080_, _069_, _058_, _047_, _036_, _021_ };
-  (* src = "tools/isdbs-lab/air_epoch.py:17" *)
+    else if (_046_) bad_ids <= { _122_, _110_, _098_, _086_, _074_, _062_, _050_, _020_ };
+  (* src = "tools/isdbs-lab/air_epoch.py:31" *)
   always @(posedge clk)
-    if (_118_) n <= 6'h00;
-    else if (\port$605$0 ) n <= _104_[5:0];
+    if (rst) unused <= 8'h00;
+    else if (_046_) unused <= { _124_, _111_, _099_, _087_, _075_, _063_, _051_, _028_ };
+  (* src = "tools/isdbs-lab/air_epoch.py:33" *)
+  always @(posedge clk)
+    if (rst) last <= 6'h00;
+    else if (_132_) last <= slot;
   (* src = "tools/isdbs-lab/air_epoch.py:18" *)
   always @(posedge clk)
-    if (_118_) discard <= 1'h0;
-    else if (_109_) discard <= 1'h1;
+    if (_137_) n <= 6'h00;
+    else if (\port$605$0 ) n <= _126_[5:0];
   (* src = "tools/isdbs-lab/air_epoch.py:19" *)
   always @(posedge clk)
-    if (_119_) scan <= 1'h0;
-    else scan <= _128_;
-  (* src = "tools/isdbs-lab/air_epoch.py:10" *)
-  always @(posedge clk)
-    if (_120_) \$signal$14  <= 1'h0;
-    else if (_116_) \$signal$14  <= 1'h1;
-  (* src = "tools/isdbs-lab/air_epoch.py:10" *)
-  always @(posedge clk)
-    if (_119_) \$signal$15  <= 1'h0;
-    else if (\port$610$0 ) \$signal$15  <= _113_;
-  (* src = "tools/isdbs-lab/air_epoch.py:16" *)
-  always @(posedge clk)
-    if (rst) word <= 384'h000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
-    else if (_117_) word <= { word[375:0], \port$18777$0  };
+    if (_137_) discard <= 1'h0;
+    else if (_004_) discard <= 1'h1;
   (* src = "tools/isdbs-lab/air_epoch.py:20" *)
   always @(posedge clk)
+    if (_138_) scan <= 1'h0;
+    else scan <= _148_;
+  (* src = "tools/isdbs-lab/air_epoch.py:10" *)
+  always @(posedge clk)
+    if (_139_) \$signal$18  <= 1'h0;
+    else if (_133_) \$signal$18  <= 1'h1;
+  (* src = "tools/isdbs-lab/air_epoch.py:10" *)
+  always @(posedge clk)
+    if (_138_) \$signal$19  <= 1'h0;
+    else if (\port$610$0 ) \$signal$19  <= _012_;
+  (* src = "tools/isdbs-lab/air_epoch.py:17" *)
+  always @(posedge clk)
+    if (rst) word <= 384'h000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
+    else if (_134_) word <= { word[375:0], \port$18833$0  };
+  (* src = "tools/isdbs-lab/air_epoch.py:21" *)
+  always @(posedge clk)
     if (rst) slot <= 6'h00;
-    else if (!_105_) slot <= _124_;
-  assign _115_ = | { scan, _033_ };
-  assign _116_ = & { scan, _111_ };
-  assign _117_ = & { _110_, _114_ };
-  assign _118_ = | { _103_, rst };
-  assign _119_ = | { _105_, rst };
-  assign _120_ = | { \port$610$0 , _105_, rst };
-  assign _114_ = ~ _105_;
-  assign _121_ = _000_ ? 6'h00 : slot;
-  assign _122_ = _110_ ? _121_ : slot;
-  assign _123_ = _111_ ? (* full_case = 32'd1 *) _122_ : _112_[5:0];
-  assign _124_ = scan ? _123_ : _122_;
-  assign _125_ = _000_ ? 1'h1 : scan;
-  assign _126_ = _110_ ? _125_ : scan;
-  assign _127_ = _111_ ? 1'h0 : _126_;
-  assign _128_ = scan ? _127_ : _126_;
-  assign _129_ = scan ? { 3'h0, selectors[143:3] } : 144'hxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;
-  assign _130_ = _033_ ? { word[189:187], word[192:190], word[195:193], word[198:196], word[201:199], word[204:202], word[207:205], word[210:208], word[213:211], word[216:214], word[219:217], word[222:220], word[225:223], word[228:226], word[231:229], word[234:232], word[237:235], word[240:238], word[243:241], word[246:244], word[249:247], word[252:250], word[255:253], word[258:256], word[261:259], word[264:262], word[267:265], word[270:268], word[273:271], word[276:274], word[279:277], word[282:280], word[285:283], word[288:286], word[291:289], word[294:292], word[297:295], word[300:298], word[303:301], word[306:304], word[309:307], word[312:310], word[315:313], word[318:316], word[321:319], word[324:322], word[327:325], word[330:328] } : _129_;
-  assign \port$20877$0  = \$signal$14 ;
-  assign \port$11369$0  = \$signal$21 ;
-  assign \port$11361$0  = \$signal$20 ;
-  assign \port$11355$0  = \$signal$13 ;
-  assign \port$11353$0  = \$signal$19 ;
-  assign \$signal$22  = \port$3962$0 ;
-  assign \$signal$18  = \port$20887$0 ;
-  assign \$signal$17  = \port$610$0 ;
-  assign \$signal$12  = \port$11440$0 ;
-  assign \$signal$10  = \port$20503$0 ;
-  assign \$signal$9  = \port$606$0 ;
-  assign \$signal$6  = \port$18777$0 ;
+    else if (!_005_) slot <= _144_;
+  (* src = "tools/isdbs-lab/air_epoch.py:11" *)
+  always @(posedge clk)
+    if (rst) last_slot <= 6'h2f;
+    else if (_135_) last_slot <= _140_;
+  assign _130_ = | { scan, _046_ };
+  assign _131_ = & { scan, _127_ };
+  assign _132_ = & { scan, _127_, _128_ };
+  assign _133_ = & { scan, _008_ };
+  assign _134_ = & { _007_, _129_ };
+  assign _135_ = & { scan, _008_, _129_ };
+  assign _136_ = | { _046_, rst };
+  assign _137_ = | { _125_, rst };
+  assign _139_ = | { \port$610$0 , _005_, rst };
+  assign _138_ = | { _005_, rst };
+  assign _128_ = ~ _046_;
+  assign _127_ = ~ _009_;
+  assign _129_ = ~ _005_;
+  assign _140_ = _009_ ? (* full_case = 32'd1 *) last : 6'h2f;
+  assign _141_ = _000_ ? 6'h00 : slot;
+  assign _142_ = _007_ ? _141_ : slot;
+  assign _143_ = _008_ ? (* full_case = 32'd1 *) _142_ : _011_[5:0];
+  assign _144_ = scan ? _143_ : _142_;
+  assign _145_ = _000_ ? 1'h1 : scan;
+  assign _146_ = _007_ ? _145_ : scan;
+  assign _147_ = _008_ ? 1'h0 : _146_;
+  assign _148_ = scan ? _147_ : _146_;
+  assign _149_ = scan ? { 3'h0, selectors[143:3] } : 144'hxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;
+  assign _150_ = _046_ ? { word[189:187], word[192:190], word[195:193], word[198:196], word[201:199], word[204:202], word[207:205], word[210:208], word[213:211], word[216:214], word[219:217], word[222:220], word[225:223], word[228:226], word[231:229], word[234:232], word[237:235], word[240:238], word[243:241], word[246:244], word[249:247], word[252:250], word[255:253], word[258:256], word[261:259], word[264:262], word[267:265], word[270:268], word[273:271], word[276:274], word[279:277], word[282:280], word[285:283], word[288:286], word[291:289], word[294:292], word[297:295], word[300:298], word[303:301], word[306:304], word[309:307], word[312:310], word[315:313], word[318:316], word[321:319], word[324:322], word[327:325], word[330:328] } : _149_;
+  assign \port$20939$0  = \$signal$18 ;
+  assign \port$11393$0  = \$signal$25 ;
+  assign \port$11385$0  = \$signal$24 ;
+  assign \port$11379$0  = \$signal$17 ;
+  assign \port$11377$0  = \$signal$23 ;
+  assign \$signal$26  = \port$3962$0 ;
+  assign \$signal$22  = \port$20951$0 ;
+  assign \$signal$21  = \port$610$0 ;
+  assign \$signal$16  = \port$11496$0 ;
+  assign \$signal$14  = \port$20559$0 ;
+  assign \$signal$13  = \port$606$0 ;
+  assign \$signal$7  = \port$18833$0 ;
   assign \$signal  = \port$605$0 ;
 endmodule
 
 (* src = "tools/isdbs-lab/iqtap.py:31" *)
 (* generator = "Amaranth" *)
-module \radio.receiver.front (rst, \port$288$0 , \port$596$0 , \port$613$0 , \port$18668$0 , ready, s_zk0, s_zk1, clk);
+module \radio.receiver.front (rst, \port$288$0 , \port$596$0 , \port$613$0 , \port$18724$0 , ready, s_zk0, s_zk1, clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
@@ -5123,15 +5200,15 @@ module \radio.receiver.front (rst, \port$288$0 , \port$596$0 , \port$613$0 , \po
   (* src = "tools/isdbs-lab/iqtap.py:27" *)
   output \port$613$0 ;
   wire \port$613$0 ;
-  input [31:0] \port$18668$0 ;
-  wire [31:0] \port$18668$0 ;
+  input [31:0] \port$18724$0 ;
+  wire [31:0] \port$18724$0 ;
   (* src = "tools/isdbs-lab/iqtap.py:28" *)
   output ready;
   reg ready = 1'h0;
-  (* src = "isdb_fpga/frontend.py:206" *)
+  (* src = "isdb_fpga/frontend.py:207" *)
   output signed [15:0] s_zk0;
   wire signed [15:0] s_zk0;
-  (* src = "isdb_fpga/frontend.py:206" *)
+  (* src = "isdb_fpga/frontend.py:207" *)
   output signed [15:0] s_zk1;
   wire signed [15:0] s_zk1;
   (* src = "amaranth/hdl/_ir.py:283" *)
@@ -5152,47 +5229,47 @@ module \radio.receiver.front (rst, \port$288$0 , \port$596$0 , \port$613$0 , \po
   wire signed [15:0] \$signal$28 ;
   (* src = "tools/isdbs-lab/air.py:19" *)
   wire \$signal$32 ;
-  (* src = "isdb_fpga/frontend.py:145" *)
-  wire [23:0] agc_init;
-  (* src = "isdb_fpga/frontend.py:147" *)
-  wire [4:0] agc_shift;
   (* src = "isdb_fpga/frontend.py:146" *)
-  wire [31:0] agc_target;
+  wire [23:0] agc_init;
   (* src = "isdb_fpga/frontend.py:148" *)
-  wire [3:0] bits;
-  (* src = "isdb_fpga/frontend.py:150" *)
-  wire [3:0] block_log2;
-  (* src = "isdb_fpga/frontend.py:185" *)
-  wire signed [15:0] i_i;
-  (* src = "isdb_fpga/frontend.py:186" *)
-  wire signed [15:0] i_q;
-  (* src = "isdb_fpga/frontend.py:184" *)
-  wire i_valid;
-  (* src = "isdb_fpga/frontend.py:144" *)
-  wire [21:0] integrator_max;
-  (* src = "isdb_fpga/frontend.py:142" *)
-  wire signed [15:0] ki;
-  (* src = "isdb_fpga/frontend.py:143" *)
-  wire [5:0] ki_shift;
-  (* src = "isdb_fpga/frontend.py:140" *)
-  wire signed [15:0] kp;
-  (* src = "isdb_fpga/frontend.py:141" *)
-  wire [5:0] kp_shift;
-  (* src = "isdb_fpga/frontend.py:135" *)
-  wire [31:0] nco_step;
-  (* src = "isdb_fpga/frontend.py:138" *)
-  wire [31:0] period_max;
-  (* src = "isdb_fpga/frontend.py:137" *)
-  wire [31:0] period_min;
-  (* src = "isdb_fpga/frontend.py:136" *)
-  wire [31:0] period_nominal;
+  wire [4:0] agc_shift;
+  (* src = "isdb_fpga/frontend.py:147" *)
+  wire [31:0] agc_target;
   (* src = "isdb_fpga/frontend.py:149" *)
-  wire [3:0] q_shift;
-  (* src = "isdb_fpga/frontend.py:197" *)
-  wire s_valid;
-  (* src = "isdb_fpga/frontend.py:183" *)
-  wire start;
+  wire [3:0] bits;
+  (* src = "isdb_fpga/frontend.py:151" *)
+  wire [3:0] block_log2;
+  (* src = "isdb_fpga/frontend.py:186" *)
+  wire signed [15:0] i_i;
+  (* src = "isdb_fpga/frontend.py:187" *)
+  wire signed [15:0] i_q;
+  (* src = "isdb_fpga/frontend.py:185" *)
+  wire i_valid;
+  (* src = "isdb_fpga/frontend.py:145" *)
+  wire [21:0] integrator_max;
+  (* src = "isdb_fpga/frontend.py:143" *)
+  wire signed [15:0] ki;
+  (* src = "isdb_fpga/frontend.py:144" *)
+  wire [5:0] ki_shift;
+  (* src = "isdb_fpga/frontend.py:141" *)
+  wire signed [15:0] kp;
+  (* src = "isdb_fpga/frontend.py:142" *)
+  wire [5:0] kp_shift;
+  (* src = "isdb_fpga/frontend.py:136" *)
+  wire [31:0] nco_step;
   (* src = "isdb_fpga/frontend.py:139" *)
+  wire [31:0] period_max;
+  (* src = "isdb_fpga/frontend.py:138" *)
+  wire [31:0] period_min;
+  (* src = "isdb_fpga/frontend.py:137" *)
+  wire [31:0] period_nominal;
+  (* src = "isdb_fpga/frontend.py:150" *)
+  wire [3:0] q_shift;
+  (* src = "isdb_fpga/frontend.py:198" *)
+  wire s_valid;
+  (* src = "isdb_fpga/frontend.py:184" *)
+  wire start;
+  (* src = "isdb_fpga/frontend.py:140" *)
   wire [4:0] ted_shift;
   assign start = ~ (* src = "tools/isdbs-lab/iqtap.py:38" *) ready;
   assign i_valid = \port$596$0  & (* src = "tools/isdbs-lab/iqtap.py:38" *) ready;
@@ -5206,7 +5283,7 @@ module \radio.receiver.front (rst, \port$288$0 , \port$596$0 , \port$613$0 , \po
   \radio.receiver.front.core  core (
     .clk(clk),
     .i_valid(i_valid),
-    .\port$18668$0 (\port$18668$0 ),
+    .\port$18724$0 (\port$18724$0 ),
     .\port$288$0 (\port$288$0 ),
     .rst(rst),
     .s_valid(s_valid),
@@ -5218,10 +5295,10 @@ module \radio.receiver.front (rst, \port$288$0 , \port$596$0 , \port$613$0 , \po
   assign s_zk0 = \$signal$26 ;
   assign \port$613$0  = \$signal$24 ;
   assign \$signal$32  = \port$288$0 ;
-  assign \$signal$23  = \port$18668$0 [31:16];
-  assign i_q = \port$18668$0 [31:16];
-  assign \$signal$21  = \port$18668$0 [15:0];
-  assign i_i = \port$18668$0 [15:0];
+  assign \$signal$23  = \port$18724$0 [31:16];
+  assign i_q = \port$18724$0 [31:16];
+  assign \$signal$21  = \port$18724$0 [15:0];
+  assign i_i = \port$18724$0 [15:0];
   assign \$signal  = \port$596$0 ;
   assign block_log2 = 4'hc;
   assign q_shift = 4'h9;
@@ -5241,30 +5318,30 @@ module \radio.receiver.front (rst, \port$288$0 , \port$596$0 , \port$613$0 , \po
   assign nco_step = 32'd0;
 endmodule
 
-(* src = "isdb_fpga/frontend.py:212" *)
+(* src = "isdb_fpga/frontend.py:213" *)
 (* generator = "Amaranth" *)
-module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$18668$0 , s_valid, s_zk0, s_zk1, clk);
+module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$18724$0 , s_valid, s_zk0, s_zk1, clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
   (* src = "tools/isdbs-lab/air.py:19" *)
   input \port$288$0 ;
   wire \port$288$0 ;
-  (* src = "isdb_fpga/frontend.py:183" *)
+  (* src = "isdb_fpga/frontend.py:184" *)
   input start;
   wire start;
-  (* src = "isdb_fpga/frontend.py:184" *)
+  (* src = "isdb_fpga/frontend.py:185" *)
   input i_valid;
   wire i_valid;
-  input [31:0] \port$18668$0 ;
-  wire [31:0] \port$18668$0 ;
+  input [31:0] \port$18724$0 ;
+  wire [31:0] \port$18724$0 ;
   (* src = "amaranth/lib/memory.py:400" *)
   output s_valid;
   reg s_valid = 1'h0;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   output signed [15:0] s_zk0;
   reg signed [15:0] s_zk0 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   output signed [15:0] s_zk1;
   reg signed [15:0] s_zk1 = 16'h0000;
   (* src = "amaranth/hdl/_ir.py:283" *)
@@ -5598,537 +5675,537 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
   wire [31:0] _0325_;
   wire [31:0] _0326_;
   wire [31:0] _0327_;
-  (* src = "isdb_fpga/frontend.py:267" *)
+  (* src = "isdb_fpga/frontend.py:268" *)
   wire [5:0] \$signal ;
-  (* src = "isdb_fpga/frontend.py:273" *)
+  (* src = "isdb_fpga/frontend.py:274" *)
   reg \$signal$776  = 1'h0;
   (* src = "tools/isdbs-lab/air.py:19" *)
   wire \$signal$811 ;
-  (* src = "isdb_fpga/frontend.py:145" *)
-  wire [23:0] agc_init;
-  (* src = "isdb_fpga/frontend.py:147" *)
-  wire [4:0] agc_shift;
   (* src = "isdb_fpga/frontend.py:146" *)
-  wire [31:0] agc_target;
-  (* src = "isdb_fpga/frontend.py:460" *)
-  reg signed [32:0] ags = 33'h000000000;
-  (* src = "isdb_fpga/frontend.py:464" *)
-  reg signed [32:0] ags2 = 33'h000000000;
+  wire [23:0] agc_init;
   (* src = "isdb_fpga/frontend.py:148" *)
+  wire [4:0] agc_shift;
+  (* src = "isdb_fpga/frontend.py:147" *)
+  wire [31:0] agc_target;
+  (* src = "isdb_fpga/frontend.py:461" *)
+  reg signed [32:0] ags = 33'h000000000;
+  (* src = "isdb_fpga/frontend.py:465" *)
+  reg signed [32:0] ags2 = 33'h000000000;
+  (* src = "isdb_fpga/frontend.py:149" *)
   wire [3:0] bits;
-  (* src = "isdb_fpga/frontend.py:150" *)
+  (* src = "isdb_fpga/frontend.py:151" *)
   wire [3:0] block_log2;
-  (* src = "isdb_fpga/frontend.py:195" *)
-  wire signed [17:0] c_g;
-  (* src = "isdb_fpga/frontend.py:293" *)
-  reg [15:0] c_gain = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:194" *)
-  wire signed [17:0] c_h;
   (* src = "isdb_fpga/frontend.py:196" *)
+  wire signed [17:0] c_g;
+  (* src = "isdb_fpga/frontend.py:294" *)
+  reg [15:0] c_gain = 16'h0000;
+  (* src = "isdb_fpga/frontend.py:195" *)
+  wire signed [17:0] c_h;
+  (* src = "isdb_fpga/frontend.py:197" *)
   wire signed [17:0] c_k;
-  (* src = "isdb_fpga/frontend.py:292" *)
+  (* src = "isdb_fpga/frontend.py:293" *)
   wire [5:0] c_phase;
-  (* src = "isdb_fpga/frontend.py:192" *)
-  wire [5:0] \c_phase$23 ;
   (* src = "isdb_fpga/frontend.py:193" *)
+  wire [5:0] \c_phase$23 ;
+  (* src = "isdb_fpga/frontend.py:194" *)
   wire [5:0] c_tap;
-  (* src = "isdb_fpga/frontend.py:190" *)
-  wire c_we_g;
-  (* src = "isdb_fpga/frontend.py:189" *)
-  wire c_we_h;
   (* src = "isdb_fpga/frontend.py:191" *)
+  wire c_we_g;
+  (* src = "isdb_fpga/frontend.py:190" *)
+  wire c_we_h;
+  (* src = "isdb_fpga/frontend.py:192" *)
   wire c_we_k;
   (* init = 24'h000000 *)
-  (* src = "isdb_fpga/frontend.py:272" *)
+  (* src = "isdb_fpga/frontend.py:273" *)
   wire [23:0] calc_g;
-  (* src = "isdb_fpga/frontend.py:276" *)
+  (* src = "isdb_fpga/frontend.py:277" *)
   reg [23:0] calc_g2 = 24'h000000;
-  (* src = "isdb_fpga/frontend.py:274" *)
-  (* use_dsp = "no" *)
-  reg signed [41:0] calc_pbase = 42'h00000000000;
   (* src = "isdb_fpga/frontend.py:275" *)
   (* use_dsp = "no" *)
+  reg signed [41:0] calc_pbase = 42'h00000000000;
+  (* src = "isdb_fpga/frontend.py:276" *)
+  (* use_dsp = "no" *)
   reg signed [41:0] calc_psum = 42'h00000000000;
-  (* src = "isdb_fpga/frontend.py:271" *)
+  (* src = "isdb_fpga/frontend.py:272" *)
   (* use_dsp = "no" *)
   reg signed [39:0] calc_v = 40'h0000000000;
-  (* src = "isdb_fpga/frontend.py:273" *)
+  (* src = "isdb_fpga/frontend.py:274" *)
   wire calc_valid2;
-  (* src = "isdb_fpga/frontend.py:473" *)
+  (* src = "isdb_fpga/frontend.py:474" *)
   (* use_dsp = "no" *)
   wire signed [33:0] cgsum;
-  (* src = "isdb_fpga/frontend.py:283" *)
+  (* src = "isdb_fpga/frontend.py:284" *)
   wire commit;
-  (* src = "isdb_fpga/frontend.py:472" *)
+  (* src = "isdb_fpga/frontend.py:473" *)
   (* use_dsp = "no" *)
   wire signed [40:0] cvsum;
-  (* src = "isdb_fpga/frontend.py:239" *)
+  (* src = "isdb_fpga/frontend.py:240" *)
   reg d0 = 1'h0;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   (* use_dsp = "no" *)
   reg signed [43:0] dg0_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   (* use_dsp = "no" *)
   reg signed [43:0] dg0_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   (* use_dsp = "no" *)
   reg signed [43:0] dg1_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   (* use_dsp = "no" *)
   reg signed [43:0] dg1_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   (* use_dsp = "no" *)
   reg signed [43:0] dh0_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   (* use_dsp = "no" *)
   reg signed [43:0] dh0_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   (* use_dsp = "no" *)
   reg signed [43:0] dh1_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   (* use_dsp = "no" *)
   reg signed [43:0] dh1_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:281" *)
+  (* src = "isdb_fpga/frontend.py:282" *)
   wire due;
-  (* src = "isdb_fpga/frontend.py:417" *)
+  (* src = "isdb_fpga/frontend.py:418" *)
   reg signed [15:0] dy0 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:417" *)
+  (* src = "isdb_fpga/frontend.py:418" *)
   reg signed [15:0] dy1 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:431" *)
+  (* src = "isdb_fpga/frontend.py:432" *)
   reg signed [15:0] dz0 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:431" *)
+  (* src = "isdb_fpga/frontend.py:432" *)
   reg signed [15:0] dz1 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:451" *)
-  wire signed [23:0] e;
   (* src = "isdb_fpga/frontend.py:452" *)
+  wire signed [23:0] e;
+  (* src = "isdb_fpga/frontend.py:453" *)
   wire signed [32:0] err;
-  (* src = "isdb_fpga/frontend.py:557" *)
+  (* src = "isdb_fpga/frontend.py:558" *)
   wire [15:0] fmt;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   reg [15:0] g13_0 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   reg [15:0] g13_1 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire [15:0] g13_11;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   reg [15:0] g13_2 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   reg [15:0] g13_3 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   reg [15:0] g13_4 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   reg [15:0] g13_5 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   reg [15:0] g13_6 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   reg [15:0] g13_7 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire [15:0] g9_0;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire [15:0] g9_1;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire [15:0] g9_2;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire [15:0] g9_3;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire [15:0] g9_4;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire [15:0] g9_5;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire [15:0] g9_6;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire [15:0] g9_7;
   (* init = 24'h000000 *)
-  (* src = "isdb_fpga/frontend.py:256" *)
-  wire [23:0] gain_acc;
-  (* src = "isdb_fpga/frontend.py:286" *)
-  wire [23:0] gain_eff;
-  (* src = "isdb_fpga/frontend.py:422" *)
-  reg signed [33:0] gp0 = 34'h000000000;
-  (* src = "isdb_fpga/frontend.py:422" *)
-  reg signed [33:0] gp1 = 34'h000000000;
-  (* src = "isdb_fpga/frontend.py:422" *)
-  reg signed [33:0] gp2 = 34'h000000000;
-  (* src = "isdb_fpga/frontend.py:422" *)
-  reg signed [33:0] gp3 = 34'h000000000;
-  (* src = "isdb_fpga/frontend.py:422" *)
-  reg signed [33:0] gp4 = 34'h000000000;
-  (* src = "isdb_fpga/frontend.py:422" *)
-  reg signed [33:0] gp5 = 34'h000000000;
-  (* src = "isdb_fpga/frontend.py:185" *)
-  wire signed [15:0] i_i;
-  (* src = "isdb_fpga/frontend.py:186" *)
-  wire signed [15:0] i_q;
-  (* src = "isdb_fpga/frontend.py:144" *)
-  wire [21:0] integrator_max;
-  (* src = "isdb_fpga/frontend.py:142" *)
-  wire signed [15:0] ki;
-  (* src = "isdb_fpga/frontend.py:143" *)
-  wire [5:0] ki_shift;
-  (* src = "isdb_fpga/frontend.py:459" *)
-  reg signed [39:0] kie = 40'h0000000000;
-  (* src = "isdb_fpga/frontend.py:463" *)
-  reg signed [39:0] kie2 = 40'h0000000000;
-  (* src = "isdb_fpga/frontend.py:140" *)
-  wire signed [15:0] kp;
-  (* src = "isdb_fpga/frontend.py:141" *)
-  wire [5:0] kp_shift;
-  (* src = "isdb_fpga/frontend.py:458" *)
-  reg signed [39:0] kpe = 40'h0000000000;
-  (* src = "isdb_fpga/frontend.py:462" *)
-  reg signed [39:0] kpe2 = 40'h0000000000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li0 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li1 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li10 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li11 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li12 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li13 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li14 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li15 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li16 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li17 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li18 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li19 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li2 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li20 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li21 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li22 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li23 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li24 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li25 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li26 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li27 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li28 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li29 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li3 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li30 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li31 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li4 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li5 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li6 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li7 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li8 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:251" *)
-  reg signed [13:0] li9 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq0 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq1 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq10 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq11 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq12 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq13 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq14 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq15 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq16 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq17 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq18 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq19 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq2 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq20 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq21 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq22 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq23 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq24 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq25 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq26 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq27 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq28 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq29 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq3 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq30 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq31 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq4 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq5 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq6 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq7 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq8 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:252" *)
-  reg signed [13:0] lq9 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:238" *)
-  reg signed [31:0] mp0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:238" *)
-  reg signed [31:0] mp1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:238" *)
-  reg signed [31:0] mp2 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:238" *)
-  reg signed [31:0] mp3 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:230" *)
-  wire [31:0] nco;
-  (* src = "isdb_fpga/frontend.py:135" *)
-  wire [31:0] nco_step;
   (* src = "isdb_fpga/frontend.py:257" *)
+  wire [23:0] gain_acc;
+  (* src = "isdb_fpga/frontend.py:287" *)
+  wire [23:0] gain_eff;
+  (* src = "isdb_fpga/frontend.py:423" *)
+  reg signed [33:0] gp0 = 34'h000000000;
+  (* src = "isdb_fpga/frontend.py:423" *)
+  reg signed [33:0] gp1 = 34'h000000000;
+  (* src = "isdb_fpga/frontend.py:423" *)
+  reg signed [33:0] gp2 = 34'h000000000;
+  (* src = "isdb_fpga/frontend.py:423" *)
+  reg signed [33:0] gp3 = 34'h000000000;
+  (* src = "isdb_fpga/frontend.py:423" *)
+  reg signed [33:0] gp4 = 34'h000000000;
+  (* src = "isdb_fpga/frontend.py:423" *)
+  reg signed [33:0] gp5 = 34'h000000000;
+  (* src = "isdb_fpga/frontend.py:186" *)
+  wire signed [15:0] i_i;
+  (* src = "isdb_fpga/frontend.py:187" *)
+  wire signed [15:0] i_q;
+  (* src = "isdb_fpga/frontend.py:145" *)
+  wire [21:0] integrator_max;
+  (* src = "isdb_fpga/frontend.py:143" *)
+  wire signed [15:0] ki;
+  (* src = "isdb_fpga/frontend.py:144" *)
+  wire [5:0] ki_shift;
+  (* src = "isdb_fpga/frontend.py:460" *)
+  reg signed [39:0] kie = 40'h0000000000;
+  (* src = "isdb_fpga/frontend.py:464" *)
+  reg signed [39:0] kie2 = 40'h0000000000;
+  (* src = "isdb_fpga/frontend.py:141" *)
+  wire signed [15:0] kp;
+  (* src = "isdb_fpga/frontend.py:142" *)
+  wire [5:0] kp_shift;
+  (* src = "isdb_fpga/frontend.py:459" *)
+  reg signed [39:0] kpe = 40'h0000000000;
+  (* src = "isdb_fpga/frontend.py:463" *)
+  reg signed [39:0] kpe2 = 40'h0000000000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li0 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li1 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li10 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li11 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li12 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li13 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li14 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li15 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li16 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li17 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li18 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li19 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li2 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li20 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li21 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li22 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li23 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li24 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li25 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li26 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li27 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li28 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li29 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li3 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li30 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li31 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li4 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li5 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li6 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li7 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li8 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:252" *)
+  reg signed [13:0] li9 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq0 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq1 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq10 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq11 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq12 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq13 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq14 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq15 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq16 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq17 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq18 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq19 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq2 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq20 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq21 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq22 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq23 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq24 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq25 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq26 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq27 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq28 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq29 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq3 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq30 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq31 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq4 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq5 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq6 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq7 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq8 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:253" *)
+  reg signed [13:0] lq9 = 14'h0000;
+  (* src = "isdb_fpga/frontend.py:239" *)
+  reg signed [31:0] mp0 = 32'd0;
+  (* src = "isdb_fpga/frontend.py:239" *)
+  reg signed [31:0] mp1 = 32'd0;
+  (* src = "isdb_fpga/frontend.py:239" *)
+  reg signed [31:0] mp2 = 32'd0;
+  (* src = "isdb_fpga/frontend.py:239" *)
+  reg signed [31:0] mp3 = 32'd0;
+  (* src = "isdb_fpga/frontend.py:231" *)
+  wire [31:0] nco;
+  (* src = "isdb_fpga/frontend.py:136" *)
+  wire [31:0] nco_step;
+  (* src = "isdb_fpga/frontend.py:258" *)
   reg [4:0] nsym = 5'h00;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire [31:0] p13_11;
   (* init = 32'd0 *)
-  (* src = "isdb_fpga/frontend.py:255" *)
+  (* src = "isdb_fpga/frontend.py:256" *)
   wire [31:0] period;
-  (* src = "isdb_fpga/frontend.py:285" *)
+  (* src = "isdb_fpga/frontend.py:286" *)
   wire [31:0] period_eff;
-  (* src = "isdb_fpga/frontend.py:138" *)
+  (* src = "isdb_fpga/frontend.py:139" *)
   wire [31:0] period_max;
-  (* src = "isdb_fpga/frontend.py:137" *)
+  (* src = "isdb_fpga/frontend.py:138" *)
   wire [31:0] period_min;
-  (* src = "isdb_fpga/frontend.py:136" *)
+  (* src = "isdb_fpga/frontend.py:137" *)
   wire [31:0] period_nominal;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   reg signed [31:0] pg12_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   reg signed [31:0] pg12_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   reg signed [31:0] pg13_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   reg signed [31:0] pg13_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   reg signed [31:0] pg14_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   reg signed [31:0] pg14_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   reg signed [31:0] pg15_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   reg signed [31:0] pg15_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   reg signed [31:0] pg16_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   reg signed [31:0] pg16_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   reg signed [31:0] pg17_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   reg signed [31:0] pg17_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   reg signed [31:0] pg18_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   reg signed [31:0] pg18_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   reg signed [31:0] pg19_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   reg signed [31:0] pg19_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   reg signed [31:0] ph12_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   reg signed [31:0] ph12_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   reg signed [31:0] ph13_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   reg signed [31:0] ph13_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire [5:0] ph13_11;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   reg signed [31:0] ph14_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   reg signed [31:0] ph14_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   reg signed [31:0] ph15_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   reg signed [31:0] ph15_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   reg signed [31:0] ph16_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   reg signed [31:0] ph16_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   reg signed [31:0] ph17_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   reg signed [31:0] ph17_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   reg signed [31:0] ph18_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   reg signed [31:0] ph18_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   reg signed [31:0] ph19_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   reg signed [31:0] ph19_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk0_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk0_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk10_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk10_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk11_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk11_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk12_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk12_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk13_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk13_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk14_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk14_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk15_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk15_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk16_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk16_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk17_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk17_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk18_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk18_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk19_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk19_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk1_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk1_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk20_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk20_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk21_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk21_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk22_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk22_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk23_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk23_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk24_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk24_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk25_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk25_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk26_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk26_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk27_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk27_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk28_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk28_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk29_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk29_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk2_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk2_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk30_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk30_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk31_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk31_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk3_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk3_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk4_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk4_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk5_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk5_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk6_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk6_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk7_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk7_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk8_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk8_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk9_0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   reg signed [31:0] pk9_1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:454" *)
+  (* src = "isdb_fpga/frontend.py:455" *)
   wire signed [33:0] powv;
-  (* src = "isdb_fpga/frontend.py:528" *)
+  (* src = "isdb_fpga/frontend.py:529" *)
   wire [5:0] pq_rd;
   (* init = 6'h00 *)
   (* src = "amaranth/lib/memory.py:240" *)
@@ -6140,17 +6217,17 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
   wire [63:0] pq_wp__data;
   (* src = "amaranth/lib/memory.py:400" *)
   wire pq_wp__en;
-  (* src = "isdb_fpga/frontend.py:529" *)
+  (* src = "isdb_fpga/frontend.py:530" *)
   wire [5:0] pq_wr;
-  (* src = "isdb_fpga/frontend.py:443" *)
+  (* src = "isdb_fpga/frontend.py:444" *)
   reg signed [31:0] pw0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:443" *)
+  (* src = "isdb_fpga/frontend.py:444" *)
   reg signed [31:0] pw1 = 32'd0;
   (* src = "amaranth/lib/memory.py:240" *)
   reg [5:0] q_rp__addr = 6'h00;
   (* src = "amaranth/lib/memory.py:241" *)
   wire [55:0] q_rp__data;
-  (* src = "isdb_fpga/frontend.py:149" *)
+  (* src = "isdb_fpga/frontend.py:150" *)
   wire [3:0] q_shift;
   (* src = "amaranth/lib/memory.py:401" *)
   reg [5:0] q_wp__addr = 6'h00;
@@ -6158,7 +6235,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
   wire [55:0] q_wp__data;
   (* src = "amaranth/lib/memory.py:400" *)
   reg q_wp__en = 1'h0;
-  (* src = "isdb_fpga/frontend.py:267" *)
+  (* src = "isdb_fpga/frontend.py:268" *)
   wire [5:0] q_wr;
   (* src = "amaranth/lib/memory.py:240" *)
   reg [5:0] rk__addr = 6'h00;
@@ -6361,530 +6438,530 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
   (* src = "amaranth/lib/memory.py:241" *)
   wire signed [15:0] rp_s__data;
   (* init = 16'h0000 *)
-  (* src = "isdb_fpga/frontend.py:200" *)
+  (* src = "isdb_fpga/frontend.py:201" *)
   wire signed [15:0] s_dy0;
   (* init = 16'h0000 *)
-  (* src = "isdb_fpga/frontend.py:200" *)
+  (* src = "isdb_fpga/frontend.py:201" *)
   wire signed [15:0] s_dy1;
   (* init = 16'h0000 *)
-  (* src = "isdb_fpga/frontend.py:205" *)
+  (* src = "isdb_fpga/frontend.py:206" *)
   wire signed [15:0] s_dz0;
   (* init = 16'h0000 *)
-  (* src = "isdb_fpga/frontend.py:205" *)
+  (* src = "isdb_fpga/frontend.py:206" *)
   wire signed [15:0] s_dz1;
-  (* src = "isdb_fpga/frontend.py:208" *)
-  reg signed [23:0] s_e = 24'h000000;
   (* src = "isdb_fpga/frontend.py:209" *)
+  reg signed [23:0] s_e = 24'h000000;
+  (* src = "isdb_fpga/frontend.py:210" *)
   reg signed [32:0] s_err = 33'h000000000;
   (* init = 16'h0000 *)
-  (* src = "isdb_fpga/frontend.py:202" *)
+  (* src = "isdb_fpga/frontend.py:203" *)
   wire [15:0] s_gain;
   (* init = 32'd0 *)
-  (* src = "isdb_fpga/frontend.py:203" *)
+  (* src = "isdb_fpga/frontend.py:204" *)
   wire [31:0] s_period;
   (* init = 6'h00 *)
-  (* src = "isdb_fpga/frontend.py:198" *)
+  (* src = "isdb_fpga/frontend.py:199" *)
   wire [5:0] s_phase;
   (* init = 8'h00 *)
-  (* src = "isdb_fpga/frontend.py:207" *)
+  (* src = "isdb_fpga/frontend.py:208" *)
   wire signed [7:0] s_q0;
   (* init = 8'h00 *)
-  (* src = "isdb_fpga/frontend.py:207" *)
+  (* src = "isdb_fpga/frontend.py:208" *)
   wire signed [7:0] s_q1;
   (* init = 16'h0000 *)
-  (* src = "isdb_fpga/frontend.py:199" *)
+  (* src = "isdb_fpga/frontend.py:200" *)
   wire signed [15:0] s_y0;
   (* init = 16'h0000 *)
-  (* src = "isdb_fpga/frontend.py:199" *)
+  (* src = "isdb_fpga/frontend.py:200" *)
   wire signed [15:0] s_y1;
   (* init = 16'h0000 *)
-  (* src = "isdb_fpga/frontend.py:201" *)
+  (* src = "isdb_fpga/frontend.py:202" *)
   wire signed [15:0] s_yk0;
   (* init = 16'h0000 *)
-  (* src = "isdb_fpga/frontend.py:201" *)
+  (* src = "isdb_fpga/frontend.py:202" *)
   wire signed [15:0] s_yk1;
   (* init = 16'h0000 *)
-  (* src = "isdb_fpga/frontend.py:204" *)
+  (* src = "isdb_fpga/frontend.py:205" *)
   wire signed [15:0] s_z0;
   (* init = 16'h0000 *)
-  (* src = "isdb_fpga/frontend.py:204" *)
+  (* src = "isdb_fpga/frontend.py:205" *)
   wire signed [15:0] s_z1;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire signed [15:0] sdy0_3;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire signed [15:0] sdy1_3;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire signed [15:0] sdz0_1;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire signed [15:0] sdz1_1;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i0 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i1 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i10 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i11 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i12 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i13 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i14 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i15 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i16 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i17 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i18 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i19 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i2 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i20 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i21 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i22 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i23 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i24 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i25 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i26 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i27 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i28 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i29 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i3 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i30 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i31 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i4 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i5 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i6 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i7 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i8 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   reg signed [13:0] snap_i9 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q0 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q1 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q10 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q11 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q12 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q13 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q14 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q15 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q16 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q17 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q18 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q19 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q2 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q20 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q21 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q22 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q23 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q24 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q25 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q26 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q27 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q28 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q29 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q3 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q30 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q31 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q4 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q5 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q6 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q7 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q8 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   reg signed [13:0] snap_q9 = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:495" *)
+  (* src = "isdb_fpga/frontend.py:496" *)
   wire signed [7:0] sq0;
-  (* src = "isdb_fpga/frontend.py:495" *)
+  (* src = "isdb_fpga/frontend.py:496" *)
   wire signed [7:0] sq1;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire signed [15:0] sy0_3;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire signed [15:0] sy1_3;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire signed [15:0] syk0_3;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire signed [15:0] syk1_3;
-  (* src = "isdb_fpga/frontend.py:535" *)
+  (* src = "isdb_fpga/frontend.py:536" *)
   wire [15:0] sym_word;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire signed [15:0] sz0_1;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire signed [15:0] sz1_1;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   reg signed [15:0] szk0_0 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire signed [15:0] szk0_1;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   reg signed [15:0] szk1_0 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   wire signed [15:0] szk1_1;
-  (* src = "isdb_fpga/frontend.py:253" *)
+  (* src = "isdb_fpga/frontend.py:254" *)
   (* use_dsp = "no" *)
   reg signed [31:0] t_acc = 32'd0;
-  (* src = "isdb_fpga/frontend.py:453" *)
+  (* src = "isdb_fpga/frontend.py:454" *)
   wire signed [32:0] ted;
-  (* src = "isdb_fpga/frontend.py:139" *)
+  (* src = "isdb_fpga/frontend.py:140" *)
   wire [4:0] ted_shift;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tg0_l0_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tg0_l0_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tg0_l0_2 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tg0_l0_3 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tg0_l1_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tg0_l1_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tg0_l2_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tg1_l0_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tg1_l0_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tg1_l0_2 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tg1_l0_3 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tg1_l1_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tg1_l1_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tg1_l2_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] th0_l0_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] th0_l0_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] th0_l0_2 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] th0_l0_3 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] th0_l1_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] th0_l1_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] th0_l2_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] th1_l0_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] th1_l0_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] th1_l0_2 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] th1_l0_3 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] th1_l1_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] th1_l1_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] th1_l2_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l0_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l0_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l0_10 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l0_11 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l0_12 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l0_13 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l0_14 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l0_15 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l0_2 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l0_3 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l0_4 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l0_5 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l0_6 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l0_7 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l0_8 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l0_9 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l1_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l1_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l1_2 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l1_3 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l1_4 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l1_5 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l1_6 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l1_7 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l2_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l2_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l2_2 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l2_3 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l3_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l3_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk0_l4_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l0_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l0_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l0_10 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l0_11 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l0_12 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l0_13 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l0_14 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l0_15 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l0_2 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l0_3 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l0_4 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l0_5 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l0_6 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l0_7 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l0_8 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l0_9 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l1_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l1_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l1_2 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l1_3 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l1_4 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l1_5 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l1_6 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l1_7 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l2_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l2_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l2_2 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l2_3 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l3_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l3_1 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   (* use_dsp = "no" *)
   reg signed [43:0] tk1_l4_0 = 44'h00000000000;
-  (* src = "isdb_fpga/frontend.py:442" *)
+  (* src = "isdb_fpga/frontend.py:443" *)
   reg signed [31:0] tp0 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:442" *)
+  (* src = "isdb_fpga/frontend.py:443" *)
   reg signed [31:0] tp1 = 32'd0;
-  (* src = "isdb_fpga/frontend.py:234" *)
+  (* src = "isdb_fpga/frontend.py:235" *)
   reg v1 = 1'h0;
-  (* src = "isdb_fpga/frontend.py:295" *)
+  (* src = "isdb_fpga/frontend.py:296" *)
   reg v_d1 = 1'h0;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   reg valid_d10 = 1'h0;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   reg valid_d11 = 1'h0;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   reg valid_d12 = 1'h0;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   wire valid_d13;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   reg valid_d14 = 1'h0;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   reg valid_d15 = 1'h0;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   reg valid_d2 = 1'h0;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   reg valid_d3 = 1'h0;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   reg valid_d4 = 1'h0;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   reg valid_d5 = 1'h0;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   reg valid_d6 = 1'h0;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   reg valid_d7 = 1'h0;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   reg valid_d8 = 1'h0;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   reg valid_d9 = 1'h0;
-  (* src = "isdb_fpga/frontend.py:277" *)
+  (* src = "isdb_fpga/frontend.py:278" *)
   wire signed [39:0] vmax;
   (* src = "amaranth/lib/memory.py:401" *)
   wire [5:0] wk__addr;
@@ -7174,27 +7251,27 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
   wire \wp__en$91 ;
   (* src = "amaranth/lib/memory.py:400" *)
   wire \wp__en$95 ;
-  (* src = "isdb_fpga/frontend.py:233" *)
+  (* src = "isdb_fpga/frontend.py:234" *)
   reg signed [15:0] x1_0 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:233" *)
+  (* src = "isdb_fpga/frontend.py:234" *)
   reg signed [15:0] x1_1 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:416" *)
+  (* src = "isdb_fpga/frontend.py:417" *)
   reg signed [15:0] y0 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:416" *)
+  (* src = "isdb_fpga/frontend.py:417" *)
   reg signed [15:0] y1 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:418" *)
+  (* src = "isdb_fpga/frontend.py:419" *)
   reg signed [15:0] yk0 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:418" *)
+  (* src = "isdb_fpga/frontend.py:419" *)
   reg signed [15:0] yk1 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:430" *)
+  (* src = "isdb_fpga/frontend.py:431" *)
   reg signed [15:0] z0 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:430" *)
+  (* src = "isdb_fpga/frontend.py:431" *)
   reg signed [15:0] z1 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:432" *)
+  (* src = "isdb_fpga/frontend.py:433" *)
   reg signed [15:0] zk0 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:432" *)
+  (* src = "isdb_fpga/frontend.py:433" *)
   reg signed [15:0] zk1 = 16'h0000;
-  (* src = "isdb_fpga/frontend.py:342" *)
+  (* src = "isdb_fpga/frontend.py:343" *)
   reg [17:0] coef_g12 [63:0];
   initial $readmemb("radio-7.mem", coef_g12);
   always @(posedge clk) begin
@@ -7204,7 +7281,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1082_ <= coef_g12[rk__addr];
   end
   assign \rp__data$548  = _1082_;
-  (* src = "isdb_fpga/frontend.py:342" *)
+  (* src = "isdb_fpga/frontend.py:343" *)
   reg [17:0] coef_g13 [63:0];
   initial $readmemb("radio-8.mem", coef_g13);
   always @(posedge clk) begin
@@ -7214,7 +7291,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1083_ <= coef_g13[rk__addr];
   end
   assign \rp__data$554  = _1083_;
-  (* src = "isdb_fpga/frontend.py:342" *)
+  (* src = "isdb_fpga/frontend.py:343" *)
   reg [17:0] coef_g14 [63:0];
   initial $readmemb("radio-9.mem", coef_g14);
   always @(posedge clk) begin
@@ -7224,7 +7301,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1084_ <= coef_g14[rk__addr];
   end
   assign \rp__data$560  = _1084_;
-  (* src = "isdb_fpga/frontend.py:342" *)
+  (* src = "isdb_fpga/frontend.py:343" *)
   reg [17:0] coef_g15 [63:0];
   initial $readmemb("radio-10.mem", coef_g15);
   always @(posedge clk) begin
@@ -7234,7 +7311,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1085_ <= coef_g15[rk__addr];
   end
   assign \rp__data$566  = _1085_;
-  (* src = "isdb_fpga/frontend.py:342" *)
+  (* src = "isdb_fpga/frontend.py:343" *)
   reg [17:0] coef_g16 [63:0];
   initial $readmemb("radio-11.mem", coef_g16);
   always @(posedge clk) begin
@@ -7244,7 +7321,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1086_ <= coef_g16[rk__addr];
   end
   assign \rp__data$572  = _1086_;
-  (* src = "isdb_fpga/frontend.py:342" *)
+  (* src = "isdb_fpga/frontend.py:343" *)
   reg [17:0] coef_g17 [63:0];
   initial $readmemb("radio-12.mem", coef_g17);
   always @(posedge clk) begin
@@ -7254,7 +7331,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1087_ <= coef_g17[rk__addr];
   end
   assign \rp__data$578  = _1087_;
-  (* src = "isdb_fpga/frontend.py:342" *)
+  (* src = "isdb_fpga/frontend.py:343" *)
   reg [17:0] coef_g18 [63:0];
   initial $readmemb("radio-13.mem", coef_g18);
   always @(posedge clk) begin
@@ -7264,7 +7341,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1088_ <= coef_g18[rk__addr];
   end
   assign \rp__data$584  = _1088_;
-  (* src = "isdb_fpga/frontend.py:342" *)
+  (* src = "isdb_fpga/frontend.py:343" *)
   reg [17:0] coef_g19 [63:0];
   initial $readmemb("radio-14.mem", coef_g19);
   always @(posedge clk) begin
@@ -7274,7 +7351,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1089_ <= coef_g19[rk__addr];
   end
   assign \rp__data$590  = _1089_;
-  (* src = "isdb_fpga/frontend.py:342" *)
+  (* src = "isdb_fpga/frontend.py:343" *)
   reg [17:0] coef_h12 [63:0];
   initial $readmemb("radio-15.mem", coef_h12);
   always @(posedge clk) begin
@@ -7284,7 +7361,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1090_ <= coef_h12[rk__addr];
   end
   assign rp__data = _1090_;
-  (* src = "isdb_fpga/frontend.py:342" *)
+  (* src = "isdb_fpga/frontend.py:343" *)
   reg [17:0] coef_h13 [63:0];
   initial $readmemb("radio-16.mem", coef_h13);
   always @(posedge clk) begin
@@ -7294,7 +7371,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1091_ <= coef_h13[rk__addr];
   end
   assign \rp__data$551  = _1091_;
-  (* src = "isdb_fpga/frontend.py:342" *)
+  (* src = "isdb_fpga/frontend.py:343" *)
   reg [17:0] coef_h14 [63:0];
   initial $readmemb("radio-17.mem", coef_h14);
   always @(posedge clk) begin
@@ -7304,7 +7381,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1092_ <= coef_h14[rk__addr];
   end
   assign \rp__data$557  = _1092_;
-  (* src = "isdb_fpga/frontend.py:342" *)
+  (* src = "isdb_fpga/frontend.py:343" *)
   reg [17:0] coef_h15 [63:0];
   initial $readmemb("radio-18.mem", coef_h15);
   always @(posedge clk) begin
@@ -7314,7 +7391,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1093_ <= coef_h15[rk__addr];
   end
   assign \rp__data$563  = _1093_;
-  (* src = "isdb_fpga/frontend.py:342" *)
+  (* src = "isdb_fpga/frontend.py:343" *)
   reg [17:0] coef_h16 [63:0];
   initial $readmemb("radio-19.mem", coef_h16);
   always @(posedge clk) begin
@@ -7324,7 +7401,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1094_ <= coef_h16[rk__addr];
   end
   assign \rp__data$569  = _1094_;
-  (* src = "isdb_fpga/frontend.py:342" *)
+  (* src = "isdb_fpga/frontend.py:343" *)
   reg [17:0] coef_h17 [63:0];
   initial $readmemb("radio-20.mem", coef_h17);
   always @(posedge clk) begin
@@ -7334,7 +7411,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1095_ <= coef_h17[rk__addr];
   end
   assign \rp__data$575  = _1095_;
-  (* src = "isdb_fpga/frontend.py:342" *)
+  (* src = "isdb_fpga/frontend.py:343" *)
   reg [17:0] coef_h18 [63:0];
   initial $readmemb("radio-21.mem", coef_h18);
   always @(posedge clk) begin
@@ -7344,7 +7421,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1096_ <= coef_h18[rk__addr];
   end
   assign \rp__data$581  = _1096_;
-  (* src = "isdb_fpga/frontend.py:342" *)
+  (* src = "isdb_fpga/frontend.py:343" *)
   reg [17:0] coef_h19 [63:0];
   initial $readmemb("radio-22.mem", coef_h19);
   always @(posedge clk) begin
@@ -7354,7 +7431,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1097_ <= coef_h19[rk__addr];
   end
   assign \rp__data$587  = _1097_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k0 [63:0];
   initial $readmemb("radio-23.mem", coef_k0);
   always @(posedge clk) begin
@@ -7364,7 +7441,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1098_ <= coef_k0[rk__addr];
   end
   assign rk__data = _1098_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k1 [63:0];
   initial $readmemb("radio-24.mem", coef_k1);
   always @(posedge clk) begin
@@ -7374,7 +7451,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1099_ <= coef_k1[rk__addr];
   end
   assign \rk__data$452  = _1099_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k10 [63:0];
   initial $readmemb("radio-25.mem", coef_k10);
   always @(posedge clk) begin
@@ -7384,7 +7461,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1100_ <= coef_k10[rk__addr];
   end
   assign \rk__data$479  = _1100_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k11 [63:0];
   initial $readmemb("radio-26.mem", coef_k11);
   always @(posedge clk) begin
@@ -7394,7 +7471,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1101_ <= coef_k11[rk__addr];
   end
   assign \rk__data$482  = _1101_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k12 [63:0];
   initial $readmemb("radio-27.mem", coef_k12);
   always @(posedge clk) begin
@@ -7404,7 +7481,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1102_ <= coef_k12[rk__addr];
   end
   assign \rk__data$485  = _1102_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k13 [63:0];
   initial $readmemb("radio-28.mem", coef_k13);
   always @(posedge clk) begin
@@ -7414,7 +7491,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1103_ <= coef_k13[rk__addr];
   end
   assign \rk__data$488  = _1103_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k14 [63:0];
   initial $readmemb("radio-29.mem", coef_k14);
   always @(posedge clk) begin
@@ -7424,7 +7501,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1104_ <= coef_k14[rk__addr];
   end
   assign \rk__data$491  = _1104_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k15 [63:0];
   initial $readmemb("radio-30.mem", coef_k15);
   always @(posedge clk) begin
@@ -7434,7 +7511,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1105_ <= coef_k15[rk__addr];
   end
   assign \rk__data$494  = _1105_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k16 [63:0];
   initial $readmemb("radio-31.mem", coef_k16);
   always @(posedge clk) begin
@@ -7444,7 +7521,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1106_ <= coef_k16[rk__addr];
   end
   assign \rk__data$497  = _1106_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k17 [63:0];
   initial $readmemb("radio-32.mem", coef_k17);
   always @(posedge clk) begin
@@ -7454,7 +7531,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1107_ <= coef_k17[rk__addr];
   end
   assign \rk__data$500  = _1107_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k18 [63:0];
   initial $readmemb("radio-33.mem", coef_k18);
   always @(posedge clk) begin
@@ -7464,7 +7541,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1108_ <= coef_k18[rk__addr];
   end
   assign \rk__data$503  = _1108_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k19 [63:0];
   initial $readmemb("radio-34.mem", coef_k19);
   always @(posedge clk) begin
@@ -7474,7 +7551,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1109_ <= coef_k19[rk__addr];
   end
   assign \rk__data$506  = _1109_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k2 [63:0];
   initial $readmemb("radio-35.mem", coef_k2);
   always @(posedge clk) begin
@@ -7484,7 +7561,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1110_ <= coef_k2[rk__addr];
   end
   assign \rk__data$455  = _1110_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k20 [63:0];
   initial $readmemb("radio-36.mem", coef_k20);
   always @(posedge clk) begin
@@ -7494,7 +7571,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1111_ <= coef_k20[rk__addr];
   end
   assign \rk__data$509  = _1111_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k21 [63:0];
   initial $readmemb("radio-37.mem", coef_k21);
   always @(posedge clk) begin
@@ -7504,7 +7581,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1112_ <= coef_k21[rk__addr];
   end
   assign \rk__data$512  = _1112_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k22 [63:0];
   initial $readmemb("radio-38.mem", coef_k22);
   always @(posedge clk) begin
@@ -7514,7 +7591,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1113_ <= coef_k22[rk__addr];
   end
   assign \rk__data$515  = _1113_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k23 [63:0];
   initial $readmemb("radio-39.mem", coef_k23);
   always @(posedge clk) begin
@@ -7524,7 +7601,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1114_ <= coef_k23[rk__addr];
   end
   assign \rk__data$518  = _1114_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k24 [63:0];
   initial $readmemb("radio-40.mem", coef_k24);
   always @(posedge clk) begin
@@ -7534,7 +7611,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1115_ <= coef_k24[rk__addr];
   end
   assign \rk__data$521  = _1115_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k25 [63:0];
   initial $readmemb("radio-41.mem", coef_k25);
   always @(posedge clk) begin
@@ -7544,7 +7621,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1116_ <= coef_k25[rk__addr];
   end
   assign \rk__data$524  = _1116_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k26 [63:0];
   initial $readmemb("radio-42.mem", coef_k26);
   always @(posedge clk) begin
@@ -7554,7 +7631,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1117_ <= coef_k26[rk__addr];
   end
   assign \rk__data$527  = _1117_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k27 [63:0];
   initial $readmemb("radio-43.mem", coef_k27);
   always @(posedge clk) begin
@@ -7564,7 +7641,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1118_ <= coef_k27[rk__addr];
   end
   assign \rk__data$530  = _1118_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k28 [63:0];
   initial $readmemb("radio-44.mem", coef_k28);
   always @(posedge clk) begin
@@ -7574,7 +7651,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1119_ <= coef_k28[rk__addr];
   end
   assign \rk__data$533  = _1119_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k29 [63:0];
   initial $readmemb("radio-45.mem", coef_k29);
   always @(posedge clk) begin
@@ -7584,7 +7661,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1120_ <= coef_k29[rk__addr];
   end
   assign \rk__data$536  = _1120_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k3 [63:0];
   initial $readmemb("radio-46.mem", coef_k3);
   always @(posedge clk) begin
@@ -7594,7 +7671,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1121_ <= coef_k3[rk__addr];
   end
   assign \rk__data$458  = _1121_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k30 [63:0];
   initial $readmemb("radio-47.mem", coef_k30);
   always @(posedge clk) begin
@@ -7604,7 +7681,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1122_ <= coef_k30[rk__addr];
   end
   assign \rk__data$539  = _1122_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k31 [63:0];
   initial $readmemb("radio-48.mem", coef_k31);
   always @(posedge clk) begin
@@ -7614,7 +7691,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1123_ <= coef_k31[rk__addr];
   end
   assign \rk__data$542  = _1123_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k4 [63:0];
   initial $readmemb("radio-49.mem", coef_k4);
   always @(posedge clk) begin
@@ -7624,7 +7701,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1124_ <= coef_k4[rk__addr];
   end
   assign \rk__data$461  = _1124_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k5 [63:0];
   initial $readmemb("radio-50.mem", coef_k5);
   always @(posedge clk) begin
@@ -7634,7 +7711,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1125_ <= coef_k5[rk__addr];
   end
   assign \rk__data$464  = _1125_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k6 [63:0];
   initial $readmemb("radio-51.mem", coef_k6);
   always @(posedge clk) begin
@@ -7644,7 +7721,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1126_ <= coef_k6[rk__addr];
   end
   assign \rk__data$467  = _1126_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k7 [63:0];
   initial $readmemb("radio-52.mem", coef_k7);
   always @(posedge clk) begin
@@ -7654,7 +7731,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1127_ <= coef_k7[rk__addr];
   end
   assign \rk__data$470  = _1127_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k8 [63:0];
   initial $readmemb("radio-53.mem", coef_k8);
   always @(posedge clk) begin
@@ -7664,7 +7741,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1128_ <= coef_k8[rk__addr];
   end
   assign \rk__data$473  = _1128_;
-  (* src = "isdb_fpga/frontend.py:329" *)
+  (* src = "isdb_fpga/frontend.py:330" *)
   reg [17:0] coef_k9 [63:0];
   initial $readmemb("radio-54.mem", coef_k9);
   always @(posedge clk) begin
@@ -7674,7 +7751,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
     _1129_ <= coef_k9[rk__addr];
   end
   assign \rk__data$476  = _1129_;
-  (* src = "isdb_fpga/frontend.py:226" *)
+  (* src = "isdb_fpga/frontend.py:227" *)
   reg [15:0] cos [1023:0];
   initial $readmemb("radio-55.mem", cos);
   reg [15:0] _1130_;
@@ -7685,7 +7762,7 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
   end
   assign rp_s__data = _1130_;
   assign rp_c__data = _1131_;
-  (* src = "isdb_fpga/frontend.py:263" *)
+  (* src = "isdb_fpga/frontend.py:264" *)
   reg [55:0] errq [63:0];
   initial $readmemb("radio-56.mem", errq);
   always @(posedge clk) begin
@@ -7693,1994 +7770,1994 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
       errq[q_wp__addr] <= { calc_g2, q_wp__data[31:0] };
   end
   assign q_rp__data = errq[q_rp__addr];
-  assign _0193_ = $signed(t_acc) < (* src = "isdb_fpga/frontend.py:282" *) $signed(26'h1000000);
-  assign due = d0 & (* src = "isdb_fpga/frontend.py:282" *) _0193_;
-  assign _0246_ = nsym == (* src = "isdb_fpga/frontend.py:284" *) 5'h18;
-  assign commit = due & (* src = "isdb_fpga/frontend.py:284" *) _0246_;
-  assign ted = $signed(tp0) + (* src = "isdb_fpga/frontend.py:455" *) $signed(tp1);
-  assign { powv[20:0], _0278_[11:0] } = $signed(pw0) + (* src = "isdb_fpga/frontend.py:455" *) $signed(pw1);
-  assign cvsum = $signed(calc_v) + (* src = "isdb_fpga/frontend.py:474" *) $signed(kie2);
-  assign cgsum = $signed({ 1'h0, calc_g }) + (* src = "isdb_fpga/frontend.py:474" *) $signed(ags2);
-  assign _0279_ = $signed(calc_psum) > (* src = "isdb_fpga/frontend.py:77" *) $signed(26'h169e9a5);
-  assign _0280_ = $signed(calc_psum) < (* src = "isdb_fpga/frontend.py:77" *) $signed(26'h15bb853);
-  assign _0281_ = _0280_ ? (* src = "isdb_fpga/frontend.py:77" *) 42'h000015bb853 : calc_psum;
-  assign { _0282_[41:32], q_wp__data[31:0] } = _0279_ ? (* src = "isdb_fpga/frontend.py:77" *) 42'h0000169e9a5 : _0281_;
-  assign _0283_ = $signed(x1_0) * (* src = "isdb_fpga/frontend.py:242" *) $signed(rp_c__data);
-  assign _0284_ = $signed(x1_1) * (* src = "isdb_fpga/frontend.py:243" *) $signed(rp_s__data);
-  assign _0285_ = $signed(x1_0) * (* src = "isdb_fpga/frontend.py:244" *) $signed(rp_s__data);
-  assign _0286_ = $signed(x1_1) * (* src = "isdb_fpga/frontend.py:245" *) $signed(rp_c__data);
-  assign _0287_ = $signed(mp0) - (* src = "isdb_fpga/frontend.py:247" *) $signed(mp1);
-  assign _0288_ = $signed(_0287_) + (* src = "isdb_fpga/frontend.py:84" *) $signed(16'h4000);
-  assign _0289_ = $signed(mp2) + (* src = "isdb_fpga/frontend.py:248" *) $signed(mp3);
-  assign _0290_ = $signed(_0289_) + (* src = "isdb_fpga/frontend.py:84" *) $signed(16'h4000);
-  assign _0291_ = $signed(t_acc) + (* src = "isdb_fpga/frontend.py:302" *) $signed({ 1'h0, period_eff });
-  assign _0292_ = $signed(_0291_) - (* src = "isdb_fpga/frontend.py:302" *) $signed(26'h1000000);
-  assign _0293_ = q_rp__addr + (* src = "isdb_fpga/frontend.py:304" *) 1'h1;
-  assign _0294_ = nsym + (* src = "isdb_fpga/frontend.py:306" *) 1'h1;
-  assign _0295_ = $signed(t_acc) - (* src = "isdb_fpga/frontend.py:308" *) $signed(26'h1000000);
-  assign _0000_ = $signed(rk__data) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i0);
-  assign _0001_ = $signed(rk__data) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q0);
-  assign _0002_ = $signed(\rk__data$452 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i1);
-  assign _0003_ = $signed(\rk__data$452 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q1);
-  assign _0004_ = $signed(\rk__data$455 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i2);
-  assign _0005_ = $signed(\rk__data$455 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q2);
-  assign _0006_ = $signed(\rk__data$458 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i3);
-  assign _0007_ = $signed(\rk__data$458 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q3);
-  assign _0008_ = $signed(\rk__data$461 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i4);
-  assign _0009_ = $signed(\rk__data$461 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q4);
-  assign _0010_ = $signed(\rk__data$464 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i5);
-  assign _0011_ = $signed(\rk__data$464 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q5);
-  assign _0012_ = $signed(\rk__data$467 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i6);
-  assign _0013_ = $signed(\rk__data$467 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q6);
-  assign _0014_ = $signed(\rk__data$470 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i7);
-  assign _0015_ = $signed(\rk__data$470 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q7);
-  assign _0016_ = $signed(\rk__data$473 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i8);
-  assign _0017_ = $signed(\rk__data$473 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q8);
-  assign _0018_ = $signed(\rk__data$476 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i9);
-  assign _0019_ = $signed(\rk__data$476 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q9);
-  assign _0020_ = $signed(\rk__data$479 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i10);
-  assign _0021_ = $signed(\rk__data$479 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q10);
-  assign _0022_ = $signed(\rk__data$482 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i11);
-  assign _0023_ = $signed(\rk__data$482 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q11);
-  assign _0024_ = $signed(\rk__data$485 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i12);
-  assign _0025_ = $signed(\rk__data$485 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q12);
-  assign _0026_ = $signed(\rk__data$488 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i13);
-  assign _0027_ = $signed(\rk__data$488 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q13);
-  assign _0028_ = $signed(\rk__data$491 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i14);
-  assign _0029_ = $signed(\rk__data$491 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q14);
-  assign _0030_ = $signed(\rk__data$494 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i15);
-  assign _0031_ = $signed(\rk__data$494 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q15);
-  assign _0032_ = $signed(\rk__data$497 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i16);
-  assign _0033_ = $signed(\rk__data$497 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q16);
-  assign _0034_ = $signed(\rk__data$500 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i17);
-  assign _0035_ = $signed(\rk__data$500 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q17);
-  assign _0036_ = $signed(\rk__data$503 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i18);
-  assign _0037_ = $signed(\rk__data$503 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q18);
-  assign _0038_ = $signed(\rk__data$506 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i19);
-  assign _0039_ = $signed(\rk__data$506 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q19);
-  assign _0040_ = $signed(\rk__data$509 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i20);
-  assign _0041_ = $signed(\rk__data$509 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q20);
-  assign _0042_ = $signed(\rk__data$512 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i21);
-  assign _0043_ = $signed(\rk__data$512 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q21);
-  assign _0044_ = $signed(\rk__data$515 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i22);
-  assign _0045_ = $signed(\rk__data$515 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q22);
-  assign _0046_ = $signed(\rk__data$518 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i23);
-  assign _0047_ = $signed(\rk__data$518 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q23);
-  assign _0048_ = $signed(\rk__data$521 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i24);
-  assign _0049_ = $signed(\rk__data$521 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q24);
-  assign _0050_ = $signed(\rk__data$524 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i25);
-  assign _0051_ = $signed(\rk__data$524 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q25);
-  assign _0052_ = $signed(\rk__data$527 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i26);
-  assign _0053_ = $signed(\rk__data$527 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q26);
-  assign _0054_ = $signed(\rk__data$530 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i27);
-  assign _0055_ = $signed(\rk__data$530 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q27);
-  assign _0056_ = $signed(\rk__data$533 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i28);
-  assign _0057_ = $signed(\rk__data$533 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q28);
-  assign _0058_ = $signed(\rk__data$536 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i29);
-  assign _0059_ = $signed(\rk__data$536 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q29);
-  assign _0060_ = $signed(\rk__data$539 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i30);
-  assign _0061_ = $signed(\rk__data$539 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q30);
-  assign _0062_ = $signed(\rk__data$542 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_i31);
-  assign _0063_ = $signed(\rk__data$542 ) * (* src = "isdb_fpga/frontend.py:353" *) $signed(snap_q31);
-  assign _0064_ = $signed(rp__data) * (* src = "isdb_fpga/frontend.py:360" *) $signed(snap_i12);
-  assign _0065_ = $signed(rp__data) * (* src = "isdb_fpga/frontend.py:360" *) $signed(snap_q12);
-  assign _0066_ = $signed(\rp__data$548 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_i12);
-  assign _0067_ = $signed(\rp__data$548 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_q12);
-  assign _0068_ = $signed(\rp__data$551 ) * (* src = "isdb_fpga/frontend.py:360" *) $signed(snap_i13);
-  assign _0069_ = $signed(\rp__data$551 ) * (* src = "isdb_fpga/frontend.py:360" *) $signed(snap_q13);
-  assign _0070_ = $signed(\rp__data$554 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_i13);
-  assign _0071_ = $signed(\rp__data$554 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_q13);
-  assign _0072_ = $signed(\rp__data$557 ) * (* src = "isdb_fpga/frontend.py:360" *) $signed(snap_i14);
-  assign _0073_ = $signed(\rp__data$557 ) * (* src = "isdb_fpga/frontend.py:360" *) $signed(snap_q14);
-  assign _0074_ = $signed(\rp__data$560 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_i14);
-  assign _0075_ = $signed(\rp__data$560 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_q14);
-  assign _0076_ = $signed(\rp__data$563 ) * (* src = "isdb_fpga/frontend.py:360" *) $signed(snap_i15);
-  assign _0077_ = $signed(\rp__data$563 ) * (* src = "isdb_fpga/frontend.py:360" *) $signed(snap_q15);
-  assign _0078_ = $signed(\rp__data$566 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_i15);
-  assign _0079_ = $signed(\rp__data$566 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_q15);
-  assign _0080_ = $signed(\rp__data$569 ) * (* src = "isdb_fpga/frontend.py:360" *) $signed(snap_i16);
-  assign _0081_ = $signed(\rp__data$569 ) * (* src = "isdb_fpga/frontend.py:360" *) $signed(snap_q16);
-  assign _0082_ = $signed(\rp__data$572 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_i16);
-  assign _0083_ = $signed(\rp__data$572 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_q16);
-  assign _0084_ = $signed(\rp__data$575 ) * (* src = "isdb_fpga/frontend.py:360" *) $signed(snap_i17);
-  assign _0085_ = $signed(\rp__data$575 ) * (* src = "isdb_fpga/frontend.py:360" *) $signed(snap_q17);
-  assign _0086_ = $signed(\rp__data$578 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_i17);
-  assign _0087_ = $signed(\rp__data$578 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_q17);
-  assign _0088_ = $signed(\rp__data$581 ) * (* src = "isdb_fpga/frontend.py:360" *) $signed(snap_i18);
-  assign _0089_ = $signed(\rp__data$581 ) * (* src = "isdb_fpga/frontend.py:360" *) $signed(snap_q18);
-  assign _0090_ = $signed(\rp__data$584 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_i18);
-  assign _0091_ = $signed(\rp__data$584 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_q18);
-  assign _0092_ = $signed(\rp__data$587 ) * (* src = "isdb_fpga/frontend.py:360" *) $signed(snap_i19);
-  assign _0093_ = $signed(\rp__data$587 ) * (* src = "isdb_fpga/frontend.py:360" *) $signed(snap_q19);
-  assign _0094_ = $signed(\rp__data$590 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_i19);
-  assign _0095_ = $signed(\rp__data$590 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_q19);
-  assign _0096_ = $signed(pk0_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk1_0);
-  assign _0097_ = $signed(pk2_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk3_0);
-  assign _0098_ = $signed(pk4_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk5_0);
-  assign _0099_ = $signed(pk6_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk7_0);
-  assign _0100_ = $signed(pk8_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk9_0);
-  assign _0101_ = $signed(pk10_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk11_0);
-  assign _0102_ = $signed(pk12_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk13_0);
-  assign _0103_ = $signed(pk14_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk15_0);
-  assign _0104_ = $signed(pk16_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk17_0);
-  assign _0105_ = $signed(pk18_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk19_0);
-  assign _0106_ = $signed(pk20_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk21_0);
-  assign _0107_ = $signed(pk22_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk23_0);
-  assign _0108_ = $signed(pk24_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk25_0);
-  assign _0109_ = $signed(pk26_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk27_0);
-  assign _0110_ = $signed(pk28_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk29_0);
-  assign _0111_ = $signed(pk30_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk31_0);
-  assign _0112_ = $signed(tk0_l0_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk0_l0_1);
-  assign _0113_ = $signed(tk0_l0_2) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk0_l0_3);
-  assign _0114_ = $signed(tk0_l0_4) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk0_l0_5);
-  assign _0115_ = $signed(tk0_l0_6) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk0_l0_7);
-  assign _0116_ = $signed(tk0_l0_8) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk0_l0_9);
-  assign _0117_ = $signed(tk0_l0_10) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk0_l0_11);
-  assign _0118_ = $signed(tk0_l0_12) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk0_l0_13);
-  assign _0119_ = $signed(tk0_l0_14) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk0_l0_15);
-  assign _0120_ = $signed(tk0_l1_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk0_l1_1);
-  assign _0121_ = $signed(tk0_l1_2) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk0_l1_3);
-  assign _0122_ = $signed(tk0_l1_4) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk0_l1_5);
-  assign _0123_ = $signed(tk0_l1_6) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk0_l1_7);
-  assign _0124_ = $signed(tk0_l2_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk0_l2_1);
-  assign _0125_ = $signed(tk0_l2_2) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk0_l2_3);
-  assign _0126_ = $signed(tk0_l3_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk0_l3_1);
-  assign _0127_ = $signed(pk0_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk1_1);
-  assign _0128_ = $signed(pk2_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk3_1);
-  assign _0129_ = $signed(pk4_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk5_1);
-  assign _0130_ = $signed(pk6_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk7_1);
-  assign _0131_ = $signed(pk8_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk9_1);
-  assign _0132_ = $signed(pk10_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk11_1);
-  assign _0133_ = $signed(pk12_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk13_1);
-  assign _0134_ = $signed(pk14_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk15_1);
-  assign _0135_ = $signed(pk16_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk17_1);
-  assign _0136_ = $signed(pk18_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk19_1);
-  assign _0137_ = $signed(pk20_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk21_1);
-  assign _0138_ = $signed(pk22_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk23_1);
-  assign _0139_ = $signed(pk24_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk25_1);
-  assign _0140_ = $signed(pk26_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk27_1);
-  assign _0141_ = $signed(pk28_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk29_1);
-  assign _0142_ = $signed(pk30_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pk31_1);
-  assign _0143_ = $signed(tk1_l0_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk1_l0_1);
-  assign _0144_ = $signed(tk1_l0_2) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk1_l0_3);
-  assign _0145_ = $signed(tk1_l0_4) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk1_l0_5);
-  assign _0146_ = $signed(tk1_l0_6) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk1_l0_7);
-  assign _0147_ = $signed(tk1_l0_8) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk1_l0_9);
-  assign _0148_ = $signed(tk1_l0_10) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk1_l0_11);
-  assign _0149_ = $signed(tk1_l0_12) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk1_l0_13);
-  assign _0150_ = $signed(tk1_l0_14) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk1_l0_15);
-  assign _0151_ = $signed(tk1_l1_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk1_l1_1);
-  assign _0152_ = $signed(tk1_l1_2) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk1_l1_3);
-  assign _0153_ = $signed(tk1_l1_4) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk1_l1_5);
-  assign _0154_ = $signed(tk1_l1_6) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk1_l1_7);
-  assign _0155_ = $signed(tk1_l2_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk1_l2_1);
-  assign _0156_ = $signed(tk1_l2_2) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk1_l2_3);
-  assign _0157_ = $signed(tk1_l3_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tk1_l3_1);
-  assign _0158_ = $signed(ph12_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(ph13_0);
-  assign _0159_ = $signed(ph14_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(ph15_0);
-  assign _0160_ = $signed(ph16_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(ph17_0);
-  assign _0161_ = $signed(ph18_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(ph19_0);
-  assign _0162_ = $signed(th0_l0_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(th0_l0_1);
-  assign _0163_ = $signed(th0_l0_2) + (* src = "isdb_fpga/frontend.py:377" *) $signed(th0_l0_3);
-  assign _0164_ = $signed(th0_l1_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(th0_l1_1);
-  assign _0165_ = $signed(ph12_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(ph13_1);
-  assign _0166_ = $signed(ph14_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(ph15_1);
-  assign _0167_ = $signed(ph16_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(ph17_1);
-  assign _0168_ = $signed(ph18_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(ph19_1);
-  assign _0169_ = $signed(th1_l0_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(th1_l0_1);
-  assign _0170_ = $signed(th1_l0_2) + (* src = "isdb_fpga/frontend.py:377" *) $signed(th1_l0_3);
-  assign _0171_ = $signed(th1_l1_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(th1_l1_1);
-  assign _0172_ = $signed(pg12_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pg13_0);
-  assign _0173_ = $signed(pg14_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pg15_0);
-  assign _0174_ = $signed(pg16_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pg17_0);
-  assign _0175_ = $signed(pg18_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pg19_0);
-  assign _0176_ = $signed(tg0_l0_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tg0_l0_1);
-  assign _0177_ = $signed(tg0_l0_2) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tg0_l0_3);
-  assign _0178_ = $signed(tg0_l1_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tg0_l1_1);
-  assign _0179_ = $signed(pg12_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pg13_1);
-  assign _0180_ = $signed(pg14_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pg15_1);
-  assign _0181_ = $signed(pg16_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pg17_1);
-  assign _0182_ = $signed(pg18_1) + (* src = "isdb_fpga/frontend.py:377" *) $signed(pg19_1);
-  assign _0183_ = $signed(tg1_l0_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tg1_l0_1);
-  assign _0184_ = $signed(tg1_l0_2) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tg1_l0_3);
-  assign _0185_ = $signed(tg1_l1_0) + (* src = "isdb_fpga/frontend.py:377" *) $signed(tg1_l1_1);
-  assign _0187_ = $signed({ _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44:14] }) > (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h7fff);
-  assign _0188_ = $signed({ _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44:14] }) < (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h8000);
-  assign _0186_ = $signed(dh0_1) + (* src = "isdb_fpga/frontend.py:84" *) $signed(15'h2000);
-  assign _0189_ = _0188_ ? (* src = "isdb_fpga/frontend.py:77" *) 45'h1fffffff8000 : { _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44:14] };
-  assign _0190_ = _0187_ ? (* src = "isdb_fpga/frontend.py:77" *) 45'h000000007fff : _0189_;
-  assign _0192_ = $signed({ _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44:14] }) > (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h7fff);
-  assign _0194_ = $signed({ _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44:14] }) < (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h8000);
-  assign _0191_ = $signed(dg0_1) + (* src = "isdb_fpga/frontend.py:84" *) $signed(15'h2000);
-  assign _0195_ = _0194_ ? (* src = "isdb_fpga/frontend.py:77" *) 45'h1fffffff8000 : { _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44:14] };
-  assign _0196_ = _0192_ ? (* src = "isdb_fpga/frontend.py:77" *) 45'h000000007fff : _0195_;
-  assign _0198_ = $signed({ _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44:14] }) > (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h7fff);
-  assign _0199_ = $signed({ _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44:14] }) < (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h8000);
-  assign _0197_ = $signed(tk0_l4_0) + (* src = "isdb_fpga/frontend.py:84" *) $signed(15'h2000);
-  assign _0200_ = _0199_ ? (* src = "isdb_fpga/frontend.py:77" *) 45'h1fffffff8000 : { _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44:14] };
-  assign _0201_ = _0198_ ? (* src = "isdb_fpga/frontend.py:77" *) 45'h000000007fff : _0200_;
-  assign _0203_ = $signed({ _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44:14] }) > (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h7fff);
-  assign _0204_ = $signed({ _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44:14] }) < (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h8000);
-  assign _0202_ = $signed(dh1_1) + (* src = "isdb_fpga/frontend.py:84" *) $signed(15'h2000);
-  assign _0205_ = _0204_ ? (* src = "isdb_fpga/frontend.py:77" *) 45'h1fffffff8000 : { _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44:14] };
-  assign _0206_ = _0203_ ? (* src = "isdb_fpga/frontend.py:77" *) 45'h000000007fff : _0205_;
-  assign _0208_ = $signed({ _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44:14] }) > (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h7fff);
-  assign _0209_ = $signed({ _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44:14] }) < (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h8000);
-  assign _0207_ = $signed(dg1_1) + (* src = "isdb_fpga/frontend.py:84" *) $signed(15'h2000);
-  assign _0210_ = _0209_ ? (* src = "isdb_fpga/frontend.py:77" *) 45'h1fffffff8000 : { _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44:14] };
-  assign _0211_ = _0208_ ? (* src = "isdb_fpga/frontend.py:77" *) 45'h000000007fff : _0210_;
-  assign _0213_ = $signed({ _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44:14] }) > (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h7fff);
-  assign _0214_ = $signed({ _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44:14] }) < (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h8000);
-  assign _0212_ = $signed(tk1_l4_0) + (* src = "isdb_fpga/frontend.py:84" *) $signed(15'h2000);
-  assign _0215_ = _0214_ ? (* src = "isdb_fpga/frontend.py:77" *) 45'h1fffffff8000 : { _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44:14] };
-  assign _0216_ = _0213_ ? (* src = "isdb_fpga/frontend.py:77" *) 45'h000000007fff : _0215_;
-  assign _0217_ = $signed(y0) * (* src = "isdb_fpga/frontend.py:425" *) $signed({ 1'h0, g13_7 });
-  assign _0218_ = $signed(y1) * (* src = "isdb_fpga/frontend.py:425" *) $signed({ 1'h0, g13_7 });
-  assign _0219_ = $signed(dy0) * (* src = "isdb_fpga/frontend.py:426" *) $signed({ 1'h0, g13_7 });
-  assign _0220_ = $signed(dy1) * (* src = "isdb_fpga/frontend.py:426" *) $signed({ 1'h0, g13_7 });
-  assign _0221_ = $signed(yk0) * (* src = "isdb_fpga/frontend.py:427" *) $signed({ 1'h0, g13_7 });
-  assign _0222_ = $signed(yk1) * (* src = "isdb_fpga/frontend.py:427" *) $signed({ 1'h0, g13_7 });
-  assign _0224_ = $signed({ _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34:10] }) > (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h7fff);
-  assign _0225_ = $signed({ _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34:10] }) < (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h8000);
-  assign _0223_ = $signed(gp0) + (* src = "isdb_fpga/frontend.py:84" *) $signed(11'h200);
-  assign _0226_ = _0225_ ? (* src = "isdb_fpga/frontend.py:77" *) 35'h7ffff8000 : { _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34:10] };
-  assign _0227_ = _0224_ ? (* src = "isdb_fpga/frontend.py:77" *) 35'h000007fff : _0226_;
-  assign _0229_ = $signed({ _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34:10] }) > (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h7fff);
-  assign _0230_ = $signed({ _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34:10] }) < (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h8000);
-  assign _0228_ = $signed(gp2) + (* src = "isdb_fpga/frontend.py:84" *) $signed(11'h200);
-  assign _0231_ = _0230_ ? (* src = "isdb_fpga/frontend.py:77" *) 35'h7ffff8000 : { _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34:10] };
-  assign _0232_ = _0229_ ? (* src = "isdb_fpga/frontend.py:77" *) 35'h000007fff : _0231_;
-  assign _0234_ = $signed({ _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34:10] }) > (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h7fff);
-  assign _0235_ = $signed({ _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34:10] }) < (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h8000);
-  assign _0233_ = $signed(gp4) + (* src = "isdb_fpga/frontend.py:84" *) $signed(11'h200);
-  assign _0236_ = _0235_ ? (* src = "isdb_fpga/frontend.py:77" *) 35'h7ffff8000 : { _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34:10] };
-  assign _0237_ = _0234_ ? (* src = "isdb_fpga/frontend.py:77" *) 35'h000007fff : _0236_;
-  assign _0239_ = $signed({ _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34:10] }) > (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h7fff);
-  assign _0240_ = $signed({ _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34:10] }) < (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h8000);
-  assign _0238_ = $signed(gp1) + (* src = "isdb_fpga/frontend.py:84" *) $signed(11'h200);
-  assign _0241_ = _0240_ ? (* src = "isdb_fpga/frontend.py:77" *) 35'h7ffff8000 : { _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34:10] };
-  assign _0242_ = _0239_ ? (* src = "isdb_fpga/frontend.py:77" *) 35'h000007fff : _0241_;
-  assign _0244_ = $signed({ _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34:10] }) > (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h7fff);
-  assign _0245_ = $signed({ _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34:10] }) < (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h8000);
-  assign _0243_ = $signed(gp3) + (* src = "isdb_fpga/frontend.py:84" *) $signed(11'h200);
-  assign _0247_ = _0245_ ? (* src = "isdb_fpga/frontend.py:77" *) 35'h7ffff8000 : { _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34:10] };
-  assign _0248_ = _0244_ ? (* src = "isdb_fpga/frontend.py:77" *) 35'h000007fff : _0247_;
-  assign _0250_ = $signed({ _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34:10] }) > (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h7fff);
-  assign _0251_ = $signed({ _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34:10] }) < (* src = "isdb_fpga/frontend.py:77" *) $signed(16'h8000);
-  assign _0249_ = $signed(gp5) + (* src = "isdb_fpga/frontend.py:84" *) $signed(11'h200);
-  assign _0252_ = _0251_ ? (* src = "isdb_fpga/frontend.py:77" *) 35'h7ffff8000 : { _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34:10] };
-  assign _0253_ = _0250_ ? (* src = "isdb_fpga/frontend.py:77" *) 35'h000007fff : _0252_;
-  assign _0254_ = $signed(z0) * (* src = "isdb_fpga/frontend.py:447" *) $signed(dz0);
-  assign _0255_ = $signed(zk0) * (* src = "isdb_fpga/frontend.py:448" *) $signed(zk0);
-  assign _0256_ = $signed(z1) * (* src = "isdb_fpga/frontend.py:447" *) $signed(dz1);
-  assign _0257_ = $signed(zk1) * (* src = "isdb_fpga/frontend.py:448" *) $signed(zk1);
-  assign _0258_ = $signed({ ted[32], ted[32], ted[32], ted[32], ted[32], ted[32], ted[32], ted[32], ted[32:8] }) > (* src = "isdb_fpga/frontend.py:77" *) $signed(24'h7fffff);
-  assign _0259_ = $signed({ ted[32], ted[32], ted[32], ted[32], ted[32], ted[32], ted[32], ted[32], ted[32:8] }) < (* src = "isdb_fpga/frontend.py:77" *) $signed(24'h800001);
-  assign _0260_ = _0259_ ? (* src = "isdb_fpga/frontend.py:77" *) 33'h1ff800001 : { ted[32], ted[32], ted[32], ted[32], ted[32], ted[32], ted[32], ted[32], ted[32:8] };
-  assign _0261_ = _0258_ ? (* src = "isdb_fpga/frontend.py:77" *) 33'h0007fffff : _0260_;
-  assign _0262_ = $signed(16'h4000) - (* src = "isdb_fpga/frontend.py:456" *) $signed({ powv[20], powv[20], powv[20], powv[20], powv[20], powv[20], powv[20], powv[20], powv[20], powv[20], powv[20], powv[20], powv[20:0] });
-  assign _0263_ = $signed(15'h2699) * (* src = "isdb_fpga/frontend.py:461" *) $signed(s_e);
-  assign _0264_ = $signed(15'h2a29) * (* src = "isdb_fpga/frontend.py:461" *) $signed(s_e);
-  assign _0265_ = $signed({ kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39:16] }) + (* src = "isdb_fpga/frontend.py:91" *) $signed(2'h1);
-  assign _0266_ = $signed({ kie[39], kie[39], kie[39], kie[39], kie[39], kie[39], kie[39], kie[39], kie[39], kie[39], kie[39], kie[39], kie[39:12] }) + (* src = "isdb_fpga/frontend.py:91" *) $signed(2'h1);
-  assign _0267_ = $signed(cvsum) > (* src = "isdb_fpga/frontend.py:77" *) $signed(40'h038c540000);
-  assign _0268_ = $signed(cvsum) < (* src = "isdb_fpga/frontend.py:77" *) $signed(41'h1fc73ac0000);
-  assign _0269_ = _0268_ ? (* src = "isdb_fpga/frontend.py:77" *) 41'h1fc73ac0000 : cvsum;
-  assign _0270_ = _0267_ ? (* src = "isdb_fpga/frontend.py:77" *) 41'h0038c540000 : _0269_;
-  assign _0271_ = $signed(cgsum) > (* src = "isdb_fpga/frontend.py:77" *) $signed(25'h0ffffff);
-  assign _0272_ = $signed(cgsum) < (* src = "isdb_fpga/frontend.py:77" *) $signed(1'h0);
-  assign _0273_ = _0272_ ? (* src = "isdb_fpga/frontend.py:77" *) 34'h000000000 : cgsum;
-  assign _0274_ = _0271_ ? (* src = "isdb_fpga/frontend.py:77" *) 34'h000ffffff : _0273_;
-  assign _0275_ = $signed(26'h162d0fd) + (* src = "isdb_fpga/frontend.py:479" *) $signed(kpe2);
-  assign _0276_ = $signed(calc_pbase) + (* src = "isdb_fpga/frontend.py:482" *) $signed({ calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39:16] });
-  assign _0277_ = q_wp__addr + (* src = "isdb_fpga/frontend.py:489" *) 1'h1;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  assign _0193_ = $signed(t_acc) < (* src = "isdb_fpga/frontend.py:283" *) $signed(26'h1000000);
+  assign due = d0 & (* src = "isdb_fpga/frontend.py:283" *) _0193_;
+  assign _0246_ = nsym == (* src = "isdb_fpga/frontend.py:285" *) 5'h18;
+  assign commit = due & (* src = "isdb_fpga/frontend.py:285" *) _0246_;
+  assign ted = $signed(tp0) + (* src = "isdb_fpga/frontend.py:456" *) $signed(tp1);
+  assign { powv[20:0], _0278_[11:0] } = $signed(pw0) + (* src = "isdb_fpga/frontend.py:456" *) $signed(pw1);
+  assign cvsum = $signed(calc_v) + (* src = "isdb_fpga/frontend.py:475" *) $signed(kie2);
+  assign cgsum = $signed({ 1'h0, calc_g }) + (* src = "isdb_fpga/frontend.py:475" *) $signed(ags2);
+  assign _0279_ = $signed(calc_psum) > (* src = "isdb_fpga/frontend.py:78" *) $signed(26'h169e9a5);
+  assign _0280_ = $signed(calc_psum) < (* src = "isdb_fpga/frontend.py:78" *) $signed(26'h15bb853);
+  assign _0281_ = _0280_ ? (* src = "isdb_fpga/frontend.py:78" *) 42'h000015bb853 : calc_psum;
+  assign { _0282_[41:32], q_wp__data[31:0] } = _0279_ ? (* src = "isdb_fpga/frontend.py:78" *) 42'h0000169e9a5 : _0281_;
+  assign _0283_ = $signed(x1_0) * (* src = "isdb_fpga/frontend.py:243" *) $signed(rp_c__data);
+  assign _0284_ = $signed(x1_1) * (* src = "isdb_fpga/frontend.py:244" *) $signed(rp_s__data);
+  assign _0285_ = $signed(x1_0) * (* src = "isdb_fpga/frontend.py:245" *) $signed(rp_s__data);
+  assign _0286_ = $signed(x1_1) * (* src = "isdb_fpga/frontend.py:246" *) $signed(rp_c__data);
+  assign _0287_ = $signed(mp0) - (* src = "isdb_fpga/frontend.py:248" *) $signed(mp1);
+  assign _0288_ = $signed(_0287_) + (* src = "isdb_fpga/frontend.py:85" *) $signed(16'h4000);
+  assign _0289_ = $signed(mp2) + (* src = "isdb_fpga/frontend.py:249" *) $signed(mp3);
+  assign _0290_ = $signed(_0289_) + (* src = "isdb_fpga/frontend.py:85" *) $signed(16'h4000);
+  assign _0291_ = $signed(t_acc) + (* src = "isdb_fpga/frontend.py:303" *) $signed({ 1'h0, period_eff });
+  assign _0292_ = $signed(_0291_) - (* src = "isdb_fpga/frontend.py:303" *) $signed(26'h1000000);
+  assign _0293_ = q_rp__addr + (* src = "isdb_fpga/frontend.py:305" *) 1'h1;
+  assign _0294_ = nsym + (* src = "isdb_fpga/frontend.py:307" *) 1'h1;
+  assign _0295_ = $signed(t_acc) - (* src = "isdb_fpga/frontend.py:309" *) $signed(26'h1000000);
+  assign _0000_ = $signed(rk__data) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i0);
+  assign _0001_ = $signed(rk__data) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q0);
+  assign _0002_ = $signed(\rk__data$452 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i1);
+  assign _0003_ = $signed(\rk__data$452 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q1);
+  assign _0004_ = $signed(\rk__data$455 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i2);
+  assign _0005_ = $signed(\rk__data$455 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q2);
+  assign _0006_ = $signed(\rk__data$458 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i3);
+  assign _0007_ = $signed(\rk__data$458 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q3);
+  assign _0008_ = $signed(\rk__data$461 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i4);
+  assign _0009_ = $signed(\rk__data$461 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q4);
+  assign _0010_ = $signed(\rk__data$464 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i5);
+  assign _0011_ = $signed(\rk__data$464 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q5);
+  assign _0012_ = $signed(\rk__data$467 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i6);
+  assign _0013_ = $signed(\rk__data$467 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q6);
+  assign _0014_ = $signed(\rk__data$470 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i7);
+  assign _0015_ = $signed(\rk__data$470 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q7);
+  assign _0016_ = $signed(\rk__data$473 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i8);
+  assign _0017_ = $signed(\rk__data$473 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q8);
+  assign _0018_ = $signed(\rk__data$476 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i9);
+  assign _0019_ = $signed(\rk__data$476 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q9);
+  assign _0020_ = $signed(\rk__data$479 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i10);
+  assign _0021_ = $signed(\rk__data$479 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q10);
+  assign _0022_ = $signed(\rk__data$482 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i11);
+  assign _0023_ = $signed(\rk__data$482 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q11);
+  assign _0024_ = $signed(\rk__data$485 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i12);
+  assign _0025_ = $signed(\rk__data$485 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q12);
+  assign _0026_ = $signed(\rk__data$488 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i13);
+  assign _0027_ = $signed(\rk__data$488 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q13);
+  assign _0028_ = $signed(\rk__data$491 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i14);
+  assign _0029_ = $signed(\rk__data$491 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q14);
+  assign _0030_ = $signed(\rk__data$494 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i15);
+  assign _0031_ = $signed(\rk__data$494 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q15);
+  assign _0032_ = $signed(\rk__data$497 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i16);
+  assign _0033_ = $signed(\rk__data$497 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q16);
+  assign _0034_ = $signed(\rk__data$500 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i17);
+  assign _0035_ = $signed(\rk__data$500 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q17);
+  assign _0036_ = $signed(\rk__data$503 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i18);
+  assign _0037_ = $signed(\rk__data$503 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q18);
+  assign _0038_ = $signed(\rk__data$506 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i19);
+  assign _0039_ = $signed(\rk__data$506 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q19);
+  assign _0040_ = $signed(\rk__data$509 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i20);
+  assign _0041_ = $signed(\rk__data$509 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q20);
+  assign _0042_ = $signed(\rk__data$512 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i21);
+  assign _0043_ = $signed(\rk__data$512 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q21);
+  assign _0044_ = $signed(\rk__data$515 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i22);
+  assign _0045_ = $signed(\rk__data$515 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q22);
+  assign _0046_ = $signed(\rk__data$518 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i23);
+  assign _0047_ = $signed(\rk__data$518 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q23);
+  assign _0048_ = $signed(\rk__data$521 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i24);
+  assign _0049_ = $signed(\rk__data$521 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q24);
+  assign _0050_ = $signed(\rk__data$524 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i25);
+  assign _0051_ = $signed(\rk__data$524 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q25);
+  assign _0052_ = $signed(\rk__data$527 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i26);
+  assign _0053_ = $signed(\rk__data$527 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q26);
+  assign _0054_ = $signed(\rk__data$530 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i27);
+  assign _0055_ = $signed(\rk__data$530 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q27);
+  assign _0056_ = $signed(\rk__data$533 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i28);
+  assign _0057_ = $signed(\rk__data$533 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q28);
+  assign _0058_ = $signed(\rk__data$536 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i29);
+  assign _0059_ = $signed(\rk__data$536 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q29);
+  assign _0060_ = $signed(\rk__data$539 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i30);
+  assign _0061_ = $signed(\rk__data$539 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q30);
+  assign _0062_ = $signed(\rk__data$542 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_i31);
+  assign _0063_ = $signed(\rk__data$542 ) * (* src = "isdb_fpga/frontend.py:354" *) $signed(snap_q31);
+  assign _0064_ = $signed(rp__data) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_i12);
+  assign _0065_ = $signed(rp__data) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_q12);
+  assign _0066_ = $signed(\rp__data$548 ) * (* src = "isdb_fpga/frontend.py:362" *) $signed(snap_i12);
+  assign _0067_ = $signed(\rp__data$548 ) * (* src = "isdb_fpga/frontend.py:362" *) $signed(snap_q12);
+  assign _0068_ = $signed(\rp__data$551 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_i13);
+  assign _0069_ = $signed(\rp__data$551 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_q13);
+  assign _0070_ = $signed(\rp__data$554 ) * (* src = "isdb_fpga/frontend.py:362" *) $signed(snap_i13);
+  assign _0071_ = $signed(\rp__data$554 ) * (* src = "isdb_fpga/frontend.py:362" *) $signed(snap_q13);
+  assign _0072_ = $signed(\rp__data$557 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_i14);
+  assign _0073_ = $signed(\rp__data$557 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_q14);
+  assign _0074_ = $signed(\rp__data$560 ) * (* src = "isdb_fpga/frontend.py:362" *) $signed(snap_i14);
+  assign _0075_ = $signed(\rp__data$560 ) * (* src = "isdb_fpga/frontend.py:362" *) $signed(snap_q14);
+  assign _0076_ = $signed(\rp__data$563 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_i15);
+  assign _0077_ = $signed(\rp__data$563 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_q15);
+  assign _0078_ = $signed(\rp__data$566 ) * (* src = "isdb_fpga/frontend.py:362" *) $signed(snap_i15);
+  assign _0079_ = $signed(\rp__data$566 ) * (* src = "isdb_fpga/frontend.py:362" *) $signed(snap_q15);
+  assign _0080_ = $signed(\rp__data$569 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_i16);
+  assign _0081_ = $signed(\rp__data$569 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_q16);
+  assign _0082_ = $signed(\rp__data$572 ) * (* src = "isdb_fpga/frontend.py:362" *) $signed(snap_i16);
+  assign _0083_ = $signed(\rp__data$572 ) * (* src = "isdb_fpga/frontend.py:362" *) $signed(snap_q16);
+  assign _0084_ = $signed(\rp__data$575 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_i17);
+  assign _0085_ = $signed(\rp__data$575 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_q17);
+  assign _0086_ = $signed(\rp__data$578 ) * (* src = "isdb_fpga/frontend.py:362" *) $signed(snap_i17);
+  assign _0087_ = $signed(\rp__data$578 ) * (* src = "isdb_fpga/frontend.py:362" *) $signed(snap_q17);
+  assign _0088_ = $signed(\rp__data$581 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_i18);
+  assign _0089_ = $signed(\rp__data$581 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_q18);
+  assign _0090_ = $signed(\rp__data$584 ) * (* src = "isdb_fpga/frontend.py:362" *) $signed(snap_i18);
+  assign _0091_ = $signed(\rp__data$584 ) * (* src = "isdb_fpga/frontend.py:362" *) $signed(snap_q18);
+  assign _0092_ = $signed(\rp__data$587 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_i19);
+  assign _0093_ = $signed(\rp__data$587 ) * (* src = "isdb_fpga/frontend.py:361" *) $signed(snap_q19);
+  assign _0094_ = $signed(\rp__data$590 ) * (* src = "isdb_fpga/frontend.py:362" *) $signed(snap_i19);
+  assign _0095_ = $signed(\rp__data$590 ) * (* src = "isdb_fpga/frontend.py:362" *) $signed(snap_q19);
+  assign _0096_ = $signed(pk0_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk1_0);
+  assign _0097_ = $signed(pk2_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk3_0);
+  assign _0098_ = $signed(pk4_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk5_0);
+  assign _0099_ = $signed(pk6_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk7_0);
+  assign _0100_ = $signed(pk8_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk9_0);
+  assign _0101_ = $signed(pk10_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk11_0);
+  assign _0102_ = $signed(pk12_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk13_0);
+  assign _0103_ = $signed(pk14_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk15_0);
+  assign _0104_ = $signed(pk16_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk17_0);
+  assign _0105_ = $signed(pk18_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk19_0);
+  assign _0106_ = $signed(pk20_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk21_0);
+  assign _0107_ = $signed(pk22_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk23_0);
+  assign _0108_ = $signed(pk24_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk25_0);
+  assign _0109_ = $signed(pk26_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk27_0);
+  assign _0110_ = $signed(pk28_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk29_0);
+  assign _0111_ = $signed(pk30_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk31_0);
+  assign _0112_ = $signed(tk0_l0_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk0_l0_1);
+  assign _0113_ = $signed(tk0_l0_2) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk0_l0_3);
+  assign _0114_ = $signed(tk0_l0_4) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk0_l0_5);
+  assign _0115_ = $signed(tk0_l0_6) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk0_l0_7);
+  assign _0116_ = $signed(tk0_l0_8) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk0_l0_9);
+  assign _0117_ = $signed(tk0_l0_10) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk0_l0_11);
+  assign _0118_ = $signed(tk0_l0_12) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk0_l0_13);
+  assign _0119_ = $signed(tk0_l0_14) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk0_l0_15);
+  assign _0120_ = $signed(tk0_l1_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk0_l1_1);
+  assign _0121_ = $signed(tk0_l1_2) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk0_l1_3);
+  assign _0122_ = $signed(tk0_l1_4) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk0_l1_5);
+  assign _0123_ = $signed(tk0_l1_6) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk0_l1_7);
+  assign _0124_ = $signed(tk0_l2_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk0_l2_1);
+  assign _0125_ = $signed(tk0_l2_2) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk0_l2_3);
+  assign _0126_ = $signed(tk0_l3_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk0_l3_1);
+  assign _0127_ = $signed(pk0_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk1_1);
+  assign _0128_ = $signed(pk2_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk3_1);
+  assign _0129_ = $signed(pk4_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk5_1);
+  assign _0130_ = $signed(pk6_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk7_1);
+  assign _0131_ = $signed(pk8_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk9_1);
+  assign _0132_ = $signed(pk10_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk11_1);
+  assign _0133_ = $signed(pk12_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk13_1);
+  assign _0134_ = $signed(pk14_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk15_1);
+  assign _0135_ = $signed(pk16_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk17_1);
+  assign _0136_ = $signed(pk18_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk19_1);
+  assign _0137_ = $signed(pk20_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk21_1);
+  assign _0138_ = $signed(pk22_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk23_1);
+  assign _0139_ = $signed(pk24_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk25_1);
+  assign _0140_ = $signed(pk26_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk27_1);
+  assign _0141_ = $signed(pk28_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk29_1);
+  assign _0142_ = $signed(pk30_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pk31_1);
+  assign _0143_ = $signed(tk1_l0_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk1_l0_1);
+  assign _0144_ = $signed(tk1_l0_2) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk1_l0_3);
+  assign _0145_ = $signed(tk1_l0_4) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk1_l0_5);
+  assign _0146_ = $signed(tk1_l0_6) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk1_l0_7);
+  assign _0147_ = $signed(tk1_l0_8) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk1_l0_9);
+  assign _0148_ = $signed(tk1_l0_10) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk1_l0_11);
+  assign _0149_ = $signed(tk1_l0_12) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk1_l0_13);
+  assign _0150_ = $signed(tk1_l0_14) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk1_l0_15);
+  assign _0151_ = $signed(tk1_l1_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk1_l1_1);
+  assign _0152_ = $signed(tk1_l1_2) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk1_l1_3);
+  assign _0153_ = $signed(tk1_l1_4) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk1_l1_5);
+  assign _0154_ = $signed(tk1_l1_6) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk1_l1_7);
+  assign _0155_ = $signed(tk1_l2_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk1_l2_1);
+  assign _0156_ = $signed(tk1_l2_2) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk1_l2_3);
+  assign _0157_ = $signed(tk1_l3_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tk1_l3_1);
+  assign _0158_ = $signed(ph12_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(ph13_0);
+  assign _0159_ = $signed(ph14_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(ph15_0);
+  assign _0160_ = $signed(ph16_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(ph17_0);
+  assign _0161_ = $signed(ph18_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(ph19_0);
+  assign _0162_ = $signed(th0_l0_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(th0_l0_1);
+  assign _0163_ = $signed(th0_l0_2) + (* src = "isdb_fpga/frontend.py:378" *) $signed(th0_l0_3);
+  assign _0164_ = $signed(th0_l1_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(th0_l1_1);
+  assign _0165_ = $signed(ph12_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(ph13_1);
+  assign _0166_ = $signed(ph14_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(ph15_1);
+  assign _0167_ = $signed(ph16_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(ph17_1);
+  assign _0168_ = $signed(ph18_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(ph19_1);
+  assign _0169_ = $signed(th1_l0_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(th1_l0_1);
+  assign _0170_ = $signed(th1_l0_2) + (* src = "isdb_fpga/frontend.py:378" *) $signed(th1_l0_3);
+  assign _0171_ = $signed(th1_l1_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(th1_l1_1);
+  assign _0172_ = $signed(pg12_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pg13_0);
+  assign _0173_ = $signed(pg14_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pg15_0);
+  assign _0174_ = $signed(pg16_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pg17_0);
+  assign _0175_ = $signed(pg18_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pg19_0);
+  assign _0176_ = $signed(tg0_l0_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tg0_l0_1);
+  assign _0177_ = $signed(tg0_l0_2) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tg0_l0_3);
+  assign _0178_ = $signed(tg0_l1_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tg0_l1_1);
+  assign _0179_ = $signed(pg12_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pg13_1);
+  assign _0180_ = $signed(pg14_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pg15_1);
+  assign _0181_ = $signed(pg16_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pg17_1);
+  assign _0182_ = $signed(pg18_1) + (* src = "isdb_fpga/frontend.py:378" *) $signed(pg19_1);
+  assign _0183_ = $signed(tg1_l0_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tg1_l0_1);
+  assign _0184_ = $signed(tg1_l0_2) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tg1_l0_3);
+  assign _0185_ = $signed(tg1_l1_0) + (* src = "isdb_fpga/frontend.py:378" *) $signed(tg1_l1_1);
+  assign _0187_ = $signed({ _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44:14] }) > (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h7fff);
+  assign _0188_ = $signed({ _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44:14] }) < (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h8000);
+  assign _0186_ = $signed(dh0_1) + (* src = "isdb_fpga/frontend.py:85" *) $signed(15'h2000);
+  assign _0189_ = _0188_ ? (* src = "isdb_fpga/frontend.py:78" *) 45'h1fffffff8000 : { _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44], _0186_[44:14] };
+  assign _0190_ = _0187_ ? (* src = "isdb_fpga/frontend.py:78" *) 45'h000000007fff : _0189_;
+  assign _0192_ = $signed({ _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44:14] }) > (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h7fff);
+  assign _0194_ = $signed({ _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44:14] }) < (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h8000);
+  assign _0191_ = $signed(dg0_1) + (* src = "isdb_fpga/frontend.py:85" *) $signed(15'h2000);
+  assign _0195_ = _0194_ ? (* src = "isdb_fpga/frontend.py:78" *) 45'h1fffffff8000 : { _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44], _0191_[44:14] };
+  assign _0196_ = _0192_ ? (* src = "isdb_fpga/frontend.py:78" *) 45'h000000007fff : _0195_;
+  assign _0198_ = $signed({ _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44:14] }) > (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h7fff);
+  assign _0199_ = $signed({ _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44:14] }) < (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h8000);
+  assign _0197_ = $signed(tk0_l4_0) + (* src = "isdb_fpga/frontend.py:85" *) $signed(15'h2000);
+  assign _0200_ = _0199_ ? (* src = "isdb_fpga/frontend.py:78" *) 45'h1fffffff8000 : { _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44], _0197_[44:14] };
+  assign _0201_ = _0198_ ? (* src = "isdb_fpga/frontend.py:78" *) 45'h000000007fff : _0200_;
+  assign _0203_ = $signed({ _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44:14] }) > (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h7fff);
+  assign _0204_ = $signed({ _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44:14] }) < (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h8000);
+  assign _0202_ = $signed(dh1_1) + (* src = "isdb_fpga/frontend.py:85" *) $signed(15'h2000);
+  assign _0205_ = _0204_ ? (* src = "isdb_fpga/frontend.py:78" *) 45'h1fffffff8000 : { _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44], _0202_[44:14] };
+  assign _0206_ = _0203_ ? (* src = "isdb_fpga/frontend.py:78" *) 45'h000000007fff : _0205_;
+  assign _0208_ = $signed({ _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44:14] }) > (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h7fff);
+  assign _0209_ = $signed({ _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44:14] }) < (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h8000);
+  assign _0207_ = $signed(dg1_1) + (* src = "isdb_fpga/frontend.py:85" *) $signed(15'h2000);
+  assign _0210_ = _0209_ ? (* src = "isdb_fpga/frontend.py:78" *) 45'h1fffffff8000 : { _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44], _0207_[44:14] };
+  assign _0211_ = _0208_ ? (* src = "isdb_fpga/frontend.py:78" *) 45'h000000007fff : _0210_;
+  assign _0213_ = $signed({ _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44:14] }) > (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h7fff);
+  assign _0214_ = $signed({ _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44:14] }) < (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h8000);
+  assign _0212_ = $signed(tk1_l4_0) + (* src = "isdb_fpga/frontend.py:85" *) $signed(15'h2000);
+  assign _0215_ = _0214_ ? (* src = "isdb_fpga/frontend.py:78" *) 45'h1fffffff8000 : { _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44], _0212_[44:14] };
+  assign _0216_ = _0213_ ? (* src = "isdb_fpga/frontend.py:78" *) 45'h000000007fff : _0215_;
+  assign _0217_ = $signed(y0) * (* src = "isdb_fpga/frontend.py:426" *) $signed({ 1'h0, g13_7 });
+  assign _0218_ = $signed(y1) * (* src = "isdb_fpga/frontend.py:426" *) $signed({ 1'h0, g13_7 });
+  assign _0219_ = $signed(dy0) * (* src = "isdb_fpga/frontend.py:427" *) $signed({ 1'h0, g13_7 });
+  assign _0220_ = $signed(dy1) * (* src = "isdb_fpga/frontend.py:427" *) $signed({ 1'h0, g13_7 });
+  assign _0221_ = $signed(yk0) * (* src = "isdb_fpga/frontend.py:428" *) $signed({ 1'h0, g13_7 });
+  assign _0222_ = $signed(yk1) * (* src = "isdb_fpga/frontend.py:428" *) $signed({ 1'h0, g13_7 });
+  assign _0224_ = $signed({ _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34:10] }) > (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h7fff);
+  assign _0225_ = $signed({ _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34:10] }) < (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h8000);
+  assign _0223_ = $signed(gp0) + (* src = "isdb_fpga/frontend.py:85" *) $signed(11'h200);
+  assign _0226_ = _0225_ ? (* src = "isdb_fpga/frontend.py:78" *) 35'h7ffff8000 : { _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34], _0223_[34:10] };
+  assign _0227_ = _0224_ ? (* src = "isdb_fpga/frontend.py:78" *) 35'h000007fff : _0226_;
+  assign _0229_ = $signed({ _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34:10] }) > (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h7fff);
+  assign _0230_ = $signed({ _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34:10] }) < (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h8000);
+  assign _0228_ = $signed(gp2) + (* src = "isdb_fpga/frontend.py:85" *) $signed(11'h200);
+  assign _0231_ = _0230_ ? (* src = "isdb_fpga/frontend.py:78" *) 35'h7ffff8000 : { _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34], _0228_[34:10] };
+  assign _0232_ = _0229_ ? (* src = "isdb_fpga/frontend.py:78" *) 35'h000007fff : _0231_;
+  assign _0234_ = $signed({ _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34:10] }) > (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h7fff);
+  assign _0235_ = $signed({ _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34:10] }) < (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h8000);
+  assign _0233_ = $signed(gp4) + (* src = "isdb_fpga/frontend.py:85" *) $signed(11'h200);
+  assign _0236_ = _0235_ ? (* src = "isdb_fpga/frontend.py:78" *) 35'h7ffff8000 : { _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34], _0233_[34:10] };
+  assign _0237_ = _0234_ ? (* src = "isdb_fpga/frontend.py:78" *) 35'h000007fff : _0236_;
+  assign _0239_ = $signed({ _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34:10] }) > (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h7fff);
+  assign _0240_ = $signed({ _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34:10] }) < (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h8000);
+  assign _0238_ = $signed(gp1) + (* src = "isdb_fpga/frontend.py:85" *) $signed(11'h200);
+  assign _0241_ = _0240_ ? (* src = "isdb_fpga/frontend.py:78" *) 35'h7ffff8000 : { _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34], _0238_[34:10] };
+  assign _0242_ = _0239_ ? (* src = "isdb_fpga/frontend.py:78" *) 35'h000007fff : _0241_;
+  assign _0244_ = $signed({ _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34:10] }) > (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h7fff);
+  assign _0245_ = $signed({ _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34:10] }) < (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h8000);
+  assign _0243_ = $signed(gp3) + (* src = "isdb_fpga/frontend.py:85" *) $signed(11'h200);
+  assign _0247_ = _0245_ ? (* src = "isdb_fpga/frontend.py:78" *) 35'h7ffff8000 : { _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34], _0243_[34:10] };
+  assign _0248_ = _0244_ ? (* src = "isdb_fpga/frontend.py:78" *) 35'h000007fff : _0247_;
+  assign _0250_ = $signed({ _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34:10] }) > (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h7fff);
+  assign _0251_ = $signed({ _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34:10] }) < (* src = "isdb_fpga/frontend.py:78" *) $signed(16'h8000);
+  assign _0249_ = $signed(gp5) + (* src = "isdb_fpga/frontend.py:85" *) $signed(11'h200);
+  assign _0252_ = _0251_ ? (* src = "isdb_fpga/frontend.py:78" *) 35'h7ffff8000 : { _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34], _0249_[34:10] };
+  assign _0253_ = _0250_ ? (* src = "isdb_fpga/frontend.py:78" *) 35'h000007fff : _0252_;
+  assign _0254_ = $signed(z0) * (* src = "isdb_fpga/frontend.py:448" *) $signed(dz0);
+  assign _0255_ = $signed(zk0) * (* src = "isdb_fpga/frontend.py:449" *) $signed(zk0);
+  assign _0256_ = $signed(z1) * (* src = "isdb_fpga/frontend.py:448" *) $signed(dz1);
+  assign _0257_ = $signed(zk1) * (* src = "isdb_fpga/frontend.py:449" *) $signed(zk1);
+  assign _0258_ = $signed({ ted[32], ted[32], ted[32], ted[32], ted[32], ted[32], ted[32], ted[32], ted[32:8] }) > (* src = "isdb_fpga/frontend.py:78" *) $signed(24'h7fffff);
+  assign _0259_ = $signed({ ted[32], ted[32], ted[32], ted[32], ted[32], ted[32], ted[32], ted[32], ted[32:8] }) < (* src = "isdb_fpga/frontend.py:78" *) $signed(24'h800001);
+  assign _0260_ = _0259_ ? (* src = "isdb_fpga/frontend.py:78" *) 33'h1ff800001 : { ted[32], ted[32], ted[32], ted[32], ted[32], ted[32], ted[32], ted[32], ted[32:8] };
+  assign _0261_ = _0258_ ? (* src = "isdb_fpga/frontend.py:78" *) 33'h0007fffff : _0260_;
+  assign _0262_ = $signed(16'h4000) - (* src = "isdb_fpga/frontend.py:457" *) $signed({ powv[20], powv[20], powv[20], powv[20], powv[20], powv[20], powv[20], powv[20], powv[20], powv[20], powv[20], powv[20], powv[20:0] });
+  assign _0263_ = $signed(15'h2699) * (* src = "isdb_fpga/frontend.py:462" *) $signed(s_e);
+  assign _0264_ = $signed(15'h2a29) * (* src = "isdb_fpga/frontend.py:462" *) $signed(s_e);
+  assign _0265_ = $signed({ kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39], kpe[39:16] }) + (* src = "isdb_fpga/frontend.py:92" *) $signed(2'h1);
+  assign _0266_ = $signed({ kie[39], kie[39], kie[39], kie[39], kie[39], kie[39], kie[39], kie[39], kie[39], kie[39], kie[39], kie[39], kie[39:12] }) + (* src = "isdb_fpga/frontend.py:92" *) $signed(2'h1);
+  assign _0267_ = $signed(cvsum) > (* src = "isdb_fpga/frontend.py:78" *) $signed(40'h038c540000);
+  assign _0268_ = $signed(cvsum) < (* src = "isdb_fpga/frontend.py:78" *) $signed(41'h1fc73ac0000);
+  assign _0269_ = _0268_ ? (* src = "isdb_fpga/frontend.py:78" *) 41'h1fc73ac0000 : cvsum;
+  assign _0270_ = _0267_ ? (* src = "isdb_fpga/frontend.py:78" *) 41'h0038c540000 : _0269_;
+  assign _0271_ = $signed(cgsum) > (* src = "isdb_fpga/frontend.py:78" *) $signed(25'h0ffffff);
+  assign _0272_ = $signed(cgsum) < (* src = "isdb_fpga/frontend.py:78" *) $signed(1'h0);
+  assign _0273_ = _0272_ ? (* src = "isdb_fpga/frontend.py:78" *) 34'h000000000 : cgsum;
+  assign _0274_ = _0271_ ? (* src = "isdb_fpga/frontend.py:78" *) 34'h000ffffff : _0273_;
+  assign _0275_ = $signed(26'h162d0fd) + (* src = "isdb_fpga/frontend.py:480" *) $signed(kpe2);
+  assign _0276_ = $signed(calc_pbase) + (* src = "isdb_fpga/frontend.py:483" *) $signed({ calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39], calc_v[39:16] });
+  assign _0277_ = q_wp__addr + (* src = "isdb_fpga/frontend.py:490" *) 1'h1;
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li3 <= 14'h0000;
     else if (d0) li3 <= li2;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq3 <= 14'h0000;
     else if (d0) lq3 <= lq2;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i22 <= 14'h0000;
     else snap_i22 <= li22;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i21 <= 14'h0000;
     else snap_i21 <= li21;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i20 <= 14'h0000;
     else snap_i20 <= li20;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i19 <= 14'h0000;
     else snap_i19 <= li19;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i23 <= 14'h0000;
     else snap_i23 <= li23;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq13 <= 14'h0000;
     else if (d0) lq13 <= lq12;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li13 <= 14'h0000;
     else if (d0) li13 <= li12;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq14 <= 14'h0000;
     else if (d0) lq14 <= lq13;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li14 <= 14'h0000;
     else if (d0) li14 <= li13;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq15 <= 14'h0000;
     else if (d0) lq15 <= lq14;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li15 <= 14'h0000;
     else if (d0) li15 <= li14;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq16 <= 14'h0000;
     else if (d0) lq16 <= lq15;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li16 <= 14'h0000;
     else if (d0) li16 <= li15;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq17 <= 14'h0000;
     else if (d0) lq17 <= lq16;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li17 <= 14'h0000;
     else if (d0) li17 <= li16;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq18 <= 14'h0000;
     else if (d0) lq18 <= lq17;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li18 <= 14'h0000;
     else if (d0) li18 <= li17;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq19 <= 14'h0000;
     else if (d0) lq19 <= lq18;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li19 <= 14'h0000;
     else if (d0) li19 <= li18;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq20 <= 14'h0000;
     else if (d0) lq20 <= lq19;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li20 <= 14'h0000;
     else if (d0) li20 <= li19;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq21 <= 14'h0000;
     else if (d0) lq21 <= lq20;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li21 <= 14'h0000;
     else if (d0) li21 <= li20;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq22 <= 14'h0000;
     else if (d0) lq22 <= lq21;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li22 <= 14'h0000;
     else if (d0) li22 <= li21;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq23 <= 14'h0000;
     else if (d0) lq23 <= lq22;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li23 <= 14'h0000;
     else if (d0) li23 <= li22;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq24 <= 14'h0000;
     else if (d0) lq24 <= lq23;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li24 <= 14'h0000;
     else if (d0) li24 <= li23;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq25 <= 14'h0000;
     else if (d0) lq25 <= lq24;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li25 <= 14'h0000;
     else if (d0) li25 <= li24;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq26 <= 14'h0000;
     else if (d0) lq26 <= lq25;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li26 <= 14'h0000;
     else if (d0) li26 <= li25;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq27 <= 14'h0000;
     else if (d0) lq27 <= lq26;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li27 <= 14'h0000;
     else if (d0) li27 <= li26;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq28 <= 14'h0000;
     else if (d0) lq28 <= lq27;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li28 <= 14'h0000;
     else if (d0) li28 <= li27;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq29 <= 14'h0000;
     else if (d0) lq29 <= lq28;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li29 <= 14'h0000;
     else if (d0) li29 <= li28;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq30 <= 14'h0000;
     else if (d0) lq30 <= lq29;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li30 <= 14'h0000;
     else if (d0) li30 <= li29;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq31 <= 14'h0000;
     else if (d0) lq31 <= lq30;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li31 <= 14'h0000;
     else if (d0) li31 <= li30;
-  (* src = "isdb_fpga/frontend.py:295" *)
+  (* src = "isdb_fpga/frontend.py:296" *)
   always @(posedge clk)
     if (_0304_) v_d1 <= 1'h0;
     else v_d1 <= due;
-  (* src = "isdb_fpga/frontend.py:238" *)
+  (* src = "isdb_fpga/frontend.py:239" *)
   always @(posedge clk)
     if (_0305_) mp3 <= 32'd0;
     else mp3 <= _0286_;
-  (* src = "isdb_fpga/frontend.py:238" *)
+  (* src = "isdb_fpga/frontend.py:239" *)
   always @(posedge clk)
     if (_0305_) mp2 <= 32'd0;
     else mp2 <= _0285_;
-  (* src = "isdb_fpga/frontend.py:238" *)
+  (* src = "isdb_fpga/frontend.py:239" *)
   always @(posedge clk)
     if (_0305_) mp1 <= 32'd0;
     else mp1 <= _0284_;
-  (* src = "isdb_fpga/frontend.py:238" *)
+  (* src = "isdb_fpga/frontend.py:239" *)
   always @(posedge clk)
     if (_0305_) mp0 <= 32'd0;
     else mp0 <= _0283_;
-  (* src = "isdb_fpga/frontend.py:239" *)
+  (* src = "isdb_fpga/frontend.py:240" *)
   always @(posedge clk)
     if (_0304_) d0 <= 1'h0;
     else d0 <= v1;
-  (* src = "isdb_fpga/frontend.py:233" *)
+  (* src = "isdb_fpga/frontend.py:234" *)
   always @(posedge clk)
     if (_0305_) x1_1 <= 16'h0000;
-    else if (i_valid) x1_1 <= \port$18668$0 [31:16];
-  (* src = "isdb_fpga/frontend.py:233" *)
+    else if (i_valid) x1_1 <= \port$18724$0 [31:16];
+  (* src = "isdb_fpga/frontend.py:234" *)
   always @(posedge clk)
     if (_0305_) x1_0 <= 16'h0000;
-    else if (i_valid) x1_0 <= \port$18668$0 [15:0];
-  (* src = "isdb_fpga/frontend.py:234" *)
+    else if (i_valid) x1_0 <= \port$18724$0 [15:0];
+  (* src = "isdb_fpga/frontend.py:235" *)
   always @(posedge clk)
     if (_0304_) v1 <= 1'h0;
     else v1 <= i_valid;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i18 <= 14'h0000;
     else snap_i18 <= li18;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i17 <= 14'h0000;
     else snap_i17 <= li17;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i8 <= 14'h0000;
     else snap_i8 <= li8;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li6 <= 14'h0000;
     else if (d0) li6 <= li5;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i9 <= 14'h0000;
     else snap_i9 <= li9;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq5 <= 14'h0000;
     else if (d0) lq5 <= lq4;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li0 <= 14'h0000;
     else if (d0) li0 <= _0288_[28:15];
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i10 <= 14'h0000;
     else snap_i10 <= li10;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li5 <= 14'h0000;
     else if (d0) li5 <= li4;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq0 <= 14'h0000;
     else if (d0) lq0 <= _0290_[28:15];
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li2 <= 14'h0000;
     else if (d0) li2 <= li1;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i11 <= 14'h0000;
     else snap_i11 <= li11;
-  (* src = "isdb_fpga/frontend.py:253" *)
+  (* src = "isdb_fpga/frontend.py:254" *)
   always @(posedge clk)
     if (_0304_) t_acc <= 32'd0;
     else if (d0) t_acc <= _0327_;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq2 <= 14'h0000;
     else if (d0) lq2 <= lq1;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) s_zk1 <= 16'h0000;
     else s_zk1 <= szk1_0;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) szk1_0 <= 16'h0000;
     else szk1_0 <= zk1;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i12 <= 14'h0000;
     else snap_i12 <= li12;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq4 <= 14'h0000;
     else if (d0) lq4 <= lq3;
   reg [17:0] _0701_ = 18'h00000;
-  (* src = "isdb_fpga/frontend.py:255" *)
+  (* src = "isdb_fpga/frontend.py:256" *)
   always @(posedge clk)
     if (_0304_) _0701_ <= 18'h00000;
     else if (_0300_) _0701_ <= { period_eff[31:25], period_eff[23], period_eff[20:18], period_eff[16], period_eff[13], period_eff[11:8], period_eff[1] };
   assign { period[31:25], period[23], period[20:18], period[16], period[13], period[11:8], period[1] } = _0701_;
   reg [13:0] _0702_ = 14'h0000;
-  (* src = "isdb_fpga/frontend.py:255" *)
+  (* src = "isdb_fpga/frontend.py:256" *)
   always @(posedge clk)
     if (_0305_) _0702_ <= 14'h0000;
     else if (_0301_) _0702_ <= { _0326_[24], _0326_[22:21], _0326_[17], _0326_[15:14], _0326_[12], _0326_[7:2], _0326_[0] };
   assign { period[24], period[22:21], period[17], period[15:14], period[12], period[7:2], period[0] } = _0702_;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i13 <= 14'h0000;
     else snap_i13 <= li13;
   reg [14:0] _0704_ = 15'h0000;
-  (* src = "isdb_fpga/frontend.py:256" *)
+  (* src = "isdb_fpga/frontend.py:257" *)
   always @(posedge clk)
     if (_0304_) _0704_ <= 15'h0000;
     else if (_0300_) _0704_ <= { gain_eff[23:19], gain_eff[17:8] };
   assign { gain_acc[23:19], gain_acc[17:8] } = _0704_;
   reg [7:0] _0705_ = 8'h00;
-  (* src = "isdb_fpga/frontend.py:256" *)
+  (* src = "isdb_fpga/frontend.py:257" *)
   always @(posedge clk)
     if (_0304_) _0705_ <= 8'h00;
     else if (_0302_) _0705_ <= q_rp__data[39:32];
   assign gain_acc[7:0] = _0705_;
   reg \gain_acc_reg[18]  = 1'h0;
-  (* src = "isdb_fpga/frontend.py:256" *)
+  (* src = "isdb_fpga/frontend.py:257" *)
   always @(posedge clk)
     if (_0305_) \gain_acc_reg[18]  <= 1'h0;
     else if (_0301_) \gain_acc_reg[18]  <= _0323_[18];
   assign gain_acc[18] = \gain_acc_reg[18] ;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) s_zk0 <= 16'h0000;
     else s_zk0 <= szk0_0;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) szk0_0 <= 16'h0000;
     else szk0_0 <= zk0;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i14 <= 14'h0000;
     else snap_i14 <= li14;
-  (* src = "isdb_fpga/frontend.py:267" *)
+  (* src = "isdb_fpga/frontend.py:268" *)
   always @(posedge clk)
     if (_0304_) q_rp__addr <= 6'h00;
     else if (_0302_) q_rp__addr <= _0293_[5:0];
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li12 <= 14'h0000;
     else if (d0) li12 <= li11;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i15 <= 14'h0000;
     else snap_i15 <= li15;
-  (* src = "isdb_fpga/frontend.py:257" *)
+  (* src = "isdb_fpga/frontend.py:258" *)
   always @(posedge clk)
     if (_0304_) nsym <= 5'h00;
     else if (_0303_) nsym <= _0294_[4:0];
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i16 <= 14'h0000;
     else snap_i16 <= li16;
-  (* src = "isdb_fpga/frontend.py:292" *)
+  (* src = "isdb_fpga/frontend.py:293" *)
   always @(posedge clk)
     if (_0305_) rk__addr <= 6'h00;
     else rk__addr <= t_acc[23:18];
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq12 <= 14'h0000;
     else if (d0) lq12 <= lq11;
-  (* src = "isdb_fpga/frontend.py:267" *)
+  (* src = "isdb_fpga/frontend.py:268" *)
   always @(posedge clk)
     if (_0304_) q_wp__addr <= 6'h00;
     else if (q_wp__en) q_wp__addr <= _0277_[5:0];
-  (* src = "isdb_fpga/frontend.py:276" *)
+  (* src = "isdb_fpga/frontend.py:277" *)
   always @(posedge clk)
     if (_0305_) calc_g2 <= 24'h000000;
     else if (\$signal$776 ) calc_g2 <= calc_g;
-  (* src = "isdb_fpga/frontend.py:275" *)
+  (* src = "isdb_fpga/frontend.py:276" *)
   always @(posedge clk)
     if (_0305_) calc_psum <= 42'h00000000000;
     else if (\$signal$776 ) calc_psum <= _0276_[41:0];
-  (* src = "isdb_fpga/frontend.py:274" *)
+  (* src = "isdb_fpga/frontend.py:275" *)
   always @(posedge clk)
     if (_0305_) calc_pbase <= 42'h00000000000;
     else if (valid_d15) calc_pbase <= { _0275_[40], _0275_ };
   reg [22:0] _0721_ = 23'h000000;
-  (* src = "isdb_fpga/frontend.py:272" *)
+  (* src = "isdb_fpga/frontend.py:273" *)
   always @(posedge clk)
     if (_0304_) _0721_ <= 23'h000000;
     else if (valid_d15) _0721_ <= { _0274_[23:19], _0274_[17:0] };
   assign { calc_g[23:19], calc_g[17:0] } = _0721_;
   reg \calc_g_reg[18]  = 1'h0;
-  (* src = "isdb_fpga/frontend.py:272" *)
+  (* src = "isdb_fpga/frontend.py:273" *)
   always @(posedge clk)
     if (_0305_) \calc_g_reg[18]  <= 1'h0;
     else if (_0299_) \calc_g_reg[18]  <= _0320_[18];
   assign calc_g[18] = \calc_g_reg[18] ;
-  (* src = "isdb_fpga/frontend.py:271" *)
+  (* src = "isdb_fpga/frontend.py:272" *)
   always @(posedge clk)
     if (_0304_) calc_v <= 40'h0000000000;
     else if (valid_d15) calc_v <= _0270_[39:0];
-  (* src = "isdb_fpga/frontend.py:273" *)
+  (* src = "isdb_fpga/frontend.py:274" *)
   always @(posedge clk)
     if (_0304_) q_wp__en <= 1'h0;
     else q_wp__en <= \$signal$776 ;
-  (* src = "isdb_fpga/frontend.py:273" *)
+  (* src = "isdb_fpga/frontend.py:274" *)
   always @(posedge clk)
     if (_0304_) \$signal$776  <= 1'h0;
     else \$signal$776  <= valid_d15;
-  (* src = "isdb_fpga/frontend.py:464" *)
+  (* src = "isdb_fpga/frontend.py:465" *)
   always @(posedge clk)
     if (_0305_) ags2 <= 33'h000000000;
     else ags2 <= ags;
-  (* src = "isdb_fpga/frontend.py:293" *)
+  (* src = "isdb_fpga/frontend.py:294" *)
   always @(posedge clk)
     if (_0305_) c_gain <= 16'h0000;
     else c_gain <= gain_eff[23:8];
-  (* src = "isdb_fpga/frontend.py:463" *)
+  (* src = "isdb_fpga/frontend.py:464" *)
   always @(posedge clk)
     if (_0305_) kie2 <= 40'h0000000000;
     else kie2 <= _0266_[40:1];
-  (* src = "isdb_fpga/frontend.py:462" *)
+  (* src = "isdb_fpga/frontend.py:463" *)
   always @(posedge clk)
     if (_0305_) kpe2 <= 40'h0000000000;
     else kpe2 <= _0265_[40:1];
-  (* src = "isdb_fpga/frontend.py:460" *)
+  (* src = "isdb_fpga/frontend.py:461" *)
   always @(posedge clk)
     if (_0305_) ags <= 33'h000000000;
     else ags <= { s_err[32], s_err[32], s_err[32], s_err[32], s_err[32:4] };
-  (* src = "isdb_fpga/frontend.py:459" *)
+  (* src = "isdb_fpga/frontend.py:460" *)
   always @(posedge clk)
     if (_0305_) kie <= 40'h0000000000;
     else kie <= _0264_;
-  (* src = "isdb_fpga/frontend.py:458" *)
+  (* src = "isdb_fpga/frontend.py:459" *)
   always @(posedge clk)
     if (_0305_) kpe <= 40'h0000000000;
     else kpe <= _0263_;
-  (* src = "isdb_fpga/frontend.py:452" *)
+  (* src = "isdb_fpga/frontend.py:453" *)
   always @(posedge clk)
     if (_0305_) s_err <= 33'h000000000;
     else s_err <= _0262_[32:0];
-  (* src = "isdb_fpga/frontend.py:451" *)
+  (* src = "isdb_fpga/frontend.py:452" *)
   always @(posedge clk)
     if (_0305_) s_e[22:0] <= 23'h000000;
     else s_e[22:0] <= _0261_[22:0];
-  (* src = "isdb_fpga/frontend.py:451" *)
+  (* src = "isdb_fpga/frontend.py:452" *)
   always @(posedge clk)
     if (_0306_) s_e[23] <= 1'h0;
     else s_e[23] <= _0260_[23];
-  (* src = "isdb_fpga/frontend.py:443" *)
+  (* src = "isdb_fpga/frontend.py:444" *)
   always @(posedge clk)
     if (_0305_) pw1 <= 32'd0;
     else pw1 <= _0257_;
-  (* src = "isdb_fpga/frontend.py:442" *)
+  (* src = "isdb_fpga/frontend.py:443" *)
   always @(posedge clk)
     if (_0305_) tp1 <= 32'd0;
     else tp1 <= _0256_;
-  (* src = "isdb_fpga/frontend.py:443" *)
+  (* src = "isdb_fpga/frontend.py:444" *)
   always @(posedge clk)
     if (_0305_) pw0 <= 32'd0;
     else pw0 <= _0255_;
-  (* src = "isdb_fpga/frontend.py:442" *)
+  (* src = "isdb_fpga/frontend.py:443" *)
   always @(posedge clk)
     if (_0305_) tp0 <= 32'd0;
     else tp0 <= _0254_;
-  (* src = "isdb_fpga/frontend.py:432" *)
+  (* src = "isdb_fpga/frontend.py:433" *)
   always @(posedge clk)
     if (_0305_) zk1[14:0] <= 15'h0000;
     else zk1[14:0] <= _0253_[14:0];
-  (* src = "isdb_fpga/frontend.py:432" *)
+  (* src = "isdb_fpga/frontend.py:433" *)
   always @(posedge clk)
     if (_0307_) zk1[15] <= 1'h0;
     else zk1[15] <= _0252_[15];
-  (* src = "isdb_fpga/frontend.py:431" *)
+  (* src = "isdb_fpga/frontend.py:432" *)
   always @(posedge clk)
     if (_0305_) dz1[14:0] <= 15'h0000;
     else dz1[14:0] <= _0248_[14:0];
-  (* src = "isdb_fpga/frontend.py:431" *)
+  (* src = "isdb_fpga/frontend.py:432" *)
   always @(posedge clk)
     if (_0308_) dz1[15] <= 1'h0;
     else dz1[15] <= _0247_[15];
-  (* src = "isdb_fpga/frontend.py:430" *)
+  (* src = "isdb_fpga/frontend.py:431" *)
   always @(posedge clk)
     if (_0305_) z1[14:0] <= 15'h0000;
     else z1[14:0] <= _0242_[14:0];
-  (* src = "isdb_fpga/frontend.py:430" *)
+  (* src = "isdb_fpga/frontend.py:431" *)
   always @(posedge clk)
     if (_0309_) z1[15] <= 1'h0;
     else z1[15] <= _0241_[15];
-  (* src = "isdb_fpga/frontend.py:432" *)
+  (* src = "isdb_fpga/frontend.py:433" *)
   always @(posedge clk)
     if (_0305_) zk0[14:0] <= 15'h0000;
     else zk0[14:0] <= _0237_[14:0];
-  (* src = "isdb_fpga/frontend.py:432" *)
+  (* src = "isdb_fpga/frontend.py:433" *)
   always @(posedge clk)
     if (_0310_) zk0[15] <= 1'h0;
     else zk0[15] <= _0236_[15];
-  (* src = "isdb_fpga/frontend.py:431" *)
+  (* src = "isdb_fpga/frontend.py:432" *)
   always @(posedge clk)
     if (_0305_) dz0[14:0] <= 15'h0000;
     else dz0[14:0] <= _0232_[14:0];
-  (* src = "isdb_fpga/frontend.py:431" *)
+  (* src = "isdb_fpga/frontend.py:432" *)
   always @(posedge clk)
     if (_0311_) dz0[15] <= 1'h0;
     else dz0[15] <= _0231_[15];
-  (* src = "isdb_fpga/frontend.py:430" *)
+  (* src = "isdb_fpga/frontend.py:431" *)
   always @(posedge clk)
     if (_0305_) z0[14:0] <= 15'h0000;
     else z0[14:0] <= _0227_[14:0];
-  (* src = "isdb_fpga/frontend.py:430" *)
+  (* src = "isdb_fpga/frontend.py:431" *)
   always @(posedge clk)
     if (_0312_) z0[15] <= 1'h0;
     else z0[15] <= _0226_[15];
-  (* src = "isdb_fpga/frontend.py:422" *)
+  (* src = "isdb_fpga/frontend.py:423" *)
   always @(posedge clk)
     if (_0305_) gp5 <= 34'h000000000;
     else gp5 <= { _0222_[32], _0222_ };
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li10 <= 14'h0000;
     else if (d0) li10 <= li9;
-  (* src = "isdb_fpga/frontend.py:422" *)
+  (* src = "isdb_fpga/frontend.py:423" *)
   always @(posedge clk)
     if (_0305_) gp4 <= 34'h000000000;
     else gp4 <= { _0221_[32], _0221_ };
-  (* src = "isdb_fpga/frontend.py:422" *)
+  (* src = "isdb_fpga/frontend.py:423" *)
   always @(posedge clk)
     if (_0305_) gp3 <= 34'h000000000;
     else gp3 <= { _0220_[32], _0220_ };
-  (* src = "isdb_fpga/frontend.py:422" *)
+  (* src = "isdb_fpga/frontend.py:423" *)
   always @(posedge clk)
     if (_0305_) gp2 <= 34'h000000000;
     else gp2 <= { _0219_[32], _0219_ };
-  (* src = "isdb_fpga/frontend.py:422" *)
+  (* src = "isdb_fpga/frontend.py:423" *)
   always @(posedge clk)
     if (_0305_) gp1 <= 34'h000000000;
     else gp1 <= { _0218_[32], _0218_ };
-  (* src = "isdb_fpga/frontend.py:422" *)
+  (* src = "isdb_fpga/frontend.py:423" *)
   always @(posedge clk)
     if (_0305_) gp0 <= 34'h000000000;
     else gp0 <= { _0217_[32], _0217_ };
-  (* src = "isdb_fpga/frontend.py:418" *)
+  (* src = "isdb_fpga/frontend.py:419" *)
   always @(posedge clk)
     if (_0305_) yk1[14:0] <= 15'h0000;
     else yk1[14:0] <= _0216_[14:0];
-  (* src = "isdb_fpga/frontend.py:418" *)
+  (* src = "isdb_fpga/frontend.py:419" *)
   always @(posedge clk)
     if (_0313_) yk1[15] <= 1'h0;
     else yk1[15] <= _0215_[15];
-  (* src = "isdb_fpga/frontend.py:417" *)
+  (* src = "isdb_fpga/frontend.py:418" *)
   always @(posedge clk)
     if (_0305_) dy1[14:0] <= 15'h0000;
     else dy1[14:0] <= _0211_[14:0];
-  (* src = "isdb_fpga/frontend.py:417" *)
+  (* src = "isdb_fpga/frontend.py:418" *)
   always @(posedge clk)
     if (_0314_) dy1[15] <= 1'h0;
     else dy1[15] <= _0210_[15];
-  (* src = "isdb_fpga/frontend.py:416" *)
+  (* src = "isdb_fpga/frontend.py:417" *)
   always @(posedge clk)
     if (_0305_) y1[14:0] <= 15'h0000;
     else y1[14:0] <= _0206_[14:0];
-  (* src = "isdb_fpga/frontend.py:416" *)
+  (* src = "isdb_fpga/frontend.py:417" *)
   always @(posedge clk)
     if (_0315_) y1[15] <= 1'h0;
     else y1[15] <= _0205_[15];
-  (* src = "isdb_fpga/frontend.py:418" *)
+  (* src = "isdb_fpga/frontend.py:419" *)
   always @(posedge clk)
     if (_0305_) yk0[14:0] <= 15'h0000;
     else yk0[14:0] <= _0201_[14:0];
-  (* src = "isdb_fpga/frontend.py:418" *)
+  (* src = "isdb_fpga/frontend.py:419" *)
   always @(posedge clk)
     if (_0316_) yk0[15] <= 1'h0;
     else yk0[15] <= _0200_[15];
-  (* src = "isdb_fpga/frontend.py:417" *)
+  (* src = "isdb_fpga/frontend.py:418" *)
   always @(posedge clk)
     if (_0305_) dy0[14:0] <= 15'h0000;
     else dy0[14:0] <= _0196_[14:0];
-  (* src = "isdb_fpga/frontend.py:417" *)
+  (* src = "isdb_fpga/frontend.py:418" *)
   always @(posedge clk)
     if (_0317_) dy0[15] <= 1'h0;
     else dy0[15] <= _0195_[15];
-  (* src = "isdb_fpga/frontend.py:416" *)
+  (* src = "isdb_fpga/frontend.py:417" *)
   always @(posedge clk)
     if (_0305_) y0[14:0] <= 15'h0000;
     else y0[14:0] <= _0190_[14:0];
-  (* src = "isdb_fpga/frontend.py:416" *)
+  (* src = "isdb_fpga/frontend.py:417" *)
   always @(posedge clk)
     if (_0318_) y0[15] <= 1'h0;
     else y0[15] <= _0189_[15];
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i0 <= 14'h0000;
     else snap_i0 <= li0;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq11 <= 14'h0000;
     else if (d0) lq11 <= lq10;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i1 <= 14'h0000;
     else snap_i1 <= li1;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq9 <= 14'h0000;
     else if (d0) lq9 <= lq8;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li1 <= 14'h0000;
     else if (d0) li1 <= li0;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) g13_7 <= 16'h0000;
     else g13_7 <= g13_6;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) g13_6 <= 16'h0000;
     else g13_6 <= g13_5;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) g13_5 <= 16'h0000;
     else g13_5 <= g13_4;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) g13_4 <= 16'h0000;
     else g13_4 <= g13_3;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) g13_3 <= 16'h0000;
     else g13_3 <= g13_2;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) g13_2 <= 16'h0000;
     else g13_2 <= g13_1;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) g13_1 <= 16'h0000;
     else g13_1 <= g13_0;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) g13_0 <= 16'h0000;
     else g13_0 <= c_gain;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i2 <= 14'h0000;
     else snap_i2 <= li2;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li9 <= 14'h0000;
     else if (d0) li9 <= li8;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i3 <= 14'h0000;
     else snap_i3 <= li3;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li7 <= 14'h0000;
     else if (d0) li7 <= li6;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li11 <= 14'h0000;
     else if (d0) li11 <= li10;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq10 <= 14'h0000;
     else if (d0) lq10 <= lq9;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li8 <= 14'h0000;
     else if (d0) li8 <= li7;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq7 <= 14'h0000;
     else if (d0) lq7 <= lq6;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq6 <= 14'h0000;
     else if (d0) lq6 <= lq5;
-  (* src = "isdb_fpga/frontend.py:251" *)
+  (* src = "isdb_fpga/frontend.py:252" *)
   always @(posedge clk)
     if (_0304_) li4 <= 14'h0000;
     else if (d0) li4 <= li3;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   always @(posedge clk)
     if (_0304_) valid_d15 <= 1'h0;
     else valid_d15 <= valid_d14;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   always @(posedge clk)
     if (_0304_) valid_d14 <= 1'h0;
     else valid_d14 <= s_valid;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   always @(posedge clk)
     if (_0304_) s_valid <= 1'h0;
     else s_valid <= valid_d12;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   always @(posedge clk)
     if (_0304_) valid_d12 <= 1'h0;
     else valid_d12 <= valid_d11;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   always @(posedge clk)
     if (_0304_) valid_d11 <= 1'h0;
     else valid_d11 <= valid_d10;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   always @(posedge clk)
     if (_0304_) valid_d10 <= 1'h0;
     else valid_d10 <= valid_d9;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   always @(posedge clk)
     if (_0304_) valid_d9 <= 1'h0;
     else valid_d9 <= valid_d8;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   always @(posedge clk)
     if (_0304_) valid_d8 <= 1'h0;
     else valid_d8 <= valid_d7;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i4 <= 14'h0000;
     else snap_i4 <= li4;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   always @(posedge clk)
     if (_0304_) valid_d7 <= 1'h0;
     else valid_d7 <= valid_d6;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   always @(posedge clk)
     if (_0304_) valid_d6 <= 1'h0;
     else valid_d6 <= valid_d5;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   always @(posedge clk)
     if (_0304_) valid_d5 <= 1'h0;
     else valid_d5 <= valid_d4;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   always @(posedge clk)
     if (_0304_) valid_d4 <= 1'h0;
     else valid_d4 <= valid_d3;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   always @(posedge clk)
     if (_0304_) valid_d3 <= 1'h0;
     else valid_d3 <= valid_d2;
-  (* src = "isdb_fpga/frontend.py:399" *)
+  (* src = "isdb_fpga/frontend.py:400" *)
   always @(posedge clk)
     if (_0304_) valid_d2 <= 1'h0;
     else valid_d2 <= v_d1;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) dg1_1 <= 44'h00000000000;
     else dg1_1 <= dg1_0;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) dg1_0 <= 44'h00000000000;
     else dg1_0 <= tg1_l2_0;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tg1_l2_0 <= 44'h00000000000;
     else tg1_l2_0 <= _0185_[43:0];
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i5 <= 14'h0000;
     else snap_i5 <= li5;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tg1_l1_1 <= 44'h00000000000;
     else tg1_l1_1 <= _0184_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tg1_l1_0 <= 44'h00000000000;
     else tg1_l1_0 <= _0183_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tg1_l0_3 <= 44'h00000000000;
     else tg1_l0_3 <= { _0182_[32], _0182_[32], _0182_[32], _0182_[32], _0182_[32], _0182_[32], _0182_[32], _0182_[32], _0182_[32], _0182_[32], _0182_[32], _0182_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tg1_l0_2 <= 44'h00000000000;
     else tg1_l0_2 <= { _0181_[32], _0181_[32], _0181_[32], _0181_[32], _0181_[32], _0181_[32], _0181_[32], _0181_[32], _0181_[32], _0181_[32], _0181_[32], _0181_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tg1_l0_1 <= 44'h00000000000;
     else tg1_l0_1 <= { _0180_[32], _0180_[32], _0180_[32], _0180_[32], _0180_[32], _0180_[32], _0180_[32], _0180_[32], _0180_[32], _0180_[32], _0180_[32], _0180_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tg1_l0_0 <= 44'h00000000000;
     else tg1_l0_0 <= { _0179_[32], _0179_[32], _0179_[32], _0179_[32], _0179_[32], _0179_[32], _0179_[32], _0179_[32], _0179_[32], _0179_[32], _0179_[32], _0179_ };
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) dg0_1 <= 44'h00000000000;
     else dg0_1 <= dg0_0;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) dg0_0 <= 44'h00000000000;
     else dg0_0 <= tg0_l2_0;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tg0_l2_0 <= 44'h00000000000;
     else tg0_l2_0 <= _0178_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tg0_l1_1 <= 44'h00000000000;
     else tg0_l1_1 <= _0177_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tg0_l1_0 <= 44'h00000000000;
     else tg0_l1_0 <= _0176_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tg0_l0_3 <= 44'h00000000000;
     else tg0_l0_3 <= { _0175_[32], _0175_[32], _0175_[32], _0175_[32], _0175_[32], _0175_[32], _0175_[32], _0175_[32], _0175_[32], _0175_[32], _0175_[32], _0175_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tg0_l0_2 <= 44'h00000000000;
     else tg0_l0_2 <= { _0174_[32], _0174_[32], _0174_[32], _0174_[32], _0174_[32], _0174_[32], _0174_[32], _0174_[32], _0174_[32], _0174_[32], _0174_[32], _0174_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tg0_l0_1 <= 44'h00000000000;
     else tg0_l0_1 <= { _0173_[32], _0173_[32], _0173_[32], _0173_[32], _0173_[32], _0173_[32], _0173_[32], _0173_[32], _0173_[32], _0173_[32], _0173_[32], _0173_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tg0_l0_0 <= 44'h00000000000;
     else tg0_l0_0 <= { _0172_[32], _0172_[32], _0172_[32], _0172_[32], _0172_[32], _0172_[32], _0172_[32], _0172_[32], _0172_[32], _0172_[32], _0172_[32], _0172_ };
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq8 <= 14'h0000;
     else if (d0) lq8 <= lq7;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) dh1_1 <= 44'h00000000000;
     else dh1_1 <= dh1_0;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) dh1_0 <= 44'h00000000000;
     else dh1_0 <= th1_l2_0;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) th1_l2_0 <= 44'h00000000000;
     else th1_l2_0 <= _0171_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) th1_l1_1 <= 44'h00000000000;
     else th1_l1_1 <= _0170_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) th1_l1_0 <= 44'h00000000000;
     else th1_l1_0 <= _0169_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) th1_l0_3 <= 44'h00000000000;
     else th1_l0_3 <= { _0168_[32], _0168_[32], _0168_[32], _0168_[32], _0168_[32], _0168_[32], _0168_[32], _0168_[32], _0168_[32], _0168_[32], _0168_[32], _0168_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) th1_l0_2 <= 44'h00000000000;
     else th1_l0_2 <= { _0167_[32], _0167_[32], _0167_[32], _0167_[32], _0167_[32], _0167_[32], _0167_[32], _0167_[32], _0167_[32], _0167_[32], _0167_[32], _0167_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) th1_l0_1 <= 44'h00000000000;
     else th1_l0_1 <= { _0166_[32], _0166_[32], _0166_[32], _0166_[32], _0166_[32], _0166_[32], _0166_[32], _0166_[32], _0166_[32], _0166_[32], _0166_[32], _0166_ };
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i6 <= 14'h0000;
     else snap_i6 <= li6;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) th1_l0_0 <= 44'h00000000000;
     else th1_l0_0 <= { _0165_[32], _0165_[32], _0165_[32], _0165_[32], _0165_[32], _0165_[32], _0165_[32], _0165_[32], _0165_[32], _0165_[32], _0165_[32], _0165_ };
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) dh0_1 <= 44'h00000000000;
     else dh0_1 <= dh0_0;
-  (* src = "isdb_fpga/frontend.py:220" *)
+  (* src = "isdb_fpga/frontend.py:221" *)
   always @(posedge clk)
     if (_0305_) dh0_0 <= 44'h00000000000;
     else dh0_0 <= th0_l2_0;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) th0_l2_0 <= 44'h00000000000;
     else th0_l2_0 <= _0164_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) th0_l1_1 <= 44'h00000000000;
     else th0_l1_1 <= _0163_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) th0_l1_0 <= 44'h00000000000;
     else th0_l1_0 <= _0162_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) th0_l0_3 <= 44'h00000000000;
     else th0_l0_3 <= { _0161_[32], _0161_[32], _0161_[32], _0161_[32], _0161_[32], _0161_[32], _0161_[32], _0161_[32], _0161_[32], _0161_[32], _0161_[32], _0161_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) th0_l0_2 <= 44'h00000000000;
     else th0_l0_2 <= { _0160_[32], _0160_[32], _0160_[32], _0160_[32], _0160_[32], _0160_[32], _0160_[32], _0160_[32], _0160_[32], _0160_[32], _0160_[32], _0160_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) th0_l0_1 <= 44'h00000000000;
     else th0_l0_1 <= { _0159_[32], _0159_[32], _0159_[32], _0159_[32], _0159_[32], _0159_[32], _0159_[32], _0159_[32], _0159_[32], _0159_[32], _0159_[32], _0159_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) th0_l0_0 <= 44'h00000000000;
     else th0_l0_0 <= { _0158_[32], _0158_[32], _0158_[32], _0158_[32], _0158_[32], _0158_[32], _0158_[32], _0158_[32], _0158_[32], _0158_[32], _0158_[32], _0158_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l4_0 <= 44'h00000000000;
     else tk1_l4_0 <= _0157_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l3_1 <= 44'h00000000000;
     else tk1_l3_1 <= _0156_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l3_0 <= 44'h00000000000;
     else tk1_l3_0 <= _0155_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l2_3 <= 44'h00000000000;
     else tk1_l2_3 <= _0154_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l2_2 <= 44'h00000000000;
     else tk1_l2_2 <= _0153_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l2_1 <= 44'h00000000000;
     else tk1_l2_1 <= _0152_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l2_0 <= 44'h00000000000;
     else tk1_l2_0 <= _0151_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l1_7 <= 44'h00000000000;
     else tk1_l1_7 <= _0150_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l1_6 <= 44'h00000000000;
     else tk1_l1_6 <= _0149_[43:0];
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i7 <= 14'h0000;
     else snap_i7 <= li7;
-  (* src = "isdb_fpga/frontend.py:252" *)
+  (* src = "isdb_fpga/frontend.py:253" *)
   always @(posedge clk)
     if (_0304_) lq1 <= 14'h0000;
     else if (d0) lq1 <= lq0;
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l1_5 <= 44'h00000000000;
     else tk1_l1_5 <= _0148_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l1_4 <= 44'h00000000000;
     else tk1_l1_4 <= _0147_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l1_3 <= 44'h00000000000;
     else tk1_l1_3 <= _0146_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l1_2 <= 44'h00000000000;
     else tk1_l1_2 <= _0145_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l1_1 <= 44'h00000000000;
     else tk1_l1_1 <= _0144_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l1_0 <= 44'h00000000000;
     else tk1_l1_0 <= _0143_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l0_15 <= 44'h00000000000;
     else tk1_l0_15 <= { _0142_[32], _0142_[32], _0142_[32], _0142_[32], _0142_[32], _0142_[32], _0142_[32], _0142_[32], _0142_[32], _0142_[32], _0142_[32], _0142_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l0_14 <= 44'h00000000000;
     else tk1_l0_14 <= { _0141_[32], _0141_[32], _0141_[32], _0141_[32], _0141_[32], _0141_[32], _0141_[32], _0141_[32], _0141_[32], _0141_[32], _0141_[32], _0141_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l0_13 <= 44'h00000000000;
     else tk1_l0_13 <= { _0140_[32], _0140_[32], _0140_[32], _0140_[32], _0140_[32], _0140_[32], _0140_[32], _0140_[32], _0140_[32], _0140_[32], _0140_[32], _0140_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l0_12 <= 44'h00000000000;
     else tk1_l0_12 <= { _0139_[32], _0139_[32], _0139_[32], _0139_[32], _0139_[32], _0139_[32], _0139_[32], _0139_[32], _0139_[32], _0139_[32], _0139_[32], _0139_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l0_11 <= 44'h00000000000;
     else tk1_l0_11 <= { _0138_[32], _0138_[32], _0138_[32], _0138_[32], _0138_[32], _0138_[32], _0138_[32], _0138_[32], _0138_[32], _0138_[32], _0138_[32], _0138_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l0_10 <= 44'h00000000000;
     else tk1_l0_10 <= { _0137_[32], _0137_[32], _0137_[32], _0137_[32], _0137_[32], _0137_[32], _0137_[32], _0137_[32], _0137_[32], _0137_[32], _0137_[32], _0137_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l0_9 <= 44'h00000000000;
     else tk1_l0_9 <= { _0136_[32], _0136_[32], _0136_[32], _0136_[32], _0136_[32], _0136_[32], _0136_[32], _0136_[32], _0136_[32], _0136_[32], _0136_[32], _0136_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l0_8 <= 44'h00000000000;
     else tk1_l0_8 <= { _0135_[32], _0135_[32], _0135_[32], _0135_[32], _0135_[32], _0135_[32], _0135_[32], _0135_[32], _0135_[32], _0135_[32], _0135_[32], _0135_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l0_7 <= 44'h00000000000;
     else tk1_l0_7 <= { _0134_[32], _0134_[32], _0134_[32], _0134_[32], _0134_[32], _0134_[32], _0134_[32], _0134_[32], _0134_[32], _0134_[32], _0134_[32], _0134_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l0_6 <= 44'h00000000000;
     else tk1_l0_6 <= { _0133_[32], _0133_[32], _0133_[32], _0133_[32], _0133_[32], _0133_[32], _0133_[32], _0133_[32], _0133_[32], _0133_[32], _0133_[32], _0133_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l0_5 <= 44'h00000000000;
     else tk1_l0_5 <= { _0132_[32], _0132_[32], _0132_[32], _0132_[32], _0132_[32], _0132_[32], _0132_[32], _0132_[32], _0132_[32], _0132_[32], _0132_[32], _0132_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l0_4 <= 44'h00000000000;
     else tk1_l0_4 <= { _0131_[32], _0131_[32], _0131_[32], _0131_[32], _0131_[32], _0131_[32], _0131_[32], _0131_[32], _0131_[32], _0131_[32], _0131_[32], _0131_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l0_3 <= 44'h00000000000;
     else tk1_l0_3 <= { _0130_[32], _0130_[32], _0130_[32], _0130_[32], _0130_[32], _0130_[32], _0130_[32], _0130_[32], _0130_[32], _0130_[32], _0130_[32], _0130_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l0_2 <= 44'h00000000000;
     else tk1_l0_2 <= { _0129_[32], _0129_[32], _0129_[32], _0129_[32], _0129_[32], _0129_[32], _0129_[32], _0129_[32], _0129_[32], _0129_[32], _0129_[32], _0129_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l0_1 <= 44'h00000000000;
     else tk1_l0_1 <= { _0128_[32], _0128_[32], _0128_[32], _0128_[32], _0128_[32], _0128_[32], _0128_[32], _0128_[32], _0128_[32], _0128_[32], _0128_[32], _0128_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk1_l0_0 <= 44'h00000000000;
     else tk1_l0_0 <= { _0127_[32], _0127_[32], _0127_[32], _0127_[32], _0127_[32], _0127_[32], _0127_[32], _0127_[32], _0127_[32], _0127_[32], _0127_[32], _0127_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l4_0 <= 44'h00000000000;
     else tk0_l4_0 <= _0126_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l3_1 <= 44'h00000000000;
     else tk0_l3_1 <= _0125_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l3_0 <= 44'h00000000000;
     else tk0_l3_0 <= _0124_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l2_3 <= 44'h00000000000;
     else tk0_l2_3 <= _0123_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l2_2 <= 44'h00000000000;
     else tk0_l2_2 <= _0122_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l2_1 <= 44'h00000000000;
     else tk0_l2_1 <= _0121_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l2_0 <= 44'h00000000000;
     else tk0_l2_0 <= _0120_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l1_7 <= 44'h00000000000;
     else tk0_l1_7 <= _0119_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l1_6 <= 44'h00000000000;
     else tk0_l1_6 <= _0118_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l1_5 <= 44'h00000000000;
     else tk0_l1_5 <= _0117_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l1_4 <= 44'h00000000000;
     else tk0_l1_4 <= _0116_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l1_3 <= 44'h00000000000;
     else tk0_l1_3 <= _0115_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l1_2 <= 44'h00000000000;
     else tk0_l1_2 <= _0114_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l1_1 <= 44'h00000000000;
     else tk0_l1_1 <= _0113_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l1_0 <= 44'h00000000000;
     else tk0_l1_0 <= _0112_[43:0];
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l0_15 <= 44'h00000000000;
     else tk0_l0_15 <= { _0111_[32], _0111_[32], _0111_[32], _0111_[32], _0111_[32], _0111_[32], _0111_[32], _0111_[32], _0111_[32], _0111_[32], _0111_[32], _0111_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l0_14 <= 44'h00000000000;
     else tk0_l0_14 <= { _0110_[32], _0110_[32], _0110_[32], _0110_[32], _0110_[32], _0110_[32], _0110_[32], _0110_[32], _0110_[32], _0110_[32], _0110_[32], _0110_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l0_13 <= 44'h00000000000;
     else tk0_l0_13 <= { _0109_[32], _0109_[32], _0109_[32], _0109_[32], _0109_[32], _0109_[32], _0109_[32], _0109_[32], _0109_[32], _0109_[32], _0109_[32], _0109_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l0_12 <= 44'h00000000000;
     else tk0_l0_12 <= { _0108_[32], _0108_[32], _0108_[32], _0108_[32], _0108_[32], _0108_[32], _0108_[32], _0108_[32], _0108_[32], _0108_[32], _0108_[32], _0108_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l0_11 <= 44'h00000000000;
     else tk0_l0_11 <= { _0107_[32], _0107_[32], _0107_[32], _0107_[32], _0107_[32], _0107_[32], _0107_[32], _0107_[32], _0107_[32], _0107_[32], _0107_[32], _0107_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l0_10 <= 44'h00000000000;
     else tk0_l0_10 <= { _0106_[32], _0106_[32], _0106_[32], _0106_[32], _0106_[32], _0106_[32], _0106_[32], _0106_[32], _0106_[32], _0106_[32], _0106_[32], _0106_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l0_9 <= 44'h00000000000;
     else tk0_l0_9 <= { _0105_[32], _0105_[32], _0105_[32], _0105_[32], _0105_[32], _0105_[32], _0105_[32], _0105_[32], _0105_[32], _0105_[32], _0105_[32], _0105_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l0_8 <= 44'h00000000000;
     else tk0_l0_8 <= { _0104_[32], _0104_[32], _0104_[32], _0104_[32], _0104_[32], _0104_[32], _0104_[32], _0104_[32], _0104_[32], _0104_[32], _0104_[32], _0104_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l0_7 <= 44'h00000000000;
     else tk0_l0_7 <= { _0103_[32], _0103_[32], _0103_[32], _0103_[32], _0103_[32], _0103_[32], _0103_[32], _0103_[32], _0103_[32], _0103_[32], _0103_[32], _0103_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l0_6 <= 44'h00000000000;
     else tk0_l0_6 <= { _0102_[32], _0102_[32], _0102_[32], _0102_[32], _0102_[32], _0102_[32], _0102_[32], _0102_[32], _0102_[32], _0102_[32], _0102_[32], _0102_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l0_5 <= 44'h00000000000;
     else tk0_l0_5 <= { _0101_[32], _0101_[32], _0101_[32], _0101_[32], _0101_[32], _0101_[32], _0101_[32], _0101_[32], _0101_[32], _0101_[32], _0101_[32], _0101_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l0_4 <= 44'h00000000000;
     else tk0_l0_4 <= { _0100_[32], _0100_[32], _0100_[32], _0100_[32], _0100_[32], _0100_[32], _0100_[32], _0100_[32], _0100_[32], _0100_[32], _0100_[32], _0100_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l0_3 <= 44'h00000000000;
     else tk0_l0_3 <= { _0099_[32], _0099_[32], _0099_[32], _0099_[32], _0099_[32], _0099_[32], _0099_[32], _0099_[32], _0099_[32], _0099_[32], _0099_[32], _0099_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l0_2 <= 44'h00000000000;
     else tk0_l0_2 <= { _0098_[32], _0098_[32], _0098_[32], _0098_[32], _0098_[32], _0098_[32], _0098_[32], _0098_[32], _0098_[32], _0098_[32], _0098_[32], _0098_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l0_1 <= 44'h00000000000;
     else tk0_l0_1 <= { _0097_[32], _0097_[32], _0097_[32], _0097_[32], _0097_[32], _0097_[32], _0097_[32], _0097_[32], _0097_[32], _0097_[32], _0097_[32], _0097_ };
-  (* src = "isdb_fpga/frontend.py:376" *)
+  (* src = "isdb_fpga/frontend.py:377" *)
   always @(posedge clk)
     if (_0305_) tk0_l0_0 <= 44'h00000000000;
     else tk0_l0_0 <= { _0096_[32], _0096_[32], _0096_[32], _0096_[32], _0096_[32], _0096_[32], _0096_[32], _0096_[32], _0096_[32], _0096_[32], _0096_[32], _0096_ };
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   always @(posedge clk)
     if (_0305_) pg19_1 <= 32'd0;
     else pg19_1 <= _0095_;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   always @(posedge clk)
     if (_0305_) pg19_0 <= 32'd0;
     else pg19_0 <= _0094_;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   always @(posedge clk)
     if (_0305_) ph19_1 <= 32'd0;
     else ph19_1 <= _0093_;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   always @(posedge clk)
     if (_0305_) ph19_0 <= 32'd0;
     else ph19_0 <= _0092_;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   always @(posedge clk)
     if (_0305_) pg18_1 <= 32'd0;
     else pg18_1 <= _0091_;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   always @(posedge clk)
     if (_0305_) pg18_0 <= 32'd0;
     else pg18_0 <= _0090_;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   always @(posedge clk)
     if (_0305_) ph18_1 <= 32'd0;
     else ph18_1 <= _0089_;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   always @(posedge clk)
     if (_0305_) ph18_0 <= 32'd0;
     else ph18_0 <= _0088_;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   always @(posedge clk)
     if (_0305_) pg17_1 <= 32'd0;
     else pg17_1 <= _0087_;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   always @(posedge clk)
     if (_0305_) pg17_0 <= 32'd0;
     else pg17_0 <= _0086_;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   always @(posedge clk)
     if (_0305_) ph17_1 <= 32'd0;
     else ph17_1 <= _0085_;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   always @(posedge clk)
     if (_0305_) ph17_0 <= 32'd0;
     else ph17_0 <= _0084_;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   always @(posedge clk)
     if (_0305_) pg16_1 <= 32'd0;
     else pg16_1 <= _0083_;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   always @(posedge clk)
     if (_0305_) pg16_0 <= 32'd0;
     else pg16_0 <= _0082_;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   always @(posedge clk)
     if (_0305_) ph16_1 <= 32'd0;
     else ph16_1 <= _0081_;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   always @(posedge clk)
     if (_0305_) ph16_0 <= 32'd0;
     else ph16_0 <= _0080_;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   always @(posedge clk)
     if (_0305_) pg15_1 <= 32'd0;
     else pg15_1 <= _0079_;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   always @(posedge clk)
     if (_0305_) pg15_0 <= 32'd0;
     else pg15_0 <= _0078_;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   always @(posedge clk)
     if (_0305_) ph15_1 <= 32'd0;
     else ph15_1 <= _0077_;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   always @(posedge clk)
     if (_0305_) ph15_0 <= 32'd0;
     else ph15_0 <= _0076_;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   always @(posedge clk)
     if (_0305_) pg14_1 <= 32'd0;
     else pg14_1 <= _0075_;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   always @(posedge clk)
     if (_0305_) pg14_0 <= 32'd0;
     else pg14_0 <= _0074_;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   always @(posedge clk)
     if (_0305_) ph14_1 <= 32'd0;
     else ph14_1 <= _0073_;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   always @(posedge clk)
     if (_0305_) ph14_0 <= 32'd0;
     else ph14_0 <= _0072_;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   always @(posedge clk)
     if (_0305_) pg13_1 <= 32'd0;
     else pg13_1 <= _0071_;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   always @(posedge clk)
     if (_0305_) pg13_0 <= 32'd0;
     else pg13_0 <= _0070_;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   always @(posedge clk)
     if (_0305_) ph13_1 <= 32'd0;
     else ph13_1 <= _0069_;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   always @(posedge clk)
     if (_0305_) ph13_0 <= 32'd0;
     else ph13_0 <= _0068_;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   always @(posedge clk)
     if (_0305_) pg12_1 <= 32'd0;
     else pg12_1 <= _0067_;
-  (* src = "isdb_fpga/frontend.py:358" *)
+  (* src = "isdb_fpga/frontend.py:359" *)
   always @(posedge clk)
     if (_0305_) pg12_0 <= 32'd0;
     else pg12_0 <= _0066_;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   always @(posedge clk)
     if (_0305_) ph12_1 <= 32'd0;
     else ph12_1 <= _0065_;
-  (* src = "isdb_fpga/frontend.py:357" *)
+  (* src = "isdb_fpga/frontend.py:358" *)
   always @(posedge clk)
     if (_0305_) ph12_0 <= 32'd0;
     else ph12_0 <= _0064_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk31_1 <= 32'd0;
     else pk31_1 <= _0063_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk31_0 <= 32'd0;
     else pk31_0 <= _0062_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk30_1 <= 32'd0;
     else pk30_1 <= _0061_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk30_0 <= 32'd0;
     else pk30_0 <= _0060_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk29_1 <= 32'd0;
     else pk29_1 <= _0059_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk29_0 <= 32'd0;
     else pk29_0 <= _0058_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk28_1 <= 32'd0;
     else pk28_1 <= _0057_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk28_0 <= 32'd0;
     else pk28_0 <= _0056_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk27_1 <= 32'd0;
     else pk27_1 <= _0055_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk27_0 <= 32'd0;
     else pk27_0 <= _0054_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk26_1 <= 32'd0;
     else pk26_1 <= _0053_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk26_0 <= 32'd0;
     else pk26_0 <= _0052_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk25_1 <= 32'd0;
     else pk25_1 <= _0051_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk25_0 <= 32'd0;
     else pk25_0 <= _0050_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk24_1 <= 32'd0;
     else pk24_1 <= _0049_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk24_0 <= 32'd0;
     else pk24_0 <= _0048_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk23_1 <= 32'd0;
     else pk23_1 <= _0047_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk23_0 <= 32'd0;
     else pk23_0 <= _0046_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk22_1 <= 32'd0;
     else pk22_1 <= _0045_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk22_0 <= 32'd0;
     else pk22_0 <= _0044_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk21_1 <= 32'd0;
     else pk21_1 <= _0043_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk21_0 <= 32'd0;
     else pk21_0 <= _0042_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk20_1 <= 32'd0;
     else pk20_1 <= _0041_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk20_0 <= 32'd0;
     else pk20_0 <= _0040_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk19_1 <= 32'd0;
     else pk19_1 <= _0039_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk19_0 <= 32'd0;
     else pk19_0 <= _0038_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk18_1 <= 32'd0;
     else pk18_1 <= _0037_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk18_0 <= 32'd0;
     else pk18_0 <= _0036_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk17_1 <= 32'd0;
     else pk17_1 <= _0035_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk17_0 <= 32'd0;
     else pk17_0 <= _0034_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk16_1 <= 32'd0;
     else pk16_1 <= _0033_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk16_0 <= 32'd0;
     else pk16_0 <= _0032_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk15_1 <= 32'd0;
     else pk15_1 <= _0031_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk15_0 <= 32'd0;
     else pk15_0 <= _0030_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk14_1 <= 32'd0;
     else pk14_1 <= _0029_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk14_0 <= 32'd0;
     else pk14_0 <= _0028_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk13_1 <= 32'd0;
     else pk13_1 <= _0027_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk13_0 <= 32'd0;
     else pk13_0 <= _0026_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk12_1 <= 32'd0;
     else pk12_1 <= _0025_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk12_0 <= 32'd0;
     else pk12_0 <= _0024_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk11_1 <= 32'd0;
     else pk11_1 <= _0023_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk11_0 <= 32'd0;
     else pk11_0 <= _0022_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk10_1 <= 32'd0;
     else pk10_1 <= _0021_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk10_0 <= 32'd0;
     else pk10_0 <= _0020_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk9_1 <= 32'd0;
     else pk9_1 <= _0019_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk9_0 <= 32'd0;
     else pk9_0 <= _0018_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk8_1 <= 32'd0;
     else pk8_1 <= _0017_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk8_0 <= 32'd0;
     else pk8_0 <= _0016_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk7_1 <= 32'd0;
     else pk7_1 <= _0015_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk7_0 <= 32'd0;
     else pk7_0 <= _0014_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk6_1 <= 32'd0;
     else pk6_1 <= _0013_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk6_0 <= 32'd0;
     else pk6_0 <= _0012_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk5_1 <= 32'd0;
     else pk5_1 <= _0011_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk5_0 <= 32'd0;
     else pk5_0 <= _0010_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk4_1 <= 32'd0;
     else pk4_1 <= _0009_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk4_0 <= 32'd0;
     else pk4_0 <= _0008_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk3_1 <= 32'd0;
     else pk3_1 <= _0007_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk3_0 <= 32'd0;
     else pk3_0 <= _0006_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk2_1 <= 32'd0;
     else pk2_1 <= _0005_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk2_0 <= 32'd0;
     else pk2_0 <= _0004_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk1_1 <= 32'd0;
     else pk1_1 <= _0003_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk1_0 <= 32'd0;
     else pk1_0 <= _0002_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk0_1 <= 32'd0;
     else pk0_1 <= _0001_;
-  (* src = "isdb_fpga/frontend.py:351" *)
+  (* src = "isdb_fpga/frontend.py:352" *)
   always @(posedge clk)
     if (_0305_) pk0_0 <= 32'd0;
     else pk0_0 <= _0000_;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q31 <= 14'h0000;
     else snap_q31 <= lq31;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q30 <= 14'h0000;
     else snap_q30 <= lq30;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q29 <= 14'h0000;
     else snap_q29 <= lq29;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q28 <= 14'h0000;
     else snap_q28 <= lq28;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q27 <= 14'h0000;
     else snap_q27 <= lq27;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q26 <= 14'h0000;
     else snap_q26 <= lq26;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q25 <= 14'h0000;
     else snap_q25 <= lq25;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q24 <= 14'h0000;
     else snap_q24 <= lq24;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q23 <= 14'h0000;
     else snap_q23 <= lq23;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q22 <= 14'h0000;
     else snap_q22 <= lq22;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q21 <= 14'h0000;
     else snap_q21 <= lq21;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q20 <= 14'h0000;
     else snap_q20 <= lq20;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q19 <= 14'h0000;
     else snap_q19 <= lq19;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q18 <= 14'h0000;
     else snap_q18 <= lq18;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q17 <= 14'h0000;
     else snap_q17 <= lq17;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q16 <= 14'h0000;
     else snap_q16 <= lq16;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q15 <= 14'h0000;
     else snap_q15 <= lq15;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q14 <= 14'h0000;
     else snap_q14 <= lq14;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q13 <= 14'h0000;
     else snap_q13 <= lq13;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q12 <= 14'h0000;
     else snap_q12 <= lq12;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q11 <= 14'h0000;
     else snap_q11 <= lq11;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q10 <= 14'h0000;
     else snap_q10 <= lq10;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q9 <= 14'h0000;
     else snap_q9 <= lq9;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q8 <= 14'h0000;
     else snap_q8 <= lq8;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q7 <= 14'h0000;
     else snap_q7 <= lq7;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q6 <= 14'h0000;
     else snap_q6 <= lq6;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q5 <= 14'h0000;
     else snap_q5 <= lq5;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q4 <= 14'h0000;
     else snap_q4 <= lq4;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q3 <= 14'h0000;
     else snap_q3 <= lq3;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q2 <= 14'h0000;
     else snap_q2 <= lq2;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q1 <= 14'h0000;
     else snap_q1 <= lq1;
-  (* src = "isdb_fpga/frontend.py:320" *)
+  (* src = "isdb_fpga/frontend.py:321" *)
   always @(posedge clk)
     if (_0305_) snap_q0 <= 14'h0000;
     else snap_q0 <= lq0;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i31 <= 14'h0000;
     else snap_i31 <= li31;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i30 <= 14'h0000;
     else snap_i30 <= li30;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i29 <= 14'h0000;
     else snap_i29 <= li29;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i28 <= 14'h0000;
     else snap_i28 <= li28;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i27 <= 14'h0000;
     else snap_i27 <= li27;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i26 <= 14'h0000;
     else snap_i26 <= li26;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i25 <= 14'h0000;
     else snap_i25 <= li25;
-  (* src = "isdb_fpga/frontend.py:319" *)
+  (* src = "isdb_fpga/frontend.py:320" *)
   always @(posedge clk)
     if (_0305_) snap_i24 <= 14'h0000;
     else snap_i24 <= li24;
@@ -9740,8 +9817,8 @@ module \radio.receiver.front.core (rst, \port$288$0 , start, i_valid, \port$1866
   assign g9_1 = g13_1;
   assign g9_0 = g13_0;
   assign nco_step = 32'd0;
-  assign i_q = \port$18668$0 [31:16];
-  assign i_i = \port$18668$0 [15:0];
+  assign i_q = \port$18724$0 [31:16];
+  assign i_i = \port$18724$0 [15:0];
   assign block_log2 = 4'hc;
   assign fmt = 16'h0c54;
   assign pq_wp__en = s_valid;
@@ -9986,7 +10063,7 @@ endmodule
 
 (* src = "tools/isdbs-lab/header.py:87" *)
 (* generator = "Amaranth" *)
-module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , hbranch0, hbranch1, hbranch5, hbranch4, \port$18769$0 , \port$18771$0 , \port$18773$0 , \port$18775$0 , \port$20503$0 , corrected, clk);
+module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , hbranch0, hbranch1, hbranch5, hbranch4, \port$18825$0 , \port$18827$0 , \port$18829$0 , \port$18831$0 , \port$20559$0 , corrected, clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
@@ -10012,20 +10089,20 @@ module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , 
   input signed [13:0] hbranch4;
   wire signed [13:0] hbranch4;
   (* src = "tools/isdbs-lab/header.py:79" *)
-  input \port$18769$0 ;
-  wire \port$18769$0 ;
+  input \port$18825$0 ;
+  wire \port$18825$0 ;
   (* src = "tools/isdbs-lab/header.py:80" *)
-  input [2:0] \port$18771$0 ;
-  wire [2:0] \port$18771$0 ;
+  input [2:0] \port$18827$0 ;
+  wire [2:0] \port$18827$0 ;
   (* src = "tools/isdbs-lab/header.py:80" *)
-  input [7:0] \port$18773$0 ;
-  wire [7:0] \port$18773$0 ;
+  input [7:0] \port$18829$0 ;
+  wire [7:0] \port$18829$0 ;
   (* src = "tools/isdbs-lab/header.py:80" *)
-  input [11:0] \port$18775$0 ;
-  wire [11:0] \port$18775$0 ;
+  input [11:0] \port$18831$0 ;
+  wire [11:0] \port$18831$0 ;
   (* src = "tools/isdbs-lab/header.py:82" *)
-  output \port$20503$0 ;
-  wire \port$20503$0 ;
+  output \port$20559$0 ;
+  wire \port$20559$0 ;
   (* src = "tools/isdbs-lab/header.py:43" *)
   output [3:0] corrected;
   wire [3:0] corrected;
@@ -10628,34 +10705,34 @@ module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , 
   wire _0593_;
   wire _0594_;
   wire _0595_;
-  wire [6:0] _0596_;
-  wire [6:0] _0597_;
-  wire _0598_;
-  wire [5:0] _0599_;
+  wire _0596_;
+  wire _0597_;
+  wire [6:0] _0598_;
+  wire [6:0] _0599_;
   wire _0600_;
   wire [5:0] _0601_;
-  wire [5:0] _0602_;
+  wire _0602_;
   wire [5:0] _0603_;
   wire [5:0] _0604_;
-  wire _0605_;
-  wire [2:0] _0606_;
-  wire [2:0] _0607_;
+  wire [5:0] _0605_;
+  wire [5:0] _0606_;
+  wire _0607_;
   wire [2:0] _0608_;
   wire [2:0] _0609_;
   wire [2:0] _0610_;
-  wire [7:0] _0611_;
-  wire [7:0] _0612_;
+  wire [2:0] _0611_;
+  wire [2:0] _0612_;
   wire [7:0] _0613_;
   wire [7:0] _0614_;
   wire [7:0] _0615_;
   wire [7:0] _0616_;
-  wire _0617_;
-  wire _0618_;
+  wire [7:0] _0617_;
+  wire [7:0] _0618_;
   wire _0619_;
   wire _0620_;
   wire _0621_;
-  wire [2:0] _0622_;
-  wire [2:0] _0623_;
+  wire _0622_;
+  wire _0623_;
   wire [2:0] _0624_;
   wire [2:0] _0625_;
   wire [2:0] _0626_;
@@ -10665,10 +10742,10 @@ module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , 
   wire [2:0] _0630_;
   wire [2:0] _0631_;
   wire [2:0] _0632_;
-  wire _0633_;
-  wire _0634_;
-  wire [19:0] _0635_;
-  wire [19:0] _0636_;
+  wire [2:0] _0633_;
+  wire [2:0] _0634_;
+  wire _0635_;
+  wire _0636_;
   wire [19:0] _0637_;
   wire [19:0] _0638_;
   wire [19:0] _0639_;
@@ -11051,8 +11128,8 @@ module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , 
   wire [19:0] _1016_;
   wire [19:0] _1017_;
   wire [19:0] _1018_;
-  wire _1019_;
-  wire _1020_;
+  wire [19:0] _1019_;
+  wire [19:0] _1020_;
   wire _1021_;
   wire _1022_;
   wire _1023_;
@@ -11062,11 +11139,11 @@ module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , 
   wire _1027_;
   wire _1028_;
   wire _1029_;
-  wire [2:0] _1030_;
-  wire [2:0] _1031_;
+  wire _1030_;
+  wire _1031_;
   wire [2:0] _1032_;
-  wire _1033_;
-  wire _1034_;
+  wire [2:0] _1033_;
+  wire [2:0] _1034_;
   wire _1035_;
   wire _1036_;
   wire _1037_;
@@ -11752,7 +11829,7 @@ module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , 
   initial $readmemb("radio-58.mem", history);
   always @(posedge clk) begin
     if (\$signature__en )
-      history[\port$18773$0 [7:1]] <= decision;
+      history[\port$18829$0 [7:1]] <= decision;
   end
   reg [63:0] _2480_;
   always @(posedge clk) begin
@@ -12056,31 +12133,31 @@ module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , 
   assign _0412_ = _0281_ | (* src = "tools/isdbs-lab/header.py:144" *) _0411_;
   assign decision[63] = reach[63] & (* src = "tools/isdbs-lab/header.py:144" *) _0412_;
   assign _0065_ = state == (* src = "tools/isdbs-lab/header.py:120" *) 1'h1;
-  assign _0066_ = _0065_ & (* src = "tools/isdbs-lab/header.py:120" *) \port$18769$0 ;
-  assign _0067_ = \port$18773$0  == (* src = "tools/isdbs-lab/header.py:120" *) expected_pos;
+  assign _0066_ = _0065_ & (* src = "tools/isdbs-lab/header.py:120" *) \port$18825$0 ;
+  assign _0067_ = \port$18829$0  == (* src = "tools/isdbs-lab/header.py:120" *) expected_pos;
   assign _0068_ = _0066_ & (* src = "tools/isdbs-lab/header.py:120" *) _0067_;
-  assign _0069_ = \port$18771$0  == (* src = "tools/isdbs-lab/header.py:120" *) frame;
+  assign _0069_ = \port$18827$0  == (* src = "tools/isdbs-lab/header.py:120" *) frame;
   assign _0070_ = _0068_ & (* src = "tools/isdbs-lab/header.py:120" *) _0069_;
   assign _0414_ = ~ (* src = "tools/isdbs-lab/header.py:148" *) _0070_;
   assign _0415_ = _0066_ & (* src = "tools/isdbs-lab/header.py:148" *) _0414_;
   assign _0416_ = | (* src = "tools/isdbs-lab/header.py:150" *) state;
   assign _0417_ = state != (* src = "tools/isdbs-lab/header.py:150" *) 1'h1;
   assign _0418_ = _0416_ & (* src = "tools/isdbs-lab/header.py:150" *) _0417_;
-  assign _0419_ = _0418_ & (* src = "tools/isdbs-lab/header.py:150" *) \port$18769$0 ;
+  assign _0419_ = _0418_ & (* src = "tools/isdbs-lab/header.py:150" *) \port$18825$0 ;
   assign _0420_ = decoded[95:80] != (* src = "tools/isdbs-lab/header.py:153" *) 13'h1b95;
   assign _0076_ = ! (* src = "tools/isdbs-lab/header.py:153" *) frame;
   assign _0421_ = _0076_ ? (* src = "tools/isdbs-lab/header.py:153" *) 16'ha340 : 16'h5cbf;
   assign _0422_ = decoded[15:0] != (* src = "tools/isdbs-lab/header.py:153" *) _0421_;
   assign _0423_ = _0420_ | (* src = "tools/isdbs-lab/header.py:153" *) _0422_;
-  assign _0424_ = _0000_ & (* src = "tools/isdbs-lab/header.py:155" *) \port$18769$0 ;
+  assign _0424_ = _0000_ & (* src = "tools/isdbs-lab/header.py:155" *) \port$18825$0 ;
   assign _0425_ = _0424_ & (* src = "tools/isdbs-lab/header.py:155" *) collecting;
-  assign _0426_ = | (* src = "tools/isdbs-lab/header.py:156" *) \port$18773$0 ;
-  assign _0427_ = \port$18771$0  != (* src = "tools/isdbs-lab/header.py:156" *) \$signal$206 ;
+  assign _0426_ = | (* src = "tools/isdbs-lab/header.py:156" *) \port$18829$0 ;
+  assign _0427_ = \port$18827$0  != (* src = "tools/isdbs-lab/header.py:156" *) \$signal$206 ;
   assign _0428_ = _0426_ | (* src = "tools/isdbs-lab/header.py:156" *) _0427_;
   assign _0429_ = _0425_ & (* src = "tools/isdbs-lab/header.py:155" *) _0428_;
   assign _0094_ = _0000_ | (* src = "tools/isdbs-lab/header.py:106" *) \port$600$0 ;
   assign _0182_ = _0094_ | (* src = "tools/isdbs-lab/header.py:106" *) loss;
-  assign _0413_ = _0066_ & (* src = "tools/isdbs-lab/header.py:108" *) \port$18773$0 [0];
+  assign _0413_ = _0066_ & (* src = "tools/isdbs-lab/header.py:108" *) \port$18829$0 [0];
   assign _0267_ = | (* src = "tools/isdbs-lab/header.py:109" *) reach[1:0];
   assign _0277_ = | (* src = "tools/isdbs-lab/header.py:109" *) reach[3:2];
   assign _0286_ = | (* src = "tools/isdbs-lab/header.py:109" *) reach[5:4];
@@ -12113,11 +12190,11 @@ module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , 
   assign _0239_ = | (* src = "tools/isdbs-lab/header.py:109" *) reach[59:58];
   assign _0249_ = | (* src = "tools/isdbs-lab/header.py:109" *) reach[61:60];
   assign _0258_ = | (* src = "tools/isdbs-lab/header.py:109" *) reach[63:62];
-  assign _0431_ = \port$18773$0  >= (* src = "tools/isdbs-lab/header.py:99" *) 8'ha0;
+  assign _0431_ = \port$18829$0  >= (* src = "tools/isdbs-lab/header.py:99" *) 8'ha0;
   assign _0432_ = _0430_ | (* src = "tools/isdbs-lab/header.py:99" *) _0431_;
-  assign _0430_ = \port$18773$0  < (* src = "tools/isdbs-lab/header.py:100" *) 6'h20;
+  assign _0430_ = \port$18829$0  < (* src = "tools/isdbs-lab/header.py:100" *) 6'h20;
   assign _0433_ = _0430_ ? (* src = "tools/isdbs-lab/header.py:100" *) 16'h1b95 : _0421_;
-  assign _0434_ = ~ (* src = "tools/isdbs-lab/header.py:101" *) \port$18773$0 [4:1];
+  assign _0434_ = ~ (* src = "tools/isdbs-lab/header.py:101" *) \port$18829$0 [4:1];
   assign _0435_ = _0433_ >> _0434_;
   assign _0436_ = _0435_ ? (* src = "tools/isdbs-lab/header.py:101" *) 64'hffffffff00000000 : 64'h00000000ffffffff;
   assign _0437_ = _0432_ ? (* src = "tools/isdbs-lab/header.py:110" *) _0436_ : 64'hffffffffffffffff;
@@ -12188,16 +12265,16 @@ module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , 
   assign _0052_ = decision[63] ? (* src = "tools/isdbs-lab/header.py:146" *) \b$202  : \$signal$201 ;
   assign _0053_ = loss | (* src = "tools/isdbs-lab/header.py:158" *) \$signal$204 ;
   assign _0054_ = \$signal$225  | (* src = "tools/isdbs-lab/header.py:159" *) \$signal$204 ;
-  assign _0056_ = loss & (* src = "tools/isdbs-lab/header.py:163" *) \port$18769$0 ;
+  assign _0056_ = loss & (* src = "tools/isdbs-lab/header.py:163" *) \port$18825$0 ;
   assign _0058_ = _0056_ & (* src = "tools/isdbs-lab/header.py:163" *) _0057_;
   assign _0060_ = _0058_ & (* src = "tools/isdbs-lab/header.py:163" *) _0059_;
-  assign _0057_ = ! (* src = "tools/isdbs-lab/header.py:173" *) \port$18773$0 ;
-  assign _0061_ = \port$18769$0  & (* src = "tools/isdbs-lab/header.py:173" *) _0057_;
-  assign _0059_ = ! (* src = "tools/isdbs-lab/header.py:173" *) \port$18771$0 ;
+  assign _0057_ = ! (* src = "tools/isdbs-lab/header.py:173" *) \port$18829$0 ;
+  assign _0061_ = \port$18825$0  & (* src = "tools/isdbs-lab/header.py:173" *) _0057_;
+  assign _0059_ = ! (* src = "tools/isdbs-lab/header.py:173" *) \port$18827$0 ;
   assign _0062_ = collecting | (* src = "tools/isdbs-lab/header.py:173" *) _0059_;
   assign _0063_ = _0061_ & (* src = "tools/isdbs-lab/header.py:173" *) _0062_;
   assign _0071_ = expected_pos + (* src = "tools/isdbs-lab/header.py:180" *) 1'h1;
-  assign _0072_ = \port$18773$0  == (* src = "tools/isdbs-lab/header.py:183" *) 8'hbf;
+  assign _0072_ = \port$18829$0  == (* src = "tools/isdbs-lab/header.py:183" *) 8'hbf;
   assign _0075_ = \$signal$211  + (* src = "tools/isdbs-lab/header.py:191" *) 1'h1;
   assign _0077_ = _0076_ ? (* src = "tools/isdbs-lab/header.py:194" *) 6'h00 : 6'h3f;
   assign _0078_ = get__data >> trace_state;
@@ -12205,7 +12282,7 @@ module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , 
   assign _0083_ = frame + (* src = "tools/isdbs-lab/header.py:208" *) 1'h1;
   assign _0084_ = bpos + (* src = "tools/isdbs-lab/header.py:210" *) 1'h1;
   assign { _0085_[7], bitpos } = 7'h5f - (* src = "tools/isdbs-lab/header.py:121" *) index;
-  assign _0087_ = _0070_ & (* src = "tools/isdbs-lab/header.py:121" *) \port$18773$0 [0];
+  assign _0087_ = _0070_ & (* src = "tools/isdbs-lab/header.py:121" *) \port$18829$0 [0];
   assign \$signature__en  = _0087_ & (* src = "tools/isdbs-lab/header.py:121" *) _0088_;
   assign _0091_ = | (* src = "tools/isdbs-lab/header.py:123" *) index;
   assign _0092_ = _0090_ & (* src = "tools/isdbs-lab/header.py:123" *) _0091_;
@@ -12286,271 +12363,271 @@ module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , 
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm0 <= 20'h00000;
-    else hpm0 <= _1018_;
+    else hpm0 <= _1020_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm1 <= 20'h00000;
-    else hpm1 <= _1012_;
+    else hpm1 <= _1014_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm2 <= 20'h00000;
-    else hpm2 <= _1006_;
+    else hpm2 <= _1008_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm3 <= 20'h00000;
-    else hpm3 <= _1000_;
+    else hpm3 <= _1002_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm4 <= 20'h00000;
-    else hpm4 <= _0994_;
+    else hpm4 <= _0996_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm5 <= 20'h00000;
-    else hpm5 <= _0988_;
+    else hpm5 <= _0990_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm6 <= 20'h00000;
-    else hpm6 <= _0982_;
+    else hpm6 <= _0984_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm7 <= 20'h00000;
-    else hpm7 <= _0976_;
+    else hpm7 <= _0978_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm8 <= 20'h00000;
-    else hpm8 <= _0970_;
+    else hpm8 <= _0972_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm9 <= 20'h00000;
-    else hpm9 <= _0964_;
+    else hpm9 <= _0966_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm10 <= 20'h00000;
-    else hpm10 <= _0958_;
+    else hpm10 <= _0960_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm11 <= 20'h00000;
-    else hpm11 <= _0952_;
+    else hpm11 <= _0954_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm12 <= 20'h00000;
-    else hpm12 <= _0946_;
+    else hpm12 <= _0948_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm13 <= 20'h00000;
-    else hpm13 <= _0940_;
+    else hpm13 <= _0942_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm14 <= 20'h00000;
-    else hpm14 <= _0934_;
+    else hpm14 <= _0936_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm15 <= 20'h00000;
-    else hpm15 <= _0928_;
+    else hpm15 <= _0930_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm16 <= 20'h00000;
-    else hpm16 <= _0922_;
+    else hpm16 <= _0924_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm17 <= 20'h00000;
-    else hpm17 <= _0916_;
+    else hpm17 <= _0918_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm18 <= 20'h00000;
-    else hpm18 <= _0910_;
+    else hpm18 <= _0912_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm19 <= 20'h00000;
-    else hpm19 <= _0904_;
+    else hpm19 <= _0906_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm20 <= 20'h00000;
-    else hpm20 <= _0898_;
+    else hpm20 <= _0900_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm21 <= 20'h00000;
-    else hpm21 <= _0892_;
+    else hpm21 <= _0894_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm22 <= 20'h00000;
-    else hpm22 <= _0886_;
+    else hpm22 <= _0888_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm23 <= 20'h00000;
-    else hpm23 <= _0880_;
+    else hpm23 <= _0882_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm24 <= 20'h00000;
-    else hpm24 <= _0874_;
+    else hpm24 <= _0876_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm25 <= 20'h00000;
-    else hpm25 <= _0868_;
+    else hpm25 <= _0870_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm26 <= 20'h00000;
-    else hpm26 <= _0862_;
+    else hpm26 <= _0864_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm27 <= 20'h00000;
-    else hpm27 <= _0856_;
+    else hpm27 <= _0858_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm28 <= 20'h00000;
-    else hpm28 <= _0850_;
+    else hpm28 <= _0852_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm29 <= 20'h00000;
-    else hpm29 <= _0844_;
+    else hpm29 <= _0846_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm30 <= 20'h00000;
-    else hpm30 <= _0838_;
+    else hpm30 <= _0840_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm31 <= 20'h00000;
-    else hpm31 <= _0832_;
+    else hpm31 <= _0834_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm32 <= 20'h00000;
-    else hpm32 <= _0826_;
+    else hpm32 <= _0828_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm33 <= 20'h00000;
-    else hpm33 <= _0820_;
+    else hpm33 <= _0822_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm34 <= 20'h00000;
-    else hpm34 <= _0814_;
+    else hpm34 <= _0816_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm35 <= 20'h00000;
-    else hpm35 <= _0808_;
+    else hpm35 <= _0810_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm36 <= 20'h00000;
-    else hpm36 <= _0802_;
+    else hpm36 <= _0804_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm37 <= 20'h00000;
-    else hpm37 <= _0796_;
+    else hpm37 <= _0798_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm38 <= 20'h00000;
-    else hpm38 <= _0790_;
+    else hpm38 <= _0792_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm39 <= 20'h00000;
-    else hpm39 <= _0784_;
+    else hpm39 <= _0786_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm40 <= 20'h00000;
-    else hpm40 <= _0778_;
+    else hpm40 <= _0780_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm41 <= 20'h00000;
-    else hpm41 <= _0772_;
+    else hpm41 <= _0774_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm42 <= 20'h00000;
-    else hpm42 <= _0766_;
+    else hpm42 <= _0768_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm43 <= 20'h00000;
-    else hpm43 <= _0760_;
+    else hpm43 <= _0762_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm44 <= 20'h00000;
-    else hpm44 <= _0754_;
+    else hpm44 <= _0756_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm45 <= 20'h00000;
-    else hpm45 <= _0748_;
+    else hpm45 <= _0750_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm46 <= 20'h00000;
-    else hpm46 <= _0742_;
+    else hpm46 <= _0744_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm47 <= 20'h00000;
-    else hpm47 <= _0736_;
+    else hpm47 <= _0738_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm48 <= 20'h00000;
-    else hpm48 <= _0730_;
+    else hpm48 <= _0732_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm49 <= 20'h00000;
-    else hpm49 <= _0724_;
+    else hpm49 <= _0726_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm50 <= 20'h00000;
-    else hpm50 <= _0718_;
+    else hpm50 <= _0720_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm51 <= 20'h00000;
-    else hpm51 <= _0712_;
+    else hpm51 <= _0714_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm52 <= 20'h00000;
-    else hpm52 <= _0706_;
+    else hpm52 <= _0708_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm53 <= 20'h00000;
-    else hpm53 <= _0700_;
+    else hpm53 <= _0702_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm54 <= 20'h00000;
-    else hpm54 <= _0694_;
+    else hpm54 <= _0696_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm55 <= 20'h00000;
-    else hpm55 <= _0688_;
+    else hpm55 <= _0690_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm56 <= 20'h00000;
-    else hpm56 <= _0682_;
+    else hpm56 <= _0684_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm57 <= 20'h00000;
-    else hpm57 <= _0676_;
+    else hpm57 <= _0678_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm58 <= 20'h00000;
-    else hpm58 <= _0670_;
+    else hpm58 <= _0672_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm59 <= 20'h00000;
-    else hpm59 <= _0664_;
+    else hpm59 <= _0666_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm60 <= 20'h00000;
-    else hpm60 <= _0658_;
+    else hpm60 <= _0660_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm61 <= 20'h00000;
-    else hpm61 <= _0652_;
+    else hpm61 <= _0654_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm62 <= 20'h00000;
-    else hpm62 <= _0646_;
+    else hpm62 <= _0648_;
   (* src = "tools/isdbs-lab/header.py:96" *)
   always @(posedge clk)
     if (rst) hpm63 <= 20'h00000;
-    else hpm63 <= _0640_;
+    else hpm63 <= _0642_;
   (* src = "tools/isdbs-lab/header.py:82" *)
   always @(posedge clk)
     if (rst) \$signal$203  <= 1'h0;
-    else \$signal$203  <= _0634_;
+    else \$signal$203  <= _0636_;
   (* src = "tools/isdbs-lab/header.py:90" *)
   always @(posedge clk)
     if (rst) state <= 3'h0;
-    else if (_0479_) state <= _0632_;
+    else if (_0479_) state <= _0634_;
   (* src = "tools/isdbs-lab/header.py:93" *)
   always @(posedge clk)
     if (rst) collecting <= 1'h0;
-    else if (_0480_) collecting <= _0621_;
+    else if (_0480_) collecting <= _0623_;
   (* src = "tools/isdbs-lab/header.py:92" *)
   always @(posedge clk)
     if (_0585_) \$signal$206  <= 3'h0;
@@ -12558,23 +12635,23 @@ module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , 
   (* src = "tools/isdbs-lab/header.py:91" *)
   always @(posedge clk)
     if (rst) expected_pos <= 8'h00;
-    else if (_0482_) expected_pos <= _0616_;
+    else if (_0482_) expected_pos <= _0618_;
   (* src = "tools/isdbs-lab/header.py:92" *)
   always @(posedge clk)
     if (rst) frame <= 3'h0;
-    else if (_0483_) frame <= _0610_;
+    else if (_0483_) frame <= _0612_;
   (* src = "tools/isdbs-lab/header.py:114" *)
   always @(posedge clk)
     if (rst) \$signal$211  <= 6'h00;
-    else if (_0484_) \$signal$211  <= _0602_;
+    else if (_0484_) \$signal$211  <= _0604_;
   (* src = "tools/isdbs-lab/header.py:114" *)
   always @(posedge clk)
     if (rst) trace_state <= 6'h00;
-    else if (_0485_) trace_state <= _0599_;
+    else if (_0485_) trace_state <= _0601_;
   (* src = "tools/isdbs-lab/header.py:116" *)
   always @(posedge clk)
     if (rst) index <= 7'h00;
-    else if (_0486_) index <= _0597_;
+    else if (_0486_) index <= _0599_;
   (* src = "tools/isdbs-lab/header.py:118" *)
   always @(posedge clk)
     if (rst) decoded[95] <= 1'h0;
@@ -12962,25 +13039,25 @@ module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , 
   (* src = "tools/isdbs-lab/header.py:119" *)
   always @(posedge clk)
     if (rst) bpos <= 3'h0;
-    else if (_0583_) bpos <= _1032_;
-  assign _0457_ = | { _0605_, _0600_, _0598_, _0103_, _0096_, _0090_, _0054_, _0000_ };
+    else if (_0583_) bpos <= _1034_;
+  assign _0457_ = | { _0607_, _0602_, _0600_, _0103_, _0096_, _0090_, _0054_, _0000_ };
   assign _0458_ = { _0063_, _0054_, _0000_ } != 3'h1;
-  assign _0459_ = { _0605_, _0070_, _0054_ } != 3'h4;
-  assign _0460_ = { _0605_, _0072_, _0054_ } != 3'h4;
-  assign _0461_ = { _0600_, _0074_, _0054_ } != 3'h4;
+  assign _0459_ = { _0607_, _0070_, _0054_ } != 3'h4;
+  assign _0460_ = { _0607_, _0072_, _0054_ } != 3'h4;
+  assign _0461_ = { _0602_, _0074_, _0054_ } != 3'h4;
   assign _0462_ = { _0090_, _0079_, _0054_ } != 3'h4;
   assign _0463_ = { _0096_, _0082_, _0054_ } != 3'h4;
   assign _0464_ = { \$signal$220 , _0096_, _0054_ } != 3'h2;
   assign _0465_ = | { _0054_, _0000_ };
   assign _0466_ = | { _0063_, _0054_ };
-  assign _0467_ = | { _0605_, _0054_, _0000_ };
+  assign _0467_ = | { _0607_, _0054_, _0000_ };
   assign _0468_ = { _0060_, _0054_ } != 2'h1;
   assign _0469_ = { \port$600$0 , _0054_ } != 2'h3;
-  assign _0470_ = { _0605_, _0070_ } != 2'h2;
-  assign _0471_ = { _0605_, _0072_ } != 2'h2;
-  assign _0472_ = { _0600_, _0074_ } != 2'h3;
-  assign _0473_ = | { _0605_, _0600_ };
-  assign _0474_ = | { _0598_, _0090_ };
+  assign _0470_ = { _0607_, _0070_ } != 2'h2;
+  assign _0471_ = { _0607_, _0072_ } != 2'h2;
+  assign _0472_ = { _0602_, _0074_ } != 2'h3;
+  assign _0473_ = | { _0607_, _0602_ };
+  assign _0474_ = | { _0600_, _0090_ };
   assign _0475_ = { _0090_, _0079_ } != 2'h3;
   assign _0476_ = { _0096_, _0082_ } != 2'h3;
   assign _0477_ = | { _0103_, _0096_ };
@@ -12993,148 +13070,134 @@ module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , 
   assign _0484_ = & { _0470_, _0471_, _0472_, _0473_, _0456_ };
   assign _0485_ = & { _0456_, _0474_ };
   assign _0486_ = & { _0456_, _0474_, _0475_ };
-  assign _0487_ = & { _1033_, _0090_, _0456_ };
-  assign _0488_ = & { _1034_, _0090_, _0456_ };
-  assign _0489_ = & { _1035_, _0090_, _0456_ };
-  assign _0490_ = & { _1036_, _0090_, _0456_ };
-  assign _0491_ = & { _1037_, _0090_, _0456_ };
-  assign _0492_ = & { _1038_, _0090_, _0456_ };
-  assign _0493_ = & { _1039_, _0090_, _0456_ };
-  assign _0494_ = & { _1040_, _0090_, _0456_ };
-  assign _0495_ = & { _1041_, _0090_, _0456_ };
-  assign _0496_ = & { _1042_, _0090_, _0456_ };
-  assign _0497_ = & { _1043_, _0090_, _0456_ };
-  assign _0498_ = & { _1044_, _0090_, _0456_ };
-  assign _0499_ = & { _1045_, _0090_, _0456_ };
-  assign _0500_ = & { _1046_, _0090_, _0456_ };
-  assign _0501_ = & { _1047_, _0090_, _0456_ };
-  assign _0502_ = & { _1048_, _0090_, _0456_ };
-  assign _0503_ = & { _1049_, _0090_, _0456_ };
-  assign _0504_ = & { _1050_, _0090_, _0456_ };
-  assign _0505_ = & { _1051_, _0090_, _0456_ };
-  assign _0506_ = & { _1052_, _0090_, _0456_ };
-  assign _0507_ = & { _1053_, _0090_, _0456_ };
-  assign _0508_ = & { _1054_, _0090_, _0456_ };
-  assign _0509_ = & { _1055_, _0090_, _0456_ };
-  assign _0510_ = & { _1056_, _0090_, _0456_ };
-  assign _0511_ = & { _1057_, _0090_, _0456_ };
-  assign _0512_ = & { _1058_, _0090_, _0456_ };
-  assign _0513_ = & { _1059_, _0090_, _0456_ };
-  assign _0514_ = & { _1060_, _0090_, _0456_ };
-  assign _0515_ = & { _1061_, _0090_, _0456_ };
-  assign _0516_ = & { _1062_, _0090_, _0456_ };
-  assign _0517_ = & { _1063_, _0090_, _0456_ };
-  assign _0518_ = & { _1064_, _0090_, _0456_ };
-  assign _0519_ = & { _1065_, _0090_, _0456_ };
-  assign _0520_ = & { _1066_, _0090_, _0456_ };
-  assign _0521_ = & { _1067_, _0090_, _0456_ };
-  assign _0522_ = & { _1068_, _0090_, _0456_ };
-  assign _0523_ = & { _1069_, _0090_, _0456_ };
-  assign _0524_ = & { _1070_, _0090_, _0456_ };
-  assign _0525_ = & { _1071_, _0090_, _0456_ };
-  assign _0526_ = & { _1072_, _0090_, _0456_ };
-  assign _0527_ = & { _1073_, _0090_, _0456_ };
-  assign _0528_ = & { _1074_, _0090_, _0456_ };
-  assign _0529_ = & { _1075_, _0090_, _0456_ };
-  assign _0530_ = & { _1076_, _0090_, _0456_ };
-  assign _0531_ = & { _1077_, _0090_, _0456_ };
-  assign _0532_ = & { _1078_, _0090_, _0456_ };
-  assign _0533_ = & { _1079_, _0090_, _0456_ };
-  assign _0534_ = & { _1080_, _0090_, _0456_ };
-  assign _0535_ = & { _1081_, _0090_, _0456_ };
-  assign _0536_ = & { _1082_, _0090_, _0456_ };
-  assign _0537_ = & { _1083_, _0090_, _0456_ };
-  assign _0538_ = & { _1084_, _0090_, _0456_ };
-  assign _0539_ = & { _1085_, _0090_, _0456_ };
-  assign _0540_ = & { _1086_, _0090_, _0456_ };
-  assign _0541_ = & { _1087_, _0090_, _0456_ };
-  assign _0542_ = & { _1088_, _0090_, _0456_ };
-  assign _0543_ = & { _1089_, _0090_, _0456_ };
-  assign _0544_ = & { _1090_, _0090_, _0456_ };
-  assign _0545_ = & { _1091_, _0090_, _0456_ };
-  assign _0546_ = & { _1092_, _0090_, _0456_ };
-  assign _0547_ = & { _1093_, _0090_, _0456_ };
-  assign _0548_ = & { _1094_, _0090_, _0456_ };
-  assign _0549_ = & { _1095_, _0090_, _0456_ };
-  assign _0550_ = & { _1096_, _0090_, _0456_ };
-  assign _0551_ = & { _1097_, _0090_, _0456_ };
-  assign _0552_ = & { _1098_, _0090_, _0456_ };
-  assign _0553_ = & { _1099_, _0090_, _0456_ };
-  assign _0554_ = & { _1100_, _0090_, _0456_ };
-  assign _0555_ = & { _1101_, _0090_, _0456_ };
-  assign _0556_ = & { _1102_, _0090_, _0456_ };
-  assign _0557_ = & { _1103_, _0090_, _0456_ };
-  assign _0558_ = & { _1104_, _0090_, _0456_ };
-  assign _0559_ = & { _1105_, _0090_, _0456_ };
-  assign _0560_ = & { _1106_, _0090_, _0456_ };
-  assign _0561_ = & { _1107_, _0090_, _0456_ };
-  assign _0562_ = & { _1108_, _0090_, _0456_ };
-  assign _0563_ = & { _1109_, _0090_, _0456_ };
-  assign _0564_ = & { _1110_, _0090_, _0456_ };
-  assign _0565_ = & { _1111_, _0090_, _0456_ };
-  assign _0566_ = & { _1112_, _0090_, _0456_ };
-  assign _0567_ = & { _1113_, _0090_, _0456_ };
-  assign _0568_ = & { _1114_, _0090_, _0456_ };
-  assign _0569_ = & { _1115_, _0090_, _0456_ };
-  assign _0570_ = & { _1116_, _0090_, _0456_ };
-  assign _0571_ = & { _1117_, _0090_, _0456_ };
-  assign _0572_ = & { _1118_, _0090_, _0456_ };
-  assign _0573_ = & { _0586_, _0090_, _0456_ };
-  assign _0574_ = & { _0587_, _0090_, _0456_ };
-  assign _0575_ = & { _0588_, _0090_, _0456_ };
-  assign _0576_ = & { _0589_, _0090_, _0456_ };
-  assign _0577_ = & { _0590_, _0090_, _0456_ };
-  assign _0578_ = & { _0591_, _0090_, _0456_ };
-  assign _0579_ = & { _0592_, _0090_, _0456_ };
-  assign _0580_ = & { _0593_, _0090_, _0456_ };
-  assign _0581_ = & { _0594_, _0090_, _0456_ };
-  assign _0582_ = & { _0595_, _0090_, _0456_ };
+  assign _0487_ = & { _1035_, _0090_, _0456_ };
+  assign _0488_ = & { _1036_, _0090_, _0456_ };
+  assign _0489_ = & { _1037_, _0090_, _0456_ };
+  assign _0490_ = & { _1038_, _0090_, _0456_ };
+  assign _0491_ = & { _1039_, _0090_, _0456_ };
+  assign _0492_ = & { _1040_, _0090_, _0456_ };
+  assign _0493_ = & { _1041_, _0090_, _0456_ };
+  assign _0494_ = & { _1042_, _0090_, _0456_ };
+  assign _0495_ = & { _1043_, _0090_, _0456_ };
+  assign _0496_ = & { _1044_, _0090_, _0456_ };
+  assign _0497_ = & { _1045_, _0090_, _0456_ };
+  assign _0498_ = & { _1046_, _0090_, _0456_ };
+  assign _0499_ = & { _1047_, _0090_, _0456_ };
+  assign _0500_ = & { _1048_, _0090_, _0456_ };
+  assign _0501_ = & { _1049_, _0090_, _0456_ };
+  assign _0502_ = & { _1050_, _0090_, _0456_ };
+  assign _0503_ = & { _1051_, _0090_, _0456_ };
+  assign _0504_ = & { _1052_, _0090_, _0456_ };
+  assign _0505_ = & { _1053_, _0090_, _0456_ };
+  assign _0506_ = & { _1054_, _0090_, _0456_ };
+  assign _0507_ = & { _1055_, _0090_, _0456_ };
+  assign _0508_ = & { _1056_, _0090_, _0456_ };
+  assign _0509_ = & { _1057_, _0090_, _0456_ };
+  assign _0510_ = & { _1058_, _0090_, _0456_ };
+  assign _0511_ = & { _1059_, _0090_, _0456_ };
+  assign _0512_ = & { _1060_, _0090_, _0456_ };
+  assign _0513_ = & { _1061_, _0090_, _0456_ };
+  assign _0514_ = & { _1062_, _0090_, _0456_ };
+  assign _0515_ = & { _1063_, _0090_, _0456_ };
+  assign _0516_ = & { _1064_, _0090_, _0456_ };
+  assign _0517_ = & { _1065_, _0090_, _0456_ };
+  assign _0518_ = & { _1066_, _0090_, _0456_ };
+  assign _0519_ = & { _1067_, _0090_, _0456_ };
+  assign _0520_ = & { _1068_, _0090_, _0456_ };
+  assign _0521_ = & { _1069_, _0090_, _0456_ };
+  assign _0522_ = & { _1070_, _0090_, _0456_ };
+  assign _0523_ = & { _1071_, _0090_, _0456_ };
+  assign _0524_ = & { _1072_, _0090_, _0456_ };
+  assign _0525_ = & { _1073_, _0090_, _0456_ };
+  assign _0526_ = & { _1074_, _0090_, _0456_ };
+  assign _0527_ = & { _1075_, _0090_, _0456_ };
+  assign _0528_ = & { _1076_, _0090_, _0456_ };
+  assign _0529_ = & { _1077_, _0090_, _0456_ };
+  assign _0530_ = & { _1078_, _0090_, _0456_ };
+  assign _0531_ = & { _1079_, _0090_, _0456_ };
+  assign _0532_ = & { _1080_, _0090_, _0456_ };
+  assign _0533_ = & { _1081_, _0090_, _0456_ };
+  assign _0534_ = & { _1082_, _0090_, _0456_ };
+  assign _0535_ = & { _1083_, _0090_, _0456_ };
+  assign _0536_ = & { _1084_, _0090_, _0456_ };
+  assign _0537_ = & { _1085_, _0090_, _0456_ };
+  assign _0538_ = & { _1086_, _0090_, _0456_ };
+  assign _0539_ = & { _1087_, _0090_, _0456_ };
+  assign _0540_ = & { _1088_, _0090_, _0456_ };
+  assign _0541_ = & { _1089_, _0090_, _0456_ };
+  assign _0542_ = & { _1090_, _0090_, _0456_ };
+  assign _0543_ = & { _1091_, _0090_, _0456_ };
+  assign _0544_ = & { _1092_, _0090_, _0456_ };
+  assign _0545_ = & { _1093_, _0090_, _0456_ };
+  assign _0546_ = & { _1094_, _0090_, _0456_ };
+  assign _0547_ = & { _1095_, _0090_, _0456_ };
+  assign _0548_ = & { _1096_, _0090_, _0456_ };
+  assign _0549_ = & { _1097_, _0090_, _0456_ };
+  assign _0550_ = & { _1098_, _0090_, _0456_ };
+  assign _0551_ = & { _1099_, _0090_, _0456_ };
+  assign _0552_ = & { _1100_, _0090_, _0456_ };
+  assign _0553_ = & { _1101_, _0090_, _0456_ };
+  assign _0554_ = & { _1102_, _0090_, _0456_ };
+  assign _0555_ = & { _1103_, _0090_, _0456_ };
+  assign _0556_ = & { _1104_, _0090_, _0456_ };
+  assign _0557_ = & { _1105_, _0090_, _0456_ };
+  assign _0558_ = & { _1106_, _0090_, _0456_ };
+  assign _0559_ = & { _1107_, _0090_, _0456_ };
+  assign _0560_ = & { _1108_, _0090_, _0456_ };
+  assign _0561_ = & { _1109_, _0090_, _0456_ };
+  assign _0562_ = & { _1110_, _0090_, _0456_ };
+  assign _0563_ = & { _1111_, _0090_, _0456_ };
+  assign _0564_ = & { _1112_, _0090_, _0456_ };
+  assign _0565_ = & { _1113_, _0090_, _0456_ };
+  assign _0566_ = & { _1114_, _0090_, _0456_ };
+  assign _0567_ = & { _1115_, _0090_, _0456_ };
+  assign _0568_ = & { _1116_, _0090_, _0456_ };
+  assign _0569_ = & { _1117_, _0090_, _0456_ };
+  assign _0570_ = & { _1118_, _0090_, _0456_ };
+  assign _0571_ = & { _0586_, _0090_, _0456_ };
+  assign _0572_ = & { _0587_, _0090_, _0456_ };
+  assign _0573_ = & { _0588_, _0090_, _0456_ };
+  assign _0574_ = & { _0589_, _0090_, _0456_ };
+  assign _0575_ = & { _0590_, _0090_, _0456_ };
+  assign _0576_ = & { _0591_, _0090_, _0456_ };
+  assign _0577_ = & { _0592_, _0090_, _0456_ };
+  assign _0578_ = & { _0593_, _0090_, _0456_ };
+  assign _0579_ = & { _0594_, _0090_, _0456_ };
+  assign _0580_ = & { _0595_, _0090_, _0456_ };
+  assign _0581_ = & { _0596_, _0090_, _0456_ };
+  assign _0582_ = & { _0597_, _0090_, _0456_ };
   assign _0583_ = & { _0456_, _0476_, _0477_, _0478_ };
   assign _0584_ = | { _0182_, rst };
   assign _0585_ = | { _0054_, rst };
   assign _0456_ = ~ _0054_;
-  assign _0586_ = bitpos == 7'h08;
-  assign _0587_ = bitpos == 7'h07;
-  assign _0588_ = bitpos == 7'h06;
-  assign _0589_ = bitpos == 7'h05;
-  assign _0590_ = bitpos == 7'h04;
-  assign _0591_ = bitpos == 7'h03;
-  assign _0592_ = bitpos == 7'h02;
-  assign _0593_ = bitpos == 7'h01;
-  assign _0594_ = ! bitpos;
-  assign _0595_ = bitpos == 7'h5e;
-  assign _0596_ = _0079_ ? (* full_case = 32'd1 *) 7'hxx : _0081_[6:0];
-  function [6:0] _1950_;
+  assign _0586_ = bitpos == 7'h0a;
+  assign _0587_ = bitpos == 7'h09;
+  assign _0588_ = bitpos == 7'h08;
+  assign _0589_ = bitpos == 7'h07;
+  assign _0590_ = bitpos == 7'h06;
+  assign _0591_ = bitpos == 7'h05;
+  assign _0592_ = bitpos == 7'h04;
+  assign _0593_ = bitpos == 7'h03;
+  assign _0594_ = bitpos == 7'h02;
+  assign _0595_ = bitpos == 7'h01;
+  assign _0596_ = ! bitpos;
+  assign _0597_ = bitpos == 7'h5e;
+  assign _0598_ = _0079_ ? (* full_case = 32'd1 *) 7'hxx : _0081_[6:0];
+  function [6:0] _1952_;
     input [6:0] a;
     input [13:0] b;
     input [1:0] s;
     (* parallel_case *)
     casez (s)
       2'b?1:
-        _1950_ = b[6:0];
+        _1952_ = b[6:0];
       2'b1?:
-        _1950_ = b[13:7];
+        _1952_ = b[13:7];
       default:
-        _1950_ = a;
+        _1952_ = a;
     endcase
   endfunction
-  assign _0597_ = _1950_(7'hxx, { 7'h5f, _0596_ }, { _0598_, _0090_ });
-  function [5:0] _1951_;
-    input [5:0] a;
-    input [11:0] b;
-    input [1:0] s;
-    (* parallel_case *)
-    casez (s)
-      2'b?1:
-        _1951_ = b[5:0];
-      2'b1?:
-        _1951_ = b[11:6];
-      default:
-        _1951_ = a;
-    endcase
-  endfunction
-  assign _0599_ = _1951_(6'hxx, { _0077_, trace_state[4:0], _0078_ }, { _0598_, _0090_ });
-  assign _0601_ = _0074_ ? (* full_case = 32'd1 *) 6'hxx : _0075_[5:0];
+  assign _0599_ = _1952_(7'hxx, { 7'h5f, _0598_ }, { _0600_, _0090_ });
   function [5:0] _1953_;
     input [5:0] a;
     input [11:0] b;
@@ -13149,468 +13212,484 @@ module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , 
         _1953_ = a;
     endcase
   endfunction
-  assign _0602_ = _1953_(6'hxx, { _0604_, _0601_ }, { _0605_, _0600_ });
-  assign _0603_ = _0072_ ? 6'h00 : 6'hxx;
-  assign _0604_ = _0070_ ? _0603_ : 6'hxx;
-  assign _0606_ = _0063_ ? \port$18771$0  : 3'hx;
-  assign _0607_ = _0000_ ? _0606_ : 3'hx;
-  assign _0608_ = _0060_ ? 3'h0 : 3'hx;
-  assign _0609_ = \port$600$0  ? 3'hx : _0608_;
-  assign _0610_ = _0054_ ? (* full_case = 32'd1 *) _0609_ : _0607_;
-  assign _0611_ = _0070_ ? _0071_[7:0] : 8'hxx;
-  function [7:0] _1962_;
+  assign _0601_ = _1953_(6'hxx, { _0077_, trace_state[4:0], _0078_ }, { _0600_, _0090_ });
+  assign _0603_ = _0074_ ? (* full_case = 32'd1 *) 6'hxx : _0075_[5:0];
+  function [5:0] _1955_;
+    input [5:0] a;
+    input [11:0] b;
+    input [1:0] s;
+    (* parallel_case *)
+    casez (s)
+      2'b?1:
+        _1955_ = b[5:0];
+      2'b1?:
+        _1955_ = b[11:6];
+      default:
+        _1955_ = a;
+    endcase
+  endfunction
+  assign _0604_ = _1955_(6'hxx, { _0606_, _0603_ }, { _0607_, _0602_ });
+  assign _0605_ = _0072_ ? 6'h00 : 6'hxx;
+  assign _0606_ = _0070_ ? _0605_ : 6'hxx;
+  assign _0608_ = _0063_ ? \port$18827$0  : 3'hx;
+  assign _0609_ = _0000_ ? _0608_ : 3'hx;
+  assign _0610_ = _0060_ ? 3'h0 : 3'hx;
+  assign _0611_ = \port$600$0  ? 3'hx : _0610_;
+  assign _0612_ = _0054_ ? (* full_case = 32'd1 *) _0611_ : _0609_;
+  assign _0613_ = _0070_ ? _0071_[7:0] : 8'hxx;
+  function [7:0] _1964_;
     input [7:0] a;
     input [15:0] b;
     input [1:0] s;
     (* parallel_case *)
     casez (s)
       2'b?1:
-        _1962_ = b[7:0];
+        _1964_ = b[7:0];
       2'b1?:
-        _1962_ = b[15:8];
+        _1964_ = b[15:8];
       default:
-        _1962_ = a;
+        _1964_ = a;
     endcase
   endfunction
-  assign _0612_ = _1962_(8'hxx, { _0613_, _0611_ }, { _0000_, _0605_ });
-  assign _0613_ = _0063_ ? 8'h01 : 8'hxx;
-  assign _0614_ = _0060_ ? 8'h01 : 8'hxx;
-  assign _0615_ = \port$600$0  ? 8'hxx : _0614_;
-  assign _0616_ = _0054_ ? (* full_case = 32'd1 *) _0615_ : _0612_;
-  assign _0617_ = _0063_ ? 1'h1 : 1'hx;
-  assign _0618_ = _0000_ ? _0617_ : 1'hx;
-  assign _0619_ = _0060_ ? 1'h1 : 1'h0;
-  assign _0620_ = \port$600$0  ? 1'h0 : _0619_;
-  assign _0621_ = _0054_ ? (* full_case = 32'd1 *) _0620_ : _0618_;
-  assign _0622_ = _0082_ ? 3'h0 : 3'hx;
-  assign _0623_ = \$signal$220  ? _0622_ : 3'hx;
-  function [2:0] _1974_;
+  assign _0614_ = _1964_(8'hxx, { _0615_, _0613_ }, { _0000_, _0607_ });
+  assign _0615_ = _0063_ ? 8'h01 : 8'hxx;
+  assign _0616_ = _0060_ ? 8'h01 : 8'hxx;
+  assign _0617_ = \port$600$0  ? 8'hxx : _0616_;
+  assign _0618_ = _0054_ ? (* full_case = 32'd1 *) _0617_ : _0614_;
+  assign _0619_ = _0063_ ? 1'h1 : 1'hx;
+  assign _0620_ = _0000_ ? _0619_ : 1'hx;
+  assign _0621_ = _0060_ ? 1'h1 : 1'h0;
+  assign _0622_ = \port$600$0  ? 1'h0 : _0621_;
+  assign _0623_ = _0054_ ? (* full_case = 32'd1 *) _0622_ : _0620_;
+  assign _0624_ = _0082_ ? 3'h0 : 3'hx;
+  assign _0625_ = \$signal$220  ? _0624_ : 3'hx;
+  function [2:0] _1976_;
     input [2:0] a;
     input [20:0] b;
     input [6:0] s;
     (* parallel_case *)
     casez (s)
       7'b??????1:
-        _1974_ = b[2:0];
+        _1976_ = b[2:0];
       7'b?????1?:
-        _1974_ = b[5:3];
+        _1976_ = b[5:3];
       7'b????1??:
-        _1974_ = b[8:6];
+        _1976_ = b[8:6];
       7'b???1???:
-        _1974_ = b[11:9];
+        _1976_ = b[11:9];
       7'b??1????:
-        _1974_ = b[14:12];
+        _1976_ = b[14:12];
       7'b?1?????:
-        _1974_ = b[17:15];
+        _1976_ = b[17:15];
       7'b1??????:
-        _1974_ = b[20:18];
+        _1976_ = b[20:18];
       default:
-        _1974_ = a;
+        _1976_ = a;
     endcase
   endfunction
-  assign _0624_ = _1974_(3'hx, { _0629_, _0628_, _0626_, 3'h4, _0625_, 3'h6, _0623_ }, { _0000_, _0605_, _0600_, _0598_, _0090_, _0103_, _0096_ });
+  assign _0626_ = _1976_(3'hx, { _0631_, _0630_, _0628_, 3'h4, _0627_, 3'h6, _0625_ }, { _0000_, _0607_, _0602_, _0600_, _0090_, _0103_, _0096_ });
   assign _0096_ = state == 3'h6;
   assign _0103_ = state == 3'h5;
-  assign _0625_ = _0079_ ? 3'h5 : 3'hx;
+  assign _0627_ = _0079_ ? 3'h5 : 3'hx;
   assign _0090_ = state == 3'h4;
-  assign _0598_ = state == 3'h3;
-  assign _0626_ = _0074_ ? 3'h3 : 3'hx;
-  assign _0600_ = state == 3'h2;
-  assign _0627_ = _0072_ ? 3'h3 : 3'hx;
-  assign _0628_ = _0070_ ? _0627_ : 3'hx;
-  assign _0605_ = state == 3'h1;
-  assign _0629_ = _0063_ ? 3'h1 : 3'hx;
-  assign _0630_ = _0060_ ? 3'h1 : 3'h0;
-  assign _0631_ = \port$600$0  ? 3'h0 : _0630_;
-  assign _0632_ = _0054_ ? (* full_case = 32'd1 *) _0631_ : _0624_;
-  assign _0633_ = \port$600$0  ? 1'h0 : _0053_;
-  assign _0634_ = _0054_ ? _0633_ : _0053_;
-  assign _0635_ = \$signature__en  ? _0052_ : hpm63;
-  assign _0636_ = _0063_ ? 20'h00000 : _0635_;
-  assign _0637_ = _0000_ ? _0636_ : _0635_;
-  assign _0638_ = _0060_ ? 20'h00000 : _0635_;
-  assign _0639_ = \port$600$0  ? _0635_ : _0638_;
-  assign _0640_ = _0054_ ? (* full_case = 32'd1 *) _0639_ : _0637_;
-  assign _0641_ = \$signature__en  ? _0051_ : hpm62;
-  assign _0642_ = _0063_ ? 20'h00000 : _0641_;
-  assign _0643_ = _0000_ ? _0642_ : _0641_;
-  assign _0644_ = _0060_ ? 20'h00000 : _0641_;
-  assign _0645_ = \port$600$0  ? _0641_ : _0644_;
-  assign _0646_ = _0054_ ? (* full_case = 32'd1 *) _0645_ : _0643_;
-  assign _0647_ = \$signature__en  ? _0050_ : hpm61;
-  assign _0648_ = _0063_ ? 20'h00000 : _0647_;
-  assign _0649_ = _0000_ ? _0648_ : _0647_;
-  assign _0650_ = _0060_ ? 20'h00000 : _0647_;
-  assign _0651_ = \port$600$0  ? _0647_ : _0650_;
-  assign _0652_ = _0054_ ? (* full_case = 32'd1 *) _0651_ : _0649_;
-  assign _0653_ = \$signature__en  ? _0049_ : hpm60;
-  assign _0654_ = _0063_ ? 20'h00000 : _0653_;
-  assign _0655_ = _0000_ ? _0654_ : _0653_;
-  assign _0656_ = _0060_ ? 20'h00000 : _0653_;
-  assign _0657_ = \port$600$0  ? _0653_ : _0656_;
-  assign _0658_ = _0054_ ? (* full_case = 32'd1 *) _0657_ : _0655_;
-  assign _0659_ = \$signature__en  ? _0048_ : hpm59;
-  assign _0660_ = _0063_ ? 20'h00000 : _0659_;
-  assign _0661_ = _0000_ ? _0660_ : _0659_;
-  assign _0662_ = _0060_ ? 20'h00000 : _0659_;
-  assign _0663_ = \port$600$0  ? _0659_ : _0662_;
-  assign _0664_ = _0054_ ? (* full_case = 32'd1 *) _0663_ : _0661_;
-  assign _0665_ = \$signature__en  ? _0047_ : hpm58;
-  assign _0666_ = _0063_ ? 20'h00000 : _0665_;
-  assign _0667_ = _0000_ ? _0666_ : _0665_;
-  assign _0668_ = _0060_ ? 20'h00000 : _0665_;
-  assign _0669_ = \port$600$0  ? _0665_ : _0668_;
-  assign _0670_ = _0054_ ? (* full_case = 32'd1 *) _0669_ : _0667_;
-  assign _0671_ = \$signature__en  ? _0046_ : hpm57;
-  assign _0672_ = _0063_ ? 20'h00000 : _0671_;
-  assign _0673_ = _0000_ ? _0672_ : _0671_;
-  assign _0674_ = _0060_ ? 20'h00000 : _0671_;
-  assign _0675_ = \port$600$0  ? _0671_ : _0674_;
-  assign _0676_ = _0054_ ? (* full_case = 32'd1 *) _0675_ : _0673_;
-  assign _0677_ = \$signature__en  ? _0044_ : hpm56;
-  assign _0678_ = _0063_ ? 20'h00000 : _0677_;
-  assign _0679_ = _0000_ ? _0678_ : _0677_;
-  assign _0680_ = _0060_ ? 20'h00000 : _0677_;
-  assign _0681_ = \port$600$0  ? _0677_ : _0680_;
-  assign _0682_ = _0054_ ? (* full_case = 32'd1 *) _0681_ : _0679_;
-  assign _0683_ = \$signature__en  ? _0043_ : hpm55;
-  assign _0684_ = _0063_ ? 20'h00000 : _0683_;
-  assign _0685_ = _0000_ ? _0684_ : _0683_;
-  assign _0686_ = _0060_ ? 20'h00000 : _0683_;
-  assign _0687_ = \port$600$0  ? _0683_ : _0686_;
-  assign _0688_ = _0054_ ? (* full_case = 32'd1 *) _0687_ : _0685_;
-  assign _0689_ = \$signature__en  ? _0042_ : hpm54;
-  assign _0690_ = _0063_ ? 20'h00000 : _0689_;
-  assign _0691_ = _0000_ ? _0690_ : _0689_;
-  assign _0692_ = _0060_ ? 20'h00000 : _0689_;
-  assign _0693_ = \port$600$0  ? _0689_ : _0692_;
-  assign _0694_ = _0054_ ? (* full_case = 32'd1 *) _0693_ : _0691_;
-  assign _0695_ = \$signature__en  ? _0041_ : hpm53;
-  assign _0696_ = _0063_ ? 20'h00000 : _0695_;
-  assign _0697_ = _0000_ ? _0696_ : _0695_;
-  assign _0698_ = _0060_ ? 20'h00000 : _0695_;
-  assign _0699_ = \port$600$0  ? _0695_ : _0698_;
-  assign _0700_ = _0054_ ? (* full_case = 32'd1 *) _0699_ : _0697_;
-  assign _0701_ = \$signature__en  ? _0040_ : hpm52;
-  assign _0702_ = _0063_ ? 20'h00000 : _0701_;
-  assign _0703_ = _0000_ ? _0702_ : _0701_;
-  assign _0704_ = _0060_ ? 20'h00000 : _0701_;
-  assign _0705_ = \port$600$0  ? _0701_ : _0704_;
-  assign _0706_ = _0054_ ? (* full_case = 32'd1 *) _0705_ : _0703_;
-  assign _0707_ = \$signature__en  ? _0039_ : hpm51;
-  assign _0708_ = _0063_ ? 20'h00000 : _0707_;
-  assign _0709_ = _0000_ ? _0708_ : _0707_;
-  assign _0710_ = _0060_ ? 20'h00000 : _0707_;
-  assign _0711_ = \port$600$0  ? _0707_ : _0710_;
-  assign _0712_ = _0054_ ? (* full_case = 32'd1 *) _0711_ : _0709_;
-  assign _0713_ = \$signature__en  ? _0038_ : hpm50;
-  assign _0714_ = _0063_ ? 20'h00000 : _0713_;
-  assign _0715_ = _0000_ ? _0714_ : _0713_;
-  assign _0716_ = _0060_ ? 20'h00000 : _0713_;
-  assign _0717_ = \port$600$0  ? _0713_ : _0716_;
-  assign _0718_ = _0054_ ? (* full_case = 32'd1 *) _0717_ : _0715_;
-  assign _0719_ = \$signature__en  ? _0037_ : hpm49;
-  assign _0720_ = _0063_ ? 20'h00000 : _0719_;
-  assign _0721_ = _0000_ ? _0720_ : _0719_;
-  assign _0722_ = _0060_ ? 20'h00000 : _0719_;
-  assign _0723_ = \port$600$0  ? _0719_ : _0722_;
-  assign _0724_ = _0054_ ? (* full_case = 32'd1 *) _0723_ : _0721_;
-  assign _0725_ = \$signature__en  ? _0036_ : hpm48;
-  assign _0726_ = _0063_ ? 20'h00000 : _0725_;
-  assign _0727_ = _0000_ ? _0726_ : _0725_;
-  assign _0728_ = _0060_ ? 20'h00000 : _0725_;
-  assign _0729_ = \port$600$0  ? _0725_ : _0728_;
-  assign _0730_ = _0054_ ? (* full_case = 32'd1 *) _0729_ : _0727_;
-  assign _0731_ = \$signature__en  ? _0035_ : hpm47;
-  assign _0732_ = _0063_ ? 20'h00000 : _0731_;
-  assign _0733_ = _0000_ ? _0732_ : _0731_;
-  assign _0734_ = _0060_ ? 20'h00000 : _0731_;
-  assign _0735_ = \port$600$0  ? _0731_ : _0734_;
-  assign _0736_ = _0054_ ? (* full_case = 32'd1 *) _0735_ : _0733_;
-  assign _0737_ = \$signature__en  ? _0033_ : hpm46;
-  assign _0738_ = _0063_ ? 20'h00000 : _0737_;
-  assign _0739_ = _0000_ ? _0738_ : _0737_;
-  assign _0740_ = _0060_ ? 20'h00000 : _0737_;
-  assign _0741_ = \port$600$0  ? _0737_ : _0740_;
-  assign _0742_ = _0054_ ? (* full_case = 32'd1 *) _0741_ : _0739_;
-  assign _0743_ = \$signature__en  ? _0032_ : hpm45;
-  assign _0744_ = _0063_ ? 20'h00000 : _0743_;
-  assign _0745_ = _0000_ ? _0744_ : _0743_;
-  assign _0746_ = _0060_ ? 20'h00000 : _0743_;
-  assign _0747_ = \port$600$0  ? _0743_ : _0746_;
-  assign _0748_ = _0054_ ? (* full_case = 32'd1 *) _0747_ : _0745_;
-  assign _0749_ = \$signature__en  ? _0031_ : hpm44;
-  assign _0750_ = _0063_ ? 20'h00000 : _0749_;
-  assign _0751_ = _0000_ ? _0750_ : _0749_;
-  assign _0752_ = _0060_ ? 20'h00000 : _0749_;
-  assign _0753_ = \port$600$0  ? _0749_ : _0752_;
-  assign _0754_ = _0054_ ? (* full_case = 32'd1 *) _0753_ : _0751_;
-  assign _0755_ = \$signature__en  ? _0030_ : hpm43;
-  assign _0756_ = _0063_ ? 20'h00000 : _0755_;
-  assign _0757_ = _0000_ ? _0756_ : _0755_;
-  assign _0758_ = _0060_ ? 20'h00000 : _0755_;
-  assign _0759_ = \port$600$0  ? _0755_ : _0758_;
-  assign _0760_ = _0054_ ? (* full_case = 32'd1 *) _0759_ : _0757_;
-  assign _0761_ = \$signature__en  ? _0029_ : hpm42;
-  assign _0762_ = _0063_ ? 20'h00000 : _0761_;
-  assign _0763_ = _0000_ ? _0762_ : _0761_;
-  assign _0764_ = _0060_ ? 20'h00000 : _0761_;
-  assign _0765_ = \port$600$0  ? _0761_ : _0764_;
-  assign _0766_ = _0054_ ? (* full_case = 32'd1 *) _0765_ : _0763_;
-  assign _0767_ = \$signature__en  ? _0028_ : hpm41;
-  assign _0768_ = _0063_ ? 20'h00000 : _0767_;
-  assign _0769_ = _0000_ ? _0768_ : _0767_;
-  assign _0770_ = _0060_ ? 20'h00000 : _0767_;
-  assign _0771_ = \port$600$0  ? _0767_ : _0770_;
-  assign _0772_ = _0054_ ? (* full_case = 32'd1 *) _0771_ : _0769_;
-  assign _0773_ = \$signature__en  ? _0027_ : hpm40;
-  assign _0774_ = _0063_ ? 20'h00000 : _0773_;
-  assign _0775_ = _0000_ ? _0774_ : _0773_;
-  assign _0776_ = _0060_ ? 20'h00000 : _0773_;
-  assign _0777_ = \port$600$0  ? _0773_ : _0776_;
-  assign _0778_ = _0054_ ? (* full_case = 32'd1 *) _0777_ : _0775_;
-  assign _0779_ = \$signature__en  ? _0026_ : hpm39;
-  assign _0780_ = _0063_ ? 20'h00000 : _0779_;
-  assign _0781_ = _0000_ ? _0780_ : _0779_;
-  assign _0782_ = _0060_ ? 20'h00000 : _0779_;
-  assign _0783_ = \port$600$0  ? _0779_ : _0782_;
-  assign _0784_ = _0054_ ? (* full_case = 32'd1 *) _0783_ : _0781_;
-  assign _0785_ = \$signature__en  ? _0025_ : hpm38;
-  assign _0786_ = _0063_ ? 20'h00000 : _0785_;
-  assign _0787_ = _0000_ ? _0786_ : _0785_;
-  assign _0788_ = _0060_ ? 20'h00000 : _0785_;
-  assign _0789_ = \port$600$0  ? _0785_ : _0788_;
-  assign _0790_ = _0054_ ? (* full_case = 32'd1 *) _0789_ : _0787_;
-  assign _0791_ = \$signature__en  ? _0024_ : hpm37;
-  assign _0792_ = _0063_ ? 20'h00000 : _0791_;
-  assign _0793_ = _0000_ ? _0792_ : _0791_;
-  assign _0794_ = _0060_ ? 20'h00000 : _0791_;
-  assign _0795_ = \port$600$0  ? _0791_ : _0794_;
-  assign _0796_ = _0054_ ? (* full_case = 32'd1 *) _0795_ : _0793_;
-  assign _0797_ = \$signature__en  ? _0022_ : hpm36;
-  assign _0798_ = _0063_ ? 20'h00000 : _0797_;
-  assign _0799_ = _0000_ ? _0798_ : _0797_;
-  assign _0800_ = _0060_ ? 20'h00000 : _0797_;
-  assign _0801_ = \port$600$0  ? _0797_ : _0800_;
-  assign _0802_ = _0054_ ? (* full_case = 32'd1 *) _0801_ : _0799_;
-  assign _0803_ = \$signature__en  ? _0021_ : hpm35;
-  assign _0804_ = _0063_ ? 20'h00000 : _0803_;
-  assign _0805_ = _0000_ ? _0804_ : _0803_;
-  assign _0806_ = _0060_ ? 20'h00000 : _0803_;
-  assign _0807_ = \port$600$0  ? _0803_ : _0806_;
-  assign _0808_ = _0054_ ? (* full_case = 32'd1 *) _0807_ : _0805_;
-  assign _0809_ = \$signature__en  ? _0020_ : hpm34;
-  assign _0810_ = _0063_ ? 20'h00000 : _0809_;
-  assign _0811_ = _0000_ ? _0810_ : _0809_;
-  assign _0812_ = _0060_ ? 20'h00000 : _0809_;
-  assign _0813_ = \port$600$0  ? _0809_ : _0812_;
-  assign _0814_ = _0054_ ? (* full_case = 32'd1 *) _0813_ : _0811_;
-  assign _0815_ = \$signature__en  ? _0019_ : hpm33;
-  assign _0816_ = _0063_ ? 20'h00000 : _0815_;
-  assign _0817_ = _0000_ ? _0816_ : _0815_;
-  assign _0818_ = _0060_ ? 20'h00000 : _0815_;
-  assign _0819_ = \port$600$0  ? _0815_ : _0818_;
-  assign _0820_ = _0054_ ? (* full_case = 32'd1 *) _0819_ : _0817_;
-  assign _0821_ = \$signature__en  ? _0018_ : hpm32;
-  assign _0822_ = _0063_ ? 20'h00000 : _0821_;
-  assign _0823_ = _0000_ ? _0822_ : _0821_;
-  assign _0824_ = _0060_ ? 20'h00000 : _0821_;
-  assign _0825_ = \port$600$0  ? _0821_ : _0824_;
-  assign _0826_ = _0054_ ? (* full_case = 32'd1 *) _0825_ : _0823_;
-  assign _0827_ = \$signature__en  ? _0017_ : hpm31;
-  assign _0828_ = _0063_ ? 20'h00000 : _0827_;
-  assign _0829_ = _0000_ ? _0828_ : _0827_;
-  assign _0830_ = _0060_ ? 20'h00000 : _0827_;
-  assign _0831_ = \port$600$0  ? _0827_ : _0830_;
-  assign _0832_ = _0054_ ? (* full_case = 32'd1 *) _0831_ : _0829_;
-  assign _0833_ = \$signature__en  ? _0016_ : hpm30;
-  assign _0834_ = _0063_ ? 20'h00000 : _0833_;
-  assign _0835_ = _0000_ ? _0834_ : _0833_;
-  assign _0836_ = _0060_ ? 20'h00000 : _0833_;
-  assign _0837_ = \port$600$0  ? _0833_ : _0836_;
-  assign _0838_ = _0054_ ? (* full_case = 32'd1 *) _0837_ : _0835_;
-  assign _0839_ = \$signature__en  ? _0015_ : hpm29;
-  assign _0840_ = _0063_ ? 20'h00000 : _0839_;
-  assign _0841_ = _0000_ ? _0840_ : _0839_;
-  assign _0842_ = _0060_ ? 20'h00000 : _0839_;
-  assign _0843_ = \port$600$0  ? _0839_ : _0842_;
-  assign _0844_ = _0054_ ? (* full_case = 32'd1 *) _0843_ : _0841_;
-  assign _0845_ = \$signature__en  ? _0014_ : hpm28;
-  assign _0846_ = _0063_ ? 20'h00000 : _0845_;
-  assign _0847_ = _0000_ ? _0846_ : _0845_;
-  assign _0848_ = _0060_ ? 20'h00000 : _0845_;
-  assign _0849_ = \port$600$0  ? _0845_ : _0848_;
-  assign _0850_ = _0054_ ? (* full_case = 32'd1 *) _0849_ : _0847_;
-  assign _0851_ = \$signature__en  ? _0013_ : hpm27;
-  assign _0852_ = _0063_ ? 20'h00000 : _0851_;
-  assign _0853_ = _0000_ ? _0852_ : _0851_;
-  assign _0854_ = _0060_ ? 20'h00000 : _0851_;
-  assign _0855_ = \port$600$0  ? _0851_ : _0854_;
-  assign _0856_ = _0054_ ? (* full_case = 32'd1 *) _0855_ : _0853_;
-  assign _0857_ = \$signature__en  ? _0011_ : hpm26;
-  assign _0858_ = _0063_ ? 20'h00000 : _0857_;
-  assign _0859_ = _0000_ ? _0858_ : _0857_;
-  assign _0860_ = _0060_ ? 20'h00000 : _0857_;
-  assign _0861_ = \port$600$0  ? _0857_ : _0860_;
-  assign _0862_ = _0054_ ? (* full_case = 32'd1 *) _0861_ : _0859_;
-  assign _0863_ = \$signature__en  ? _0010_ : hpm25;
-  assign _0864_ = _0063_ ? 20'h00000 : _0863_;
-  assign _0865_ = _0000_ ? _0864_ : _0863_;
-  assign _0866_ = _0060_ ? 20'h00000 : _0863_;
-  assign _0867_ = \port$600$0  ? _0863_ : _0866_;
-  assign _0868_ = _0054_ ? (* full_case = 32'd1 *) _0867_ : _0865_;
-  assign _0869_ = \$signature__en  ? _0009_ : hpm24;
-  assign _0870_ = _0063_ ? 20'h00000 : _0869_;
-  assign _0871_ = _0000_ ? _0870_ : _0869_;
-  assign _0872_ = _0060_ ? 20'h00000 : _0869_;
-  assign _0873_ = \port$600$0  ? _0869_ : _0872_;
-  assign _0874_ = _0054_ ? (* full_case = 32'd1 *) _0873_ : _0871_;
-  assign _0875_ = \$signature__en  ? _0008_ : hpm23;
-  assign _0876_ = _0063_ ? 20'h00000 : _0875_;
-  assign _0877_ = _0000_ ? _0876_ : _0875_;
-  assign _0878_ = _0060_ ? 20'h00000 : _0875_;
-  assign _0879_ = \port$600$0  ? _0875_ : _0878_;
-  assign _0880_ = _0054_ ? (* full_case = 32'd1 *) _0879_ : _0877_;
-  assign _0881_ = \$signature__en  ? _0007_ : hpm22;
-  assign _0882_ = _0063_ ? 20'h00000 : _0881_;
-  assign _0883_ = _0000_ ? _0882_ : _0881_;
-  assign _0884_ = _0060_ ? 20'h00000 : _0881_;
-  assign _0885_ = \port$600$0  ? _0881_ : _0884_;
-  assign _0886_ = _0054_ ? (* full_case = 32'd1 *) _0885_ : _0883_;
-  assign _0887_ = \$signature__en  ? _0006_ : hpm21;
-  assign _0888_ = _0063_ ? 20'h00000 : _0887_;
-  assign _0889_ = _0000_ ? _0888_ : _0887_;
-  assign _0890_ = _0060_ ? 20'h00000 : _0887_;
-  assign _0891_ = \port$600$0  ? _0887_ : _0890_;
-  assign _0892_ = _0054_ ? (* full_case = 32'd1 *) _0891_ : _0889_;
-  assign _0893_ = \$signature__en  ? _0005_ : hpm20;
-  assign _0894_ = _0063_ ? 20'h00000 : _0893_;
-  assign _0895_ = _0000_ ? _0894_ : _0893_;
-  assign _0896_ = _0060_ ? 20'h00000 : _0893_;
-  assign _0897_ = \port$600$0  ? _0893_ : _0896_;
-  assign _0898_ = _0054_ ? (* full_case = 32'd1 *) _0897_ : _0895_;
-  assign _0899_ = \$signature__en  ? _0004_ : hpm19;
-  assign _0900_ = _0063_ ? 20'h00000 : _0899_;
-  assign _0901_ = _0000_ ? _0900_ : _0899_;
-  assign _0902_ = _0060_ ? 20'h00000 : _0899_;
-  assign _0903_ = \port$600$0  ? _0899_ : _0902_;
-  assign _0904_ = _0054_ ? (* full_case = 32'd1 *) _0903_ : _0901_;
-  assign _0905_ = \$signature__en  ? _0003_ : hpm18;
-  assign _0906_ = _0063_ ? 20'h00000 : _0905_;
-  assign _0907_ = _0000_ ? _0906_ : _0905_;
-  assign _0908_ = _0060_ ? 20'h00000 : _0905_;
-  assign _0909_ = \port$600$0  ? _0905_ : _0908_;
-  assign _0910_ = _0054_ ? (* full_case = 32'd1 *) _0909_ : _0907_;
-  assign _0911_ = \$signature__en  ? _0002_ : hpm17;
-  assign _0912_ = _0063_ ? 20'h00000 : _0911_;
-  assign _0913_ = _0000_ ? _0912_ : _0911_;
-  assign _0914_ = _0060_ ? 20'h00000 : _0911_;
-  assign _0915_ = \port$600$0  ? _0911_ : _0914_;
-  assign _0916_ = _0054_ ? (* full_case = 32'd1 *) _0915_ : _0913_;
-  assign _0917_ = \$signature__en  ? _0455_ : hpm16;
-  assign _0918_ = _0063_ ? 20'h00000 : _0917_;
-  assign _0919_ = _0000_ ? _0918_ : _0917_;
-  assign _0920_ = _0060_ ? 20'h00000 : _0917_;
-  assign _0921_ = \port$600$0  ? _0917_ : _0920_;
-  assign _0922_ = _0054_ ? (* full_case = 32'd1 *) _0921_ : _0919_;
-  assign _0923_ = \$signature__en  ? _0454_ : hpm15;
-  assign _0924_ = _0063_ ? 20'h00000 : _0923_;
-  assign _0925_ = _0000_ ? _0924_ : _0923_;
-  assign _0926_ = _0060_ ? 20'h00000 : _0923_;
-  assign _0927_ = \port$600$0  ? _0923_ : _0926_;
-  assign _0928_ = _0054_ ? (* full_case = 32'd1 *) _0927_ : _0925_;
-  assign _0929_ = \$signature__en  ? _0453_ : hpm14;
-  assign _0930_ = _0063_ ? 20'h00000 : _0929_;
-  assign _0931_ = _0000_ ? _0930_ : _0929_;
-  assign _0932_ = _0060_ ? 20'h00000 : _0929_;
-  assign _0933_ = \port$600$0  ? _0929_ : _0932_;
-  assign _0934_ = _0054_ ? (* full_case = 32'd1 *) _0933_ : _0931_;
-  assign _0935_ = \$signature__en  ? _0452_ : hpm13;
-  assign _0936_ = _0063_ ? 20'h00000 : _0935_;
-  assign _0937_ = _0000_ ? _0936_ : _0935_;
-  assign _0938_ = _0060_ ? 20'h00000 : _0935_;
-  assign _0939_ = \port$600$0  ? _0935_ : _0938_;
-  assign _0940_ = _0054_ ? (* full_case = 32'd1 *) _0939_ : _0937_;
-  assign _0941_ = \$signature__en  ? _0451_ : hpm12;
-  assign _0942_ = _0063_ ? 20'h00000 : _0941_;
-  assign _0943_ = _0000_ ? _0942_ : _0941_;
-  assign _0944_ = _0060_ ? 20'h00000 : _0941_;
-  assign _0945_ = \port$600$0  ? _0941_ : _0944_;
-  assign _0946_ = _0054_ ? (* full_case = 32'd1 *) _0945_ : _0943_;
-  assign _0947_ = \$signature__en  ? _0450_ : hpm11;
-  assign _0948_ = _0063_ ? 20'h00000 : _0947_;
-  assign _0949_ = _0000_ ? _0948_ : _0947_;
-  assign _0950_ = _0060_ ? 20'h00000 : _0947_;
-  assign _0951_ = \port$600$0  ? _0947_ : _0950_;
-  assign _0952_ = _0054_ ? (* full_case = 32'd1 *) _0951_ : _0949_;
-  assign _0953_ = \$signature__en  ? _0449_ : hpm10;
-  assign _0954_ = _0063_ ? 20'h00000 : _0953_;
-  assign _0955_ = _0000_ ? _0954_ : _0953_;
-  assign _0956_ = _0060_ ? 20'h00000 : _0953_;
-  assign _0957_ = \port$600$0  ? _0953_ : _0956_;
-  assign _0958_ = _0054_ ? (* full_case = 32'd1 *) _0957_ : _0955_;
-  assign _0959_ = \$signature__en  ? _0448_ : hpm9;
-  assign _0960_ = _0063_ ? 20'h00000 : _0959_;
-  assign _0961_ = _0000_ ? _0960_ : _0959_;
-  assign _0962_ = _0060_ ? 20'h00000 : _0959_;
-  assign _0963_ = \port$600$0  ? _0959_ : _0962_;
-  assign _0964_ = _0054_ ? (* full_case = 32'd1 *) _0963_ : _0961_;
-  assign _0965_ = \$signature__en  ? _0447_ : hpm8;
-  assign _0966_ = _0063_ ? 20'h00000 : _0965_;
-  assign _0967_ = _0000_ ? _0966_ : _0965_;
-  assign _0968_ = _0060_ ? 20'h00000 : _0965_;
-  assign _0969_ = \port$600$0  ? _0965_ : _0968_;
-  assign _0970_ = _0054_ ? (* full_case = 32'd1 *) _0969_ : _0967_;
-  assign _0971_ = \$signature__en  ? _0446_ : hpm7;
-  assign _0972_ = _0063_ ? 20'h00000 : _0971_;
-  assign _0973_ = _0000_ ? _0972_ : _0971_;
-  assign _0974_ = _0060_ ? 20'h00000 : _0971_;
-  assign _0975_ = \port$600$0  ? _0971_ : _0974_;
-  assign _0976_ = _0054_ ? (* full_case = 32'd1 *) _0975_ : _0973_;
-  assign _0977_ = \$signature__en  ? _0445_ : hpm6;
-  assign _0978_ = _0063_ ? 20'h00000 : _0977_;
-  assign _0979_ = _0000_ ? _0978_ : _0977_;
-  assign _0980_ = _0060_ ? 20'h00000 : _0977_;
-  assign _0981_ = \port$600$0  ? _0977_ : _0980_;
-  assign _0982_ = _0054_ ? (* full_case = 32'd1 *) _0981_ : _0979_;
-  assign _0983_ = \$signature__en  ? _0444_ : hpm5;
-  assign _0984_ = _0063_ ? 20'h00000 : _0983_;
-  assign _0985_ = _0000_ ? _0984_ : _0983_;
-  assign _0986_ = _0060_ ? 20'h00000 : _0983_;
-  assign _0987_ = \port$600$0  ? _0983_ : _0986_;
-  assign _0988_ = _0054_ ? (* full_case = 32'd1 *) _0987_ : _0985_;
-  assign _0989_ = \$signature__en  ? _0443_ : hpm4;
-  assign _0990_ = _0063_ ? 20'h00000 : _0989_;
-  assign _0991_ = _0000_ ? _0990_ : _0989_;
-  assign _0992_ = _0060_ ? 20'h00000 : _0989_;
-  assign _0993_ = \port$600$0  ? _0989_ : _0992_;
-  assign _0994_ = _0054_ ? (* full_case = 32'd1 *) _0993_ : _0991_;
-  assign _0995_ = \$signature__en  ? _0442_ : hpm3;
-  assign _0996_ = _0063_ ? 20'h00000 : _0995_;
-  assign _0997_ = _0000_ ? _0996_ : _0995_;
-  assign _0998_ = _0060_ ? 20'h00000 : _0995_;
-  assign _0999_ = \port$600$0  ? _0995_ : _0998_;
-  assign _1000_ = _0054_ ? (* full_case = 32'd1 *) _0999_ : _0997_;
-  assign _1001_ = \$signature__en  ? _0441_ : hpm2;
-  assign _1002_ = _0063_ ? 20'h00000 : _1001_;
-  assign _1003_ = _0000_ ? _1002_ : _1001_;
-  assign _1004_ = _0060_ ? 20'h00000 : _1001_;
-  assign _1005_ = \port$600$0  ? _1001_ : _1004_;
-  assign _1006_ = _0054_ ? (* full_case = 32'd1 *) _1005_ : _1003_;
-  assign _1007_ = \$signature__en  ? _0440_ : hpm1;
-  assign _1008_ = _0063_ ? 20'h00000 : _1007_;
-  assign _1009_ = _0000_ ? _1008_ : _1007_;
-  assign _1010_ = _0060_ ? 20'h00000 : _1007_;
-  assign _1011_ = \port$600$0  ? _1007_ : _1010_;
-  assign _1012_ = _0054_ ? (* full_case = 32'd1 *) _1011_ : _1009_;
-  assign _1013_ = \$signature__en  ? _0439_ : hpm0;
-  assign _1014_ = _0063_ ? 20'h00000 : _1013_;
-  assign _1015_ = _0000_ ? _1014_ : _1013_;
+  assign _0600_ = state == 3'h3;
+  assign _0628_ = _0074_ ? 3'h3 : 3'hx;
+  assign _0602_ = state == 3'h2;
+  assign _0629_ = _0072_ ? 3'h3 : 3'hx;
+  assign _0630_ = _0070_ ? _0629_ : 3'hx;
+  assign _0607_ = state == 3'h1;
+  assign _0631_ = _0063_ ? 3'h1 : 3'hx;
+  assign _0632_ = _0060_ ? 3'h1 : 3'h0;
+  assign _0633_ = \port$600$0  ? 3'h0 : _0632_;
+  assign _0634_ = _0054_ ? (* full_case = 32'd1 *) _0633_ : _0626_;
+  assign _0635_ = \port$600$0  ? 1'h0 : _0053_;
+  assign _0636_ = _0054_ ? _0635_ : _0053_;
+  assign _0637_ = \$signature__en  ? _0052_ : hpm63;
+  assign _0638_ = _0063_ ? 20'h00000 : _0637_;
+  assign _0639_ = _0000_ ? _0638_ : _0637_;
+  assign _0640_ = _0060_ ? 20'h00000 : _0637_;
+  assign _0641_ = \port$600$0  ? _0637_ : _0640_;
+  assign _0642_ = _0054_ ? (* full_case = 32'd1 *) _0641_ : _0639_;
+  assign _0643_ = \$signature__en  ? _0051_ : hpm62;
+  assign _0644_ = _0063_ ? 20'h00000 : _0643_;
+  assign _0645_ = _0000_ ? _0644_ : _0643_;
+  assign _0646_ = _0060_ ? 20'h00000 : _0643_;
+  assign _0647_ = \port$600$0  ? _0643_ : _0646_;
+  assign _0648_ = _0054_ ? (* full_case = 32'd1 *) _0647_ : _0645_;
+  assign _0649_ = \$signature__en  ? _0050_ : hpm61;
+  assign _0650_ = _0063_ ? 20'h00000 : _0649_;
+  assign _0651_ = _0000_ ? _0650_ : _0649_;
+  assign _0652_ = _0060_ ? 20'h00000 : _0649_;
+  assign _0653_ = \port$600$0  ? _0649_ : _0652_;
+  assign _0654_ = _0054_ ? (* full_case = 32'd1 *) _0653_ : _0651_;
+  assign _0655_ = \$signature__en  ? _0049_ : hpm60;
+  assign _0656_ = _0063_ ? 20'h00000 : _0655_;
+  assign _0657_ = _0000_ ? _0656_ : _0655_;
+  assign _0658_ = _0060_ ? 20'h00000 : _0655_;
+  assign _0659_ = \port$600$0  ? _0655_ : _0658_;
+  assign _0660_ = _0054_ ? (* full_case = 32'd1 *) _0659_ : _0657_;
+  assign _0661_ = \$signature__en  ? _0048_ : hpm59;
+  assign _0662_ = _0063_ ? 20'h00000 : _0661_;
+  assign _0663_ = _0000_ ? _0662_ : _0661_;
+  assign _0664_ = _0060_ ? 20'h00000 : _0661_;
+  assign _0665_ = \port$600$0  ? _0661_ : _0664_;
+  assign _0666_ = _0054_ ? (* full_case = 32'd1 *) _0665_ : _0663_;
+  assign _0667_ = \$signature__en  ? _0047_ : hpm58;
+  assign _0668_ = _0063_ ? 20'h00000 : _0667_;
+  assign _0669_ = _0000_ ? _0668_ : _0667_;
+  assign _0670_ = _0060_ ? 20'h00000 : _0667_;
+  assign _0671_ = \port$600$0  ? _0667_ : _0670_;
+  assign _0672_ = _0054_ ? (* full_case = 32'd1 *) _0671_ : _0669_;
+  assign _0673_ = \$signature__en  ? _0046_ : hpm57;
+  assign _0674_ = _0063_ ? 20'h00000 : _0673_;
+  assign _0675_ = _0000_ ? _0674_ : _0673_;
+  assign _0676_ = _0060_ ? 20'h00000 : _0673_;
+  assign _0677_ = \port$600$0  ? _0673_ : _0676_;
+  assign _0678_ = _0054_ ? (* full_case = 32'd1 *) _0677_ : _0675_;
+  assign _0679_ = \$signature__en  ? _0044_ : hpm56;
+  assign _0680_ = _0063_ ? 20'h00000 : _0679_;
+  assign _0681_ = _0000_ ? _0680_ : _0679_;
+  assign _0682_ = _0060_ ? 20'h00000 : _0679_;
+  assign _0683_ = \port$600$0  ? _0679_ : _0682_;
+  assign _0684_ = _0054_ ? (* full_case = 32'd1 *) _0683_ : _0681_;
+  assign _0685_ = \$signature__en  ? _0043_ : hpm55;
+  assign _0686_ = _0063_ ? 20'h00000 : _0685_;
+  assign _0687_ = _0000_ ? _0686_ : _0685_;
+  assign _0688_ = _0060_ ? 20'h00000 : _0685_;
+  assign _0689_ = \port$600$0  ? _0685_ : _0688_;
+  assign _0690_ = _0054_ ? (* full_case = 32'd1 *) _0689_ : _0687_;
+  assign _0691_ = \$signature__en  ? _0042_ : hpm54;
+  assign _0692_ = _0063_ ? 20'h00000 : _0691_;
+  assign _0693_ = _0000_ ? _0692_ : _0691_;
+  assign _0694_ = _0060_ ? 20'h00000 : _0691_;
+  assign _0695_ = \port$600$0  ? _0691_ : _0694_;
+  assign _0696_ = _0054_ ? (* full_case = 32'd1 *) _0695_ : _0693_;
+  assign _0697_ = \$signature__en  ? _0041_ : hpm53;
+  assign _0698_ = _0063_ ? 20'h00000 : _0697_;
+  assign _0699_ = _0000_ ? _0698_ : _0697_;
+  assign _0700_ = _0060_ ? 20'h00000 : _0697_;
+  assign _0701_ = \port$600$0  ? _0697_ : _0700_;
+  assign _0702_ = _0054_ ? (* full_case = 32'd1 *) _0701_ : _0699_;
+  assign _0703_ = \$signature__en  ? _0040_ : hpm52;
+  assign _0704_ = _0063_ ? 20'h00000 : _0703_;
+  assign _0705_ = _0000_ ? _0704_ : _0703_;
+  assign _0706_ = _0060_ ? 20'h00000 : _0703_;
+  assign _0707_ = \port$600$0  ? _0703_ : _0706_;
+  assign _0708_ = _0054_ ? (* full_case = 32'd1 *) _0707_ : _0705_;
+  assign _0709_ = \$signature__en  ? _0039_ : hpm51;
+  assign _0710_ = _0063_ ? 20'h00000 : _0709_;
+  assign _0711_ = _0000_ ? _0710_ : _0709_;
+  assign _0712_ = _0060_ ? 20'h00000 : _0709_;
+  assign _0713_ = \port$600$0  ? _0709_ : _0712_;
+  assign _0714_ = _0054_ ? (* full_case = 32'd1 *) _0713_ : _0711_;
+  assign _0715_ = \$signature__en  ? _0038_ : hpm50;
+  assign _0716_ = _0063_ ? 20'h00000 : _0715_;
+  assign _0717_ = _0000_ ? _0716_ : _0715_;
+  assign _0718_ = _0060_ ? 20'h00000 : _0715_;
+  assign _0719_ = \port$600$0  ? _0715_ : _0718_;
+  assign _0720_ = _0054_ ? (* full_case = 32'd1 *) _0719_ : _0717_;
+  assign _0721_ = \$signature__en  ? _0037_ : hpm49;
+  assign _0722_ = _0063_ ? 20'h00000 : _0721_;
+  assign _0723_ = _0000_ ? _0722_ : _0721_;
+  assign _0724_ = _0060_ ? 20'h00000 : _0721_;
+  assign _0725_ = \port$600$0  ? _0721_ : _0724_;
+  assign _0726_ = _0054_ ? (* full_case = 32'd1 *) _0725_ : _0723_;
+  assign _0727_ = \$signature__en  ? _0036_ : hpm48;
+  assign _0728_ = _0063_ ? 20'h00000 : _0727_;
+  assign _0729_ = _0000_ ? _0728_ : _0727_;
+  assign _0730_ = _0060_ ? 20'h00000 : _0727_;
+  assign _0731_ = \port$600$0  ? _0727_ : _0730_;
+  assign _0732_ = _0054_ ? (* full_case = 32'd1 *) _0731_ : _0729_;
+  assign _0733_ = \$signature__en  ? _0035_ : hpm47;
+  assign _0734_ = _0063_ ? 20'h00000 : _0733_;
+  assign _0735_ = _0000_ ? _0734_ : _0733_;
+  assign _0736_ = _0060_ ? 20'h00000 : _0733_;
+  assign _0737_ = \port$600$0  ? _0733_ : _0736_;
+  assign _0738_ = _0054_ ? (* full_case = 32'd1 *) _0737_ : _0735_;
+  assign _0739_ = \$signature__en  ? _0033_ : hpm46;
+  assign _0740_ = _0063_ ? 20'h00000 : _0739_;
+  assign _0741_ = _0000_ ? _0740_ : _0739_;
+  assign _0742_ = _0060_ ? 20'h00000 : _0739_;
+  assign _0743_ = \port$600$0  ? _0739_ : _0742_;
+  assign _0744_ = _0054_ ? (* full_case = 32'd1 *) _0743_ : _0741_;
+  assign _0745_ = \$signature__en  ? _0032_ : hpm45;
+  assign _0746_ = _0063_ ? 20'h00000 : _0745_;
+  assign _0747_ = _0000_ ? _0746_ : _0745_;
+  assign _0748_ = _0060_ ? 20'h00000 : _0745_;
+  assign _0749_ = \port$600$0  ? _0745_ : _0748_;
+  assign _0750_ = _0054_ ? (* full_case = 32'd1 *) _0749_ : _0747_;
+  assign _0751_ = \$signature__en  ? _0031_ : hpm44;
+  assign _0752_ = _0063_ ? 20'h00000 : _0751_;
+  assign _0753_ = _0000_ ? _0752_ : _0751_;
+  assign _0754_ = _0060_ ? 20'h00000 : _0751_;
+  assign _0755_ = \port$600$0  ? _0751_ : _0754_;
+  assign _0756_ = _0054_ ? (* full_case = 32'd1 *) _0755_ : _0753_;
+  assign _0757_ = \$signature__en  ? _0030_ : hpm43;
+  assign _0758_ = _0063_ ? 20'h00000 : _0757_;
+  assign _0759_ = _0000_ ? _0758_ : _0757_;
+  assign _0760_ = _0060_ ? 20'h00000 : _0757_;
+  assign _0761_ = \port$600$0  ? _0757_ : _0760_;
+  assign _0762_ = _0054_ ? (* full_case = 32'd1 *) _0761_ : _0759_;
+  assign _0763_ = \$signature__en  ? _0029_ : hpm42;
+  assign _0764_ = _0063_ ? 20'h00000 : _0763_;
+  assign _0765_ = _0000_ ? _0764_ : _0763_;
+  assign _0766_ = _0060_ ? 20'h00000 : _0763_;
+  assign _0767_ = \port$600$0  ? _0763_ : _0766_;
+  assign _0768_ = _0054_ ? (* full_case = 32'd1 *) _0767_ : _0765_;
+  assign _0769_ = \$signature__en  ? _0028_ : hpm41;
+  assign _0770_ = _0063_ ? 20'h00000 : _0769_;
+  assign _0771_ = _0000_ ? _0770_ : _0769_;
+  assign _0772_ = _0060_ ? 20'h00000 : _0769_;
+  assign _0773_ = \port$600$0  ? _0769_ : _0772_;
+  assign _0774_ = _0054_ ? (* full_case = 32'd1 *) _0773_ : _0771_;
+  assign _0775_ = \$signature__en  ? _0027_ : hpm40;
+  assign _0776_ = _0063_ ? 20'h00000 : _0775_;
+  assign _0777_ = _0000_ ? _0776_ : _0775_;
+  assign _0778_ = _0060_ ? 20'h00000 : _0775_;
+  assign _0779_ = \port$600$0  ? _0775_ : _0778_;
+  assign _0780_ = _0054_ ? (* full_case = 32'd1 *) _0779_ : _0777_;
+  assign _0781_ = \$signature__en  ? _0026_ : hpm39;
+  assign _0782_ = _0063_ ? 20'h00000 : _0781_;
+  assign _0783_ = _0000_ ? _0782_ : _0781_;
+  assign _0784_ = _0060_ ? 20'h00000 : _0781_;
+  assign _0785_ = \port$600$0  ? _0781_ : _0784_;
+  assign _0786_ = _0054_ ? (* full_case = 32'd1 *) _0785_ : _0783_;
+  assign _0787_ = \$signature__en  ? _0025_ : hpm38;
+  assign _0788_ = _0063_ ? 20'h00000 : _0787_;
+  assign _0789_ = _0000_ ? _0788_ : _0787_;
+  assign _0790_ = _0060_ ? 20'h00000 : _0787_;
+  assign _0791_ = \port$600$0  ? _0787_ : _0790_;
+  assign _0792_ = _0054_ ? (* full_case = 32'd1 *) _0791_ : _0789_;
+  assign _0793_ = \$signature__en  ? _0024_ : hpm37;
+  assign _0794_ = _0063_ ? 20'h00000 : _0793_;
+  assign _0795_ = _0000_ ? _0794_ : _0793_;
+  assign _0796_ = _0060_ ? 20'h00000 : _0793_;
+  assign _0797_ = \port$600$0  ? _0793_ : _0796_;
+  assign _0798_ = _0054_ ? (* full_case = 32'd1 *) _0797_ : _0795_;
+  assign _0799_ = \$signature__en  ? _0022_ : hpm36;
+  assign _0800_ = _0063_ ? 20'h00000 : _0799_;
+  assign _0801_ = _0000_ ? _0800_ : _0799_;
+  assign _0802_ = _0060_ ? 20'h00000 : _0799_;
+  assign _0803_ = \port$600$0  ? _0799_ : _0802_;
+  assign _0804_ = _0054_ ? (* full_case = 32'd1 *) _0803_ : _0801_;
+  assign _0805_ = \$signature__en  ? _0021_ : hpm35;
+  assign _0806_ = _0063_ ? 20'h00000 : _0805_;
+  assign _0807_ = _0000_ ? _0806_ : _0805_;
+  assign _0808_ = _0060_ ? 20'h00000 : _0805_;
+  assign _0809_ = \port$600$0  ? _0805_ : _0808_;
+  assign _0810_ = _0054_ ? (* full_case = 32'd1 *) _0809_ : _0807_;
+  assign _0811_ = \$signature__en  ? _0020_ : hpm34;
+  assign _0812_ = _0063_ ? 20'h00000 : _0811_;
+  assign _0813_ = _0000_ ? _0812_ : _0811_;
+  assign _0814_ = _0060_ ? 20'h00000 : _0811_;
+  assign _0815_ = \port$600$0  ? _0811_ : _0814_;
+  assign _0816_ = _0054_ ? (* full_case = 32'd1 *) _0815_ : _0813_;
+  assign _0817_ = \$signature__en  ? _0019_ : hpm33;
+  assign _0818_ = _0063_ ? 20'h00000 : _0817_;
+  assign _0819_ = _0000_ ? _0818_ : _0817_;
+  assign _0820_ = _0060_ ? 20'h00000 : _0817_;
+  assign _0821_ = \port$600$0  ? _0817_ : _0820_;
+  assign _0822_ = _0054_ ? (* full_case = 32'd1 *) _0821_ : _0819_;
+  assign _0823_ = \$signature__en  ? _0018_ : hpm32;
+  assign _0824_ = _0063_ ? 20'h00000 : _0823_;
+  assign _0825_ = _0000_ ? _0824_ : _0823_;
+  assign _0826_ = _0060_ ? 20'h00000 : _0823_;
+  assign _0827_ = \port$600$0  ? _0823_ : _0826_;
+  assign _0828_ = _0054_ ? (* full_case = 32'd1 *) _0827_ : _0825_;
+  assign _0829_ = \$signature__en  ? _0017_ : hpm31;
+  assign _0830_ = _0063_ ? 20'h00000 : _0829_;
+  assign _0831_ = _0000_ ? _0830_ : _0829_;
+  assign _0832_ = _0060_ ? 20'h00000 : _0829_;
+  assign _0833_ = \port$600$0  ? _0829_ : _0832_;
+  assign _0834_ = _0054_ ? (* full_case = 32'd1 *) _0833_ : _0831_;
+  assign _0835_ = \$signature__en  ? _0016_ : hpm30;
+  assign _0836_ = _0063_ ? 20'h00000 : _0835_;
+  assign _0837_ = _0000_ ? _0836_ : _0835_;
+  assign _0838_ = _0060_ ? 20'h00000 : _0835_;
+  assign _0839_ = \port$600$0  ? _0835_ : _0838_;
+  assign _0840_ = _0054_ ? (* full_case = 32'd1 *) _0839_ : _0837_;
+  assign _0841_ = \$signature__en  ? _0015_ : hpm29;
+  assign _0842_ = _0063_ ? 20'h00000 : _0841_;
+  assign _0843_ = _0000_ ? _0842_ : _0841_;
+  assign _0844_ = _0060_ ? 20'h00000 : _0841_;
+  assign _0845_ = \port$600$0  ? _0841_ : _0844_;
+  assign _0846_ = _0054_ ? (* full_case = 32'd1 *) _0845_ : _0843_;
+  assign _0847_ = \$signature__en  ? _0014_ : hpm28;
+  assign _0848_ = _0063_ ? 20'h00000 : _0847_;
+  assign _0849_ = _0000_ ? _0848_ : _0847_;
+  assign _0850_ = _0060_ ? 20'h00000 : _0847_;
+  assign _0851_ = \port$600$0  ? _0847_ : _0850_;
+  assign _0852_ = _0054_ ? (* full_case = 32'd1 *) _0851_ : _0849_;
+  assign _0853_ = \$signature__en  ? _0013_ : hpm27;
+  assign _0854_ = _0063_ ? 20'h00000 : _0853_;
+  assign _0855_ = _0000_ ? _0854_ : _0853_;
+  assign _0856_ = _0060_ ? 20'h00000 : _0853_;
+  assign _0857_ = \port$600$0  ? _0853_ : _0856_;
+  assign _0858_ = _0054_ ? (* full_case = 32'd1 *) _0857_ : _0855_;
+  assign _0859_ = \$signature__en  ? _0011_ : hpm26;
+  assign _0860_ = _0063_ ? 20'h00000 : _0859_;
+  assign _0861_ = _0000_ ? _0860_ : _0859_;
+  assign _0862_ = _0060_ ? 20'h00000 : _0859_;
+  assign _0863_ = \port$600$0  ? _0859_ : _0862_;
+  assign _0864_ = _0054_ ? (* full_case = 32'd1 *) _0863_ : _0861_;
+  assign _0865_ = \$signature__en  ? _0010_ : hpm25;
+  assign _0866_ = _0063_ ? 20'h00000 : _0865_;
+  assign _0867_ = _0000_ ? _0866_ : _0865_;
+  assign _0868_ = _0060_ ? 20'h00000 : _0865_;
+  assign _0869_ = \port$600$0  ? _0865_ : _0868_;
+  assign _0870_ = _0054_ ? (* full_case = 32'd1 *) _0869_ : _0867_;
+  assign _0871_ = \$signature__en  ? _0009_ : hpm24;
+  assign _0872_ = _0063_ ? 20'h00000 : _0871_;
+  assign _0873_ = _0000_ ? _0872_ : _0871_;
+  assign _0874_ = _0060_ ? 20'h00000 : _0871_;
+  assign _0875_ = \port$600$0  ? _0871_ : _0874_;
+  assign _0876_ = _0054_ ? (* full_case = 32'd1 *) _0875_ : _0873_;
+  assign _0877_ = \$signature__en  ? _0008_ : hpm23;
+  assign _0878_ = _0063_ ? 20'h00000 : _0877_;
+  assign _0879_ = _0000_ ? _0878_ : _0877_;
+  assign _0880_ = _0060_ ? 20'h00000 : _0877_;
+  assign _0881_ = \port$600$0  ? _0877_ : _0880_;
+  assign _0882_ = _0054_ ? (* full_case = 32'd1 *) _0881_ : _0879_;
+  assign _0883_ = \$signature__en  ? _0007_ : hpm22;
+  assign _0884_ = _0063_ ? 20'h00000 : _0883_;
+  assign _0885_ = _0000_ ? _0884_ : _0883_;
+  assign _0886_ = _0060_ ? 20'h00000 : _0883_;
+  assign _0887_ = \port$600$0  ? _0883_ : _0886_;
+  assign _0888_ = _0054_ ? (* full_case = 32'd1 *) _0887_ : _0885_;
+  assign _0889_ = \$signature__en  ? _0006_ : hpm21;
+  assign _0890_ = _0063_ ? 20'h00000 : _0889_;
+  assign _0891_ = _0000_ ? _0890_ : _0889_;
+  assign _0892_ = _0060_ ? 20'h00000 : _0889_;
+  assign _0893_ = \port$600$0  ? _0889_ : _0892_;
+  assign _0894_ = _0054_ ? (* full_case = 32'd1 *) _0893_ : _0891_;
+  assign _0895_ = \$signature__en  ? _0005_ : hpm20;
+  assign _0896_ = _0063_ ? 20'h00000 : _0895_;
+  assign _0897_ = _0000_ ? _0896_ : _0895_;
+  assign _0898_ = _0060_ ? 20'h00000 : _0895_;
+  assign _0899_ = \port$600$0  ? _0895_ : _0898_;
+  assign _0900_ = _0054_ ? (* full_case = 32'd1 *) _0899_ : _0897_;
+  assign _0901_ = \$signature__en  ? _0004_ : hpm19;
+  assign _0902_ = _0063_ ? 20'h00000 : _0901_;
+  assign _0903_ = _0000_ ? _0902_ : _0901_;
+  assign _0904_ = _0060_ ? 20'h00000 : _0901_;
+  assign _0905_ = \port$600$0  ? _0901_ : _0904_;
+  assign _0906_ = _0054_ ? (* full_case = 32'd1 *) _0905_ : _0903_;
+  assign _0907_ = \$signature__en  ? _0003_ : hpm18;
+  assign _0908_ = _0063_ ? 20'h00000 : _0907_;
+  assign _0909_ = _0000_ ? _0908_ : _0907_;
+  assign _0910_ = _0060_ ? 20'h00000 : _0907_;
+  assign _0911_ = \port$600$0  ? _0907_ : _0910_;
+  assign _0912_ = _0054_ ? (* full_case = 32'd1 *) _0911_ : _0909_;
+  assign _0913_ = \$signature__en  ? _0002_ : hpm17;
+  assign _0914_ = _0063_ ? 20'h00000 : _0913_;
+  assign _0915_ = _0000_ ? _0914_ : _0913_;
+  assign _0916_ = _0060_ ? 20'h00000 : _0913_;
+  assign _0917_ = \port$600$0  ? _0913_ : _0916_;
+  assign _0918_ = _0054_ ? (* full_case = 32'd1 *) _0917_ : _0915_;
+  assign _0919_ = \$signature__en  ? _0455_ : hpm16;
+  assign _0920_ = _0063_ ? 20'h00000 : _0919_;
+  assign _0921_ = _0000_ ? _0920_ : _0919_;
+  assign _0922_ = _0060_ ? 20'h00000 : _0919_;
+  assign _0923_ = \port$600$0  ? _0919_ : _0922_;
+  assign _0924_ = _0054_ ? (* full_case = 32'd1 *) _0923_ : _0921_;
+  assign _0925_ = \$signature__en  ? _0454_ : hpm15;
+  assign _0926_ = _0063_ ? 20'h00000 : _0925_;
+  assign _0927_ = _0000_ ? _0926_ : _0925_;
+  assign _0928_ = _0060_ ? 20'h00000 : _0925_;
+  assign _0929_ = \port$600$0  ? _0925_ : _0928_;
+  assign _0930_ = _0054_ ? (* full_case = 32'd1 *) _0929_ : _0927_;
+  assign _0931_ = \$signature__en  ? _0453_ : hpm14;
+  assign _0932_ = _0063_ ? 20'h00000 : _0931_;
+  assign _0933_ = _0000_ ? _0932_ : _0931_;
+  assign _0934_ = _0060_ ? 20'h00000 : _0931_;
+  assign _0935_ = \port$600$0  ? _0931_ : _0934_;
+  assign _0936_ = _0054_ ? (* full_case = 32'd1 *) _0935_ : _0933_;
+  assign _0937_ = \$signature__en  ? _0452_ : hpm13;
+  assign _0938_ = _0063_ ? 20'h00000 : _0937_;
+  assign _0939_ = _0000_ ? _0938_ : _0937_;
+  assign _0940_ = _0060_ ? 20'h00000 : _0937_;
+  assign _0941_ = \port$600$0  ? _0937_ : _0940_;
+  assign _0942_ = _0054_ ? (* full_case = 32'd1 *) _0941_ : _0939_;
+  assign _0943_ = \$signature__en  ? _0451_ : hpm12;
+  assign _0944_ = _0063_ ? 20'h00000 : _0943_;
+  assign _0945_ = _0000_ ? _0944_ : _0943_;
+  assign _0946_ = _0060_ ? 20'h00000 : _0943_;
+  assign _0947_ = \port$600$0  ? _0943_ : _0946_;
+  assign _0948_ = _0054_ ? (* full_case = 32'd1 *) _0947_ : _0945_;
+  assign _0949_ = \$signature__en  ? _0450_ : hpm11;
+  assign _0950_ = _0063_ ? 20'h00000 : _0949_;
+  assign _0951_ = _0000_ ? _0950_ : _0949_;
+  assign _0952_ = _0060_ ? 20'h00000 : _0949_;
+  assign _0953_ = \port$600$0  ? _0949_ : _0952_;
+  assign _0954_ = _0054_ ? (* full_case = 32'd1 *) _0953_ : _0951_;
+  assign _0955_ = \$signature__en  ? _0449_ : hpm10;
+  assign _0956_ = _0063_ ? 20'h00000 : _0955_;
+  assign _0957_ = _0000_ ? _0956_ : _0955_;
+  assign _0958_ = _0060_ ? 20'h00000 : _0955_;
+  assign _0959_ = \port$600$0  ? _0955_ : _0958_;
+  assign _0960_ = _0054_ ? (* full_case = 32'd1 *) _0959_ : _0957_;
+  assign _0961_ = \$signature__en  ? _0448_ : hpm9;
+  assign _0962_ = _0063_ ? 20'h00000 : _0961_;
+  assign _0963_ = _0000_ ? _0962_ : _0961_;
+  assign _0964_ = _0060_ ? 20'h00000 : _0961_;
+  assign _0965_ = \port$600$0  ? _0961_ : _0964_;
+  assign _0966_ = _0054_ ? (* full_case = 32'd1 *) _0965_ : _0963_;
+  assign _0967_ = \$signature__en  ? _0447_ : hpm8;
+  assign _0968_ = _0063_ ? 20'h00000 : _0967_;
+  assign _0969_ = _0000_ ? _0968_ : _0967_;
+  assign _0970_ = _0060_ ? 20'h00000 : _0967_;
+  assign _0971_ = \port$600$0  ? _0967_ : _0970_;
+  assign _0972_ = _0054_ ? (* full_case = 32'd1 *) _0971_ : _0969_;
+  assign _0973_ = \$signature__en  ? _0446_ : hpm7;
+  assign _0974_ = _0063_ ? 20'h00000 : _0973_;
+  assign _0975_ = _0000_ ? _0974_ : _0973_;
+  assign _0976_ = _0060_ ? 20'h00000 : _0973_;
+  assign _0977_ = \port$600$0  ? _0973_ : _0976_;
+  assign _0978_ = _0054_ ? (* full_case = 32'd1 *) _0977_ : _0975_;
+  assign _0979_ = \$signature__en  ? _0445_ : hpm6;
+  assign _0980_ = _0063_ ? 20'h00000 : _0979_;
+  assign _0981_ = _0000_ ? _0980_ : _0979_;
+  assign _0982_ = _0060_ ? 20'h00000 : _0979_;
+  assign _0983_ = \port$600$0  ? _0979_ : _0982_;
+  assign _0984_ = _0054_ ? (* full_case = 32'd1 *) _0983_ : _0981_;
+  assign _0985_ = \$signature__en  ? _0444_ : hpm5;
+  assign _0986_ = _0063_ ? 20'h00000 : _0985_;
+  assign _0987_ = _0000_ ? _0986_ : _0985_;
+  assign _0988_ = _0060_ ? 20'h00000 : _0985_;
+  assign _0989_ = \port$600$0  ? _0985_ : _0988_;
+  assign _0990_ = _0054_ ? (* full_case = 32'd1 *) _0989_ : _0987_;
+  assign _0991_ = \$signature__en  ? _0443_ : hpm4;
+  assign _0992_ = _0063_ ? 20'h00000 : _0991_;
+  assign _0993_ = _0000_ ? _0992_ : _0991_;
+  assign _0994_ = _0060_ ? 20'h00000 : _0991_;
+  assign _0995_ = \port$600$0  ? _0991_ : _0994_;
+  assign _0996_ = _0054_ ? (* full_case = 32'd1 *) _0995_ : _0993_;
+  assign _0997_ = \$signature__en  ? _0442_ : hpm3;
+  assign _0998_ = _0063_ ? 20'h00000 : _0997_;
+  assign _0999_ = _0000_ ? _0998_ : _0997_;
+  assign _1000_ = _0060_ ? 20'h00000 : _0997_;
+  assign _1001_ = \port$600$0  ? _0997_ : _1000_;
+  assign _1002_ = _0054_ ? (* full_case = 32'd1 *) _1001_ : _0999_;
+  assign _1003_ = \$signature__en  ? _0441_ : hpm2;
+  assign _1004_ = _0063_ ? 20'h00000 : _1003_;
+  assign _1005_ = _0000_ ? _1004_ : _1003_;
+  assign _1006_ = _0060_ ? 20'h00000 : _1003_;
+  assign _1007_ = \port$600$0  ? _1003_ : _1006_;
+  assign _1008_ = _0054_ ? (* full_case = 32'd1 *) _1007_ : _1005_;
+  assign _1009_ = \$signature__en  ? _0440_ : hpm1;
+  assign _1010_ = _0063_ ? 20'h00000 : _1009_;
+  assign _1011_ = _0000_ ? _1010_ : _1009_;
+  assign _1012_ = _0060_ ? 20'h00000 : _1009_;
+  assign _1013_ = \port$600$0  ? _1009_ : _1012_;
+  assign _1014_ = _0054_ ? (* full_case = 32'd1 *) _1013_ : _1011_;
+  assign _1015_ = \$signature__en  ? _0439_ : hpm0;
+  assign _1016_ = _0063_ ? 20'h00000 : _1015_;
+  assign _1017_ = _0000_ ? _1016_ : _1015_;
   assign _0000_ = ! state;
-  assign _1016_ = _0060_ ? 20'h00000 : _1013_;
-  assign _1017_ = \port$600$0  ? _1013_ : _1016_;
-  assign _1018_ = _0054_ ? (* full_case = 32'd1 *) _1017_ : _1015_;
-  function [7:0] _2376_;
+  assign _1018_ = _0060_ ? 20'h00000 : _1015_;
+  assign _1019_ = \port$600$0  ? _1015_ : _1018_;
+  assign _1020_ = _0054_ ? (* full_case = 32'd1 *) _1019_ : _1017_;
+  function [7:0] _2378_;
     input [7:0] a;
     input [63:0] b;
     input [7:0] s;
@@ -13618,143 +13697,141 @@ module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , 
     (* parallel_case *)
     casez (s)
       8'b???????1:
-        _2376_ = b[7:0];
+        _2378_ = b[7:0];
       8'b??????1?:
-        _2376_ = b[15:8];
+        _2378_ = b[15:8];
       8'b?????1??:
-        _2376_ = b[23:16];
+        _2378_ = b[23:16];
       8'b????1???:
-        _2376_ = b[31:24];
+        _2378_ = b[31:24];
       8'b???1????:
-        _2376_ = b[39:32];
+        _2378_ = b[39:32];
       8'b??1?????:
-        _2376_ = b[47:40];
+        _2378_ = b[47:40];
       8'b?1??????:
-        _2376_ = b[55:48];
+        _2378_ = b[55:48];
       8'b1???????:
-        _2376_ = b[63:56];
+        _2378_ = b[63:56];
       default:
-        _2376_ = a;
+        _2378_ = a;
     endcase
   endfunction
-  assign _0099_ = _2376_(8'hxx, decoded[79:16], { _1025_, _1024_, _1023_, _1022_, _1021_, _1020_, _1019_, _0082_ });
+  assign _0099_ = _2378_(8'hxx, decoded[79:16], { _1027_, _1026_, _1025_, _1024_, _1023_, _1022_, _1021_, _0082_ });
   assign _0082_ = bpos == (* full_case = 32'd1 *) 3'h7;
-  assign _1019_ = bpos == (* full_case = 32'd1 *) 3'h6;
-  assign _1020_ = bpos == (* full_case = 32'd1 *) 3'h5;
-  assign _1021_ = bpos == (* full_case = 32'd1 *) 3'h4;
-  assign _1022_ = bpos == (* full_case = 32'd1 *) 3'h3;
-  assign _1023_ = bpos == (* full_case = 32'd1 *) 3'h2;
-  assign _1024_ = bpos == (* full_case = 32'd1 *) 3'h1;
-  assign _1025_ = ! (* full_case = 32'd1 *) bpos;
+  assign _1021_ = bpos == (* full_case = 32'd1 *) 3'h6;
+  assign _1022_ = bpos == (* full_case = 32'd1 *) 3'h5;
+  assign _1023_ = bpos == (* full_case = 32'd1 *) 3'h4;
+  assign _1024_ = bpos == (* full_case = 32'd1 *) 3'h3;
+  assign _1025_ = bpos == (* full_case = 32'd1 *) 3'h2;
+  assign _1026_ = bpos == (* full_case = 32'd1 *) 3'h1;
+  assign _1027_ = ! (* full_case = 32'd1 *) bpos;
   assign _0074_ = \$signal$211  == (* full_case = 32'd1 *) 6'h3f;
-  assign _1026_ = _0415_ ? 1'h1 : 1'h0;
-  assign _1027_ = _0419_ ? 1'h1 : _1026_;
-  assign _1028_ = _0423_ ? 1'h1 : _1027_;
-  assign _1029_ = _0103_ ? _1028_ : _1027_;
-  assign loss = _0429_ ? 1'h1 : _1029_;
-  assign _1030_ = _0082_ ? (* full_case = 32'd1 *) 3'hx : _0084_[2:0];
-  assign _1031_ = \$signal$220  ? _1030_ : 3'hx;
-  function [2:0] _2393_;
+  assign _1028_ = _0415_ ? 1'h1 : 1'h0;
+  assign _1029_ = _0419_ ? 1'h1 : _1028_;
+  assign _1030_ = _0423_ ? 1'h1 : _1029_;
+  assign _1031_ = _0103_ ? _1030_ : _1029_;
+  assign loss = _0429_ ? 1'h1 : _1031_;
+  assign _1032_ = _0082_ ? (* full_case = 32'd1 *) 3'hx : _0084_[2:0];
+  assign _1033_ = \$signal$220  ? _1032_ : 3'hx;
+  function [2:0] _2395_;
     input [2:0] a;
     input [5:0] b;
     input [1:0] s;
     (* parallel_case *)
     casez (s)
       2'b?1:
-        _2393_ = b[2:0];
+        _2395_ = b[2:0];
       2'b1?:
-        _2393_ = b[5:3];
+        _2395_ = b[5:3];
       default:
-        _2393_ = a;
+        _2395_ = a;
     endcase
   endfunction
-  assign _1032_ = _2393_(3'hx, { 3'h0, _1031_ }, { _0103_, _0096_ });
-  assign _1033_ = bitpos == 7'h5f;
-  assign _1034_ = bitpos == 7'h5d;
-  assign _1035_ = bitpos == 7'h5c;
-  assign _1036_ = bitpos == 7'h5b;
-  assign _1037_ = bitpos == 7'h5a;
-  assign _1038_ = bitpos == 7'h59;
-  assign _1039_ = bitpos == 7'h58;
-  assign _1040_ = bitpos == 7'h57;
-  assign _1041_ = bitpos == 7'h56;
-  assign _1042_ = bitpos == 7'h55;
-  assign _1043_ = bitpos == 7'h54;
-  assign _1044_ = bitpos == 7'h53;
-  assign _1045_ = bitpos == 7'h52;
-  assign _1046_ = bitpos == 7'h51;
-  assign _1047_ = bitpos == 7'h50;
-  assign _1048_ = bitpos == 7'h4f;
-  assign _1049_ = bitpos == 7'h4e;
-  assign _1050_ = bitpos == 7'h4d;
-  assign _1051_ = bitpos == 7'h4c;
-  assign _1052_ = bitpos == 7'h4b;
-  assign _1053_ = bitpos == 7'h4a;
-  assign _1054_ = bitpos == 7'h49;
-  assign _1055_ = bitpos == 7'h48;
-  assign _1056_ = bitpos == 7'h47;
-  assign _1057_ = bitpos == 7'h46;
-  assign _1058_ = bitpos == 7'h45;
-  assign _1059_ = bitpos == 7'h44;
-  assign _1060_ = bitpos == 7'h43;
-  assign _1061_ = bitpos == 7'h42;
-  assign _1062_ = bitpos == 7'h41;
-  assign _1063_ = bitpos == 7'h40;
-  assign _1064_ = bitpos == 7'h3f;
-  assign _1065_ = bitpos == 7'h3e;
-  assign _1066_ = bitpos == 7'h3d;
-  assign _1067_ = bitpos == 7'h3c;
-  assign _1068_ = bitpos == 7'h3b;
-  assign _1069_ = bitpos == 7'h3a;
-  assign _1070_ = bitpos == 7'h39;
-  assign _1071_ = bitpos == 7'h38;
-  assign _1072_ = bitpos == 7'h37;
-  assign _1073_ = bitpos == 7'h36;
-  assign _1074_ = bitpos == 7'h35;
-  assign _1075_ = bitpos == 7'h34;
-  assign _1076_ = bitpos == 7'h33;
-  assign _1077_ = bitpos == 7'h32;
-  assign _1078_ = bitpos == 7'h31;
-  assign _1079_ = bitpos == 7'h30;
-  assign _1080_ = bitpos == 7'h2f;
-  assign _1081_ = bitpos == 7'h2e;
-  assign _1082_ = bitpos == 7'h2d;
-  assign _1083_ = bitpos == 7'h2c;
-  assign _1084_ = bitpos == 7'h2b;
-  assign _1085_ = bitpos == 7'h2a;
-  assign _1086_ = bitpos == 7'h29;
-  assign _1087_ = bitpos == 7'h28;
-  assign _1088_ = bitpos == 7'h27;
-  assign _1089_ = bitpos == 7'h26;
-  assign _1090_ = bitpos == 7'h25;
-  assign _1091_ = bitpos == 7'h24;
-  assign _1092_ = bitpos == 7'h23;
-  assign _1093_ = bitpos == 7'h22;
-  assign _1094_ = bitpos == 7'h21;
-  assign _1095_ = bitpos == 7'h20;
-  assign _1096_ = bitpos == 7'h1f;
-  assign _1097_ = bitpos == 7'h1e;
-  assign _1098_ = bitpos == 7'h1d;
-  assign _1099_ = bitpos == 7'h1c;
-  assign _1100_ = bitpos == 7'h1b;
-  assign _1101_ = bitpos == 7'h1a;
-  assign _1102_ = bitpos == 7'h19;
-  assign _1103_ = bitpos == 7'h18;
-  assign _1104_ = bitpos == 7'h17;
-  assign _1105_ = bitpos == 7'h16;
-  assign _1106_ = bitpos == 7'h15;
-  assign _1107_ = bitpos == 7'h14;
-  assign _1108_ = bitpos == 7'h13;
-  assign _1109_ = bitpos == 7'h12;
-  assign _1110_ = bitpos == 7'h11;
-  assign _1111_ = bitpos == 7'h10;
-  assign _1112_ = bitpos == 7'h0f;
-  assign _1113_ = bitpos == 7'h0e;
-  assign _1114_ = bitpos == 7'h0d;
-  assign _1115_ = bitpos == 7'h0c;
-  assign _1116_ = bitpos == 7'h0b;
-  assign _1117_ = bitpos == 7'h0a;
-  assign _1118_ = bitpos == 7'h09;
+  assign _1034_ = _2395_(3'hx, { 3'h0, _1033_ }, { _0103_, _0096_ });
+  assign _1035_ = bitpos == 7'h5f;
+  assign _1036_ = bitpos == 7'h5d;
+  assign _1037_ = bitpos == 7'h5c;
+  assign _1038_ = bitpos == 7'h5b;
+  assign _1039_ = bitpos == 7'h5a;
+  assign _1040_ = bitpos == 7'h59;
+  assign _1041_ = bitpos == 7'h58;
+  assign _1042_ = bitpos == 7'h57;
+  assign _1043_ = bitpos == 7'h56;
+  assign _1044_ = bitpos == 7'h55;
+  assign _1045_ = bitpos == 7'h54;
+  assign _1046_ = bitpos == 7'h53;
+  assign _1047_ = bitpos == 7'h52;
+  assign _1048_ = bitpos == 7'h51;
+  assign _1049_ = bitpos == 7'h50;
+  assign _1050_ = bitpos == 7'h4f;
+  assign _1051_ = bitpos == 7'h4e;
+  assign _1052_ = bitpos == 7'h4d;
+  assign _1053_ = bitpos == 7'h4c;
+  assign _1054_ = bitpos == 7'h4b;
+  assign _1055_ = bitpos == 7'h4a;
+  assign _1056_ = bitpos == 7'h49;
+  assign _1057_ = bitpos == 7'h48;
+  assign _1058_ = bitpos == 7'h47;
+  assign _1059_ = bitpos == 7'h46;
+  assign _1060_ = bitpos == 7'h45;
+  assign _1061_ = bitpos == 7'h44;
+  assign _1062_ = bitpos == 7'h43;
+  assign _1063_ = bitpos == 7'h42;
+  assign _1064_ = bitpos == 7'h41;
+  assign _1065_ = bitpos == 7'h40;
+  assign _1066_ = bitpos == 7'h3f;
+  assign _1067_ = bitpos == 7'h3e;
+  assign _1068_ = bitpos == 7'h3d;
+  assign _1069_ = bitpos == 7'h3c;
+  assign _1070_ = bitpos == 7'h3b;
+  assign _1071_ = bitpos == 7'h3a;
+  assign _1072_ = bitpos == 7'h39;
+  assign _1073_ = bitpos == 7'h38;
+  assign _1074_ = bitpos == 7'h37;
+  assign _1075_ = bitpos == 7'h36;
+  assign _1076_ = bitpos == 7'h35;
+  assign _1077_ = bitpos == 7'h34;
+  assign _1078_ = bitpos == 7'h33;
+  assign _1079_ = bitpos == 7'h32;
+  assign _1080_ = bitpos == 7'h31;
+  assign _1081_ = bitpos == 7'h30;
+  assign _1082_ = bitpos == 7'h2f;
+  assign _1083_ = bitpos == 7'h2e;
+  assign _1084_ = bitpos == 7'h2d;
+  assign _1085_ = bitpos == 7'h2c;
+  assign _1086_ = bitpos == 7'h2b;
+  assign _1087_ = bitpos == 7'h2a;
+  assign _1088_ = bitpos == 7'h29;
+  assign _1089_ = bitpos == 7'h28;
+  assign _1090_ = bitpos == 7'h27;
+  assign _1091_ = bitpos == 7'h26;
+  assign _1092_ = bitpos == 7'h25;
+  assign _1093_ = bitpos == 7'h24;
+  assign _1094_ = bitpos == 7'h23;
+  assign _1095_ = bitpos == 7'h22;
+  assign _1096_ = bitpos == 7'h21;
+  assign _1097_ = bitpos == 7'h20;
+  assign _1098_ = bitpos == 7'h1f;
+  assign _1099_ = bitpos == 7'h1e;
+  assign _1100_ = bitpos == 7'h1d;
+  assign _1101_ = bitpos == 7'h1c;
+  assign _1102_ = bitpos == 7'h1b;
+  assign _1103_ = bitpos == 7'h1a;
+  assign _1104_ = bitpos == 7'h19;
+  assign _1105_ = bitpos == 7'h18;
+  assign _1106_ = bitpos == 7'h17;
+  assign _1107_ = bitpos == 7'h16;
+  assign _1108_ = bitpos == 7'h15;
+  assign _1109_ = bitpos == 7'h14;
+  assign _1110_ = bitpos == 7'h13;
+  assign _1111_ = bitpos == 7'h12;
+  assign _1112_ = bitpos == 7'h11;
+  assign _1113_ = bitpos == 7'h10;
+  assign _1114_ = bitpos == 7'h0f;
+  assign _1115_ = bitpos == 7'h0e;
+  assign _1116_ = bitpos == 7'h0d;
+  assign _1117_ = bitpos == 7'h0c;
+  assign _1118_ = bitpos == 7'h0b;
   (* src = "tools/isdbs-lab/header.py:88" *)
   \radio.receiver.header.rs  rs (
     .clk(clk),
@@ -13900,7 +13977,7 @@ module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , 
   assign _0093_[6:0] = get__addr;
   assign _0085_[6:0] = bitpos;
   assign corrected = \$signal$234 ;
-  assign \port$20503$0  = \$signal$203 ;
+  assign \port$20559$0  = \$signal$203 ;
   assign \port$5343$0  = \$signal$228 ;
   assign \port$4771$0  = \$signal$230 ;
   assign hbranch63 = hbranch0;
@@ -13972,11 +14049,11 @@ module \radio.receiver.header (rst, \port$600$0 , \port$4771$0 , \port$5343$0 , 
   assign \$signal$236  = decoded;
   assign \$signal$229  = \$signal$228 ;
   assign \$signature__data  = decision;
-  assign \$signature__addr  = \port$18773$0 [7:1];
-  assign \$signal$209  = \port$18775$0 ;
-  assign \$signal$207  = \port$18771$0 ;
-  assign \$signal$6  = \port$18773$0 ;
-  assign \$signal$5  = \port$18769$0 ;
+  assign \$signature__addr  = \port$18829$0 [7:1];
+  assign \$signal$209  = \port$18831$0 ;
+  assign \$signal$207  = \port$18827$0 ;
+  assign \$signal$6  = \port$18829$0 ;
+  assign \$signal$5  = \port$18825$0 ;
   assign \$signal  = \port$600$0 ;
 endmodule
 
@@ -14126,7 +14203,7 @@ module \radio.receiver.header.rs (rst, \port$4685$0 , \port$4690$0 , \port$4767$
   \radio.receiver.header.rs.core  core (
     .clk(clk),
     .corrected(corrected),
-    .\port$20549$0 (\$signal$13 ),
+    .\port$20605$0 (\$signal$13 ),
     .\port$4685$0 (\port$4685$0 ),
     .\port$5204$0 (\$signal$3 ),
     .\port$5295$0 (\$signal$9 ),
@@ -14152,7 +14229,7 @@ endmodule
 
 (* src = "tools/isdbs-lab/rs.py:56" *)
 (* generator = "Amaranth" *)
-module \radio.receiver.header.rs.core (rst, \port$4685$0 , \port$5204$0 , wr__data, \port$5295$0 , \port$5298$0 , \port$5343$0 , \port$5345$0 , \port$20549$0 , corrected, clk);
+module \radio.receiver.header.rs.core (rst, \port$4685$0 , \port$5204$0 , wr__data, \port$5295$0 , \port$5298$0 , \port$5343$0 , \port$5345$0 , \port$20605$0 , corrected, clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
@@ -14178,8 +14255,8 @@ module \radio.receiver.header.rs.core (rst, \port$4685$0 , \port$5204$0 , wr__da
   output \port$5345$0 ;
   wire \port$5345$0 ;
   (* src = "tools/isdbs-lab/rs.py:47" *)
-  output \port$20549$0 ;
-  wire \port$20549$0 ;
+  output \port$20605$0 ;
+  wire \port$20605$0 ;
   (* src = "tools/isdbs-lab/rs.py:48" *)
   output [3:0] corrected;
   reg [3:0] corrected = 4'h0;
@@ -21154,7 +21231,7 @@ module \radio.receiver.header.rs.core (rst, \port$4685$0 , \port$5204$0 , wr__da
   assign _2157_ = _1687_ == 6'h02;
   assign _2158_ = _1687_ == 6'h01;
   assign _2159_ = ! _1687_;
-  assign \port$20549$0  = \$signal$47 ;
+  assign \port$20605$0  = \$signal$47 ;
   assign \port$5343$0  = \$signal$46 ;
   assign \port$5298$0  = \$signal$45 ;
   assign \port$5295$0  = \$signal$42 ;
@@ -21170,10 +21247,10 @@ module \radio.receiver.header.rs.core (rst, \port$4685$0 , \port$5204$0 , wr__da
   assign \$signal  = shared_x0;
 endmodule
 
-(* src = "tools/isdbs-lab/service.py:27" *)
+(* src = "tools/isdbs-lab/service.py:28" *)
 (* generator = "Amaranth" *)
-module \radio.receiver.service (rst, \port$4$0 , \port$3970$0 , \port$3974$0 , \port$11355$0 , \port$11361$0 , \port$11369$0 , \port$11435$0 , \port$11440$0 , \port$11511$0 , \port$11513$0 , level, \port$12573$0 , \port$12574$0 , \port$18777$0 , \port$20887$0 , \port$20893$0 , \port$20899$0 , \port$20901$0 , \port$21167$0 , \port$21169$0 
-, clk);
+module \radio.receiver.service (rst, \port$4$0 , \port$3970$0 , \port$3974$0 , \port$11379$0 , \port$11385$0 , \port$11393$0 , \port$11475$0 , \port$11480$0 , \port$11491$0 , \port$11496$0 , level, \port$12629$0 , \port$12630$0 , \port$18833$0 , last_slot, \port$20951$0 , \port$20957$0 , \port$20963$0 , \port$20965$0 , \port$21231$0 
+, \port$21233$0 , clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
@@ -21187,56 +21264,59 @@ module \radio.receiver.service (rst, \port$4$0 , \port$3970$0 , \port$3974$0 , \
   input [11:0] \port$3974$0 ;
   wire [11:0] \port$3974$0 ;
   (* src = "tools/isdbs-lab/service.py:18" *)
-  input \port$11355$0 ;
-  wire \port$11355$0 ;
+  input \port$11379$0 ;
+  wire \port$11379$0 ;
   (* src = "tools/isdbs-lab/service.py:17" *)
-  input \port$11361$0 ;
-  wire \port$11361$0 ;
+  input \port$11385$0 ;
+  wire \port$11385$0 ;
   (* src = "tools/isdbs-lab/service.py:19" *)
-  input \port$11369$0 ;
-  wire \port$11369$0 ;
+  input \port$11393$0 ;
+  wire \port$11393$0 ;
+  (* src = "tools/isdbs-lab/service.py:20" *)
+  output \port$11475$0 ;
+  wire \port$11475$0 ;
   (* src = "tools/isdbs-lab/service.py:21" *)
-  output [15:0] \port$11435$0 ;
-  wire [15:0] \port$11435$0 ;
+  output \port$11480$0 ;
+  wire \port$11480$0 ;
+  (* src = "tools/isdbs-lab/service.py:21" *)
+  output [15:0] \port$11491$0 ;
+  wire [15:0] \port$11491$0 ;
   (* src = "tools/isdbs-lab/service.py:18" *)
-  output \port$11440$0 ;
-  wire \port$11440$0 ;
-  (* src = "tools/isdbs-lab/viterbi.py:143" *)
-  output \port$11511$0 ;
-  wire \port$11511$0 ;
-  (* src = "tools/isdbs-lab/viterbi.py:144" *)
-  output \port$11513$0 ;
-  wire \port$11513$0 ;
+  output \port$11496$0 ;
+  wire \port$11496$0 ;
   (* src = "tools/isdbs-lab/viterbi.py:145" *)
   output [11:0] level;
   wire [11:0] level;
   (* src = "tools/isdbs-lab/viterbi.py:143" *)
-  output [7:0] \port$12573$0 ;
-  wire [7:0] \port$12573$0 ;
+  output [7:0] \port$12629$0 ;
+  wire [7:0] \port$12629$0 ;
   (* src = "tools/isdbs-lab/viterbi.py:144" *)
-  output \port$12574$0 ;
-  wire \port$12574$0 ;
+  output \port$12630$0 ;
+  wire \port$12630$0 ;
   (* src = "tools/isdbs-lab/service.py:17" *)
-  input [7:0] \port$18777$0 ;
-  wire [7:0] \port$18777$0 ;
+  input [7:0] \port$18833$0 ;
+  wire [7:0] \port$18833$0 ;
+  (* src = "tools/isdbs-lab/service.py:22" *)
+  input [5:0] last_slot;
+  wire [5:0] last_slot;
   (* src = "tools/isdbs-lab/service.py:17" *)
-  output \port$20887$0 ;
-  wire \port$20887$0 ;
-  (* src = "tools/isdbs-lab/service.py:24" *)
-  output [31:0] \port$20893$0 ;
-  wire [31:0] \port$20893$0 ;
-  (* src = "tools/isdbs-lab/service.py:24" *)
-  output [31:0] \port$20899$0 ;
-  wire [31:0] \port$20899$0 ;
-  (* src = "tools/isdbs-lab/service.py:24" *)
-  output [31:0] \port$20901$0 ;
-  wire [31:0] \port$20901$0 ;
+  output \port$20951$0 ;
+  wire \port$20951$0 ;
+  (* src = "tools/isdbs-lab/service.py:25" *)
+  output [31:0] \port$20957$0 ;
+  wire [31:0] \port$20957$0 ;
+  (* src = "tools/isdbs-lab/service.py:25" *)
+  output [31:0] \port$20963$0 ;
+  wire [31:0] \port$20963$0 ;
+  (* src = "tools/isdbs-lab/service.py:25" *)
+  output [31:0] \port$20965$0 ;
+  wire [31:0] \port$20965$0 ;
   (* src = "tools/isdbs-lab/viterbi.py:151" *)
-  output \port$21167$0 ;
-  wire \port$21167$0 ;
+  output \port$21231$0 ;
+  wire \port$21231$0 ;
   (* src = "tools/isdbs-lab/viterbi.py:151" *)
-  output [3:0] \port$21169$0 ;
-  wire [3:0] \port$21169$0 ;
+  output [3:0] \port$21233$0 ;
+  wire [3:0] \port$21233$0 ;
   (* src = "amaranth/hdl/_ir.py:283" *)
   input clk;
   wire clk;
@@ -21245,37 +21325,37 @@ module \radio.receiver.service (rst, \port$4$0 , \port$3970$0 , \port$3974$0 , \
   wire _002_;
   wire _003_;
   wire _004_;
-  wire [32:0] _005_;
+  wire [2:0] _005_;
   wire _006_;
   wire _007_;
   wire _008_;
   wire _009_;
   wire _010_;
-  wire _011_;
+  wire [32:0] _011_;
   wire _012_;
   wire _013_;
   wire _014_;
   wire _015_;
-  wire [6:0] _016_;
+  wire _016_;
   wire _017_;
   wire _018_;
-  wire [2:0] _019_;
-  wire [32:0] _020_;
-  wire [32:0] _021_;
-  wire [8:0] _022_;
+  wire _019_;
+  wire _020_;
+  wire _021_;
+  wire [6:0] _022_;
   wire _023_;
-  wire _024_;
-  wire _025_;
-  wire _026_;
+  wire [32:0] _024_;
+  wire [32:0] _025_;
+  wire [8:0] _026_;
   wire _027_;
   wire _028_;
-  wire [7:0] _029_;
-  wire [5:0] _030_;
+  wire _029_;
+  wire _030_;
   wire _031_;
   wire _032_;
   wire _033_;
-  wire _034_;
-  wire _035_;
+  wire [7:0] _034_;
+  wire [5:0] _035_;
   wire _036_;
   wire _037_;
   wire _038_;
@@ -21327,6 +21407,11 @@ module \radio.receiver.service (rst, \port$4$0 , \port$3970$0 , \port$3974$0 , \
   wire _084_;
   wire _085_;
   wire _086_;
+  wire _087_;
+  wire _088_;
+  wire _089_;
+  wire _090_;
+  wire _091_;
   (* src = "tools/isdbs-lab/air.py:30" *)
   wire \$signal ;
   (* src = "tools/isdbs-lab/viterbi.py:147" *)
@@ -21351,17 +21436,15 @@ module \radio.receiver.service (rst, \port$4$0 , \port$3970$0 , \port$3974$0 , \
   wire \$signal$19 ;
   (* src = "tools/isdbs-lab/air.py:30" *)
   wire [7:0] \$signal$2 ;
-  (* src = "tools/isdbs-lab/service.py:20" *)
-  wire [7:0] \$signal$22 ;
-  (* src = "tools/isdbs-lab/viterbi.py:143" *)
-  wire [7:0] \$signal$23 ;
-  (* src = "tools/isdbs-lab/service.py:20" *)
-  wire \$signal$24 ;
-  (* src = "tools/isdbs-lab/viterbi.py:143" *)
-  wire \$signal$25 ;
-  (* src = "tools/isdbs-lab/service.py:21" *)
-  wire \$signal$26 ;
   (* src = "tools/isdbs-lab/viterbi.py:144" *)
+  wire [5:0] \$signal$20 ;
+  (* src = "tools/isdbs-lab/service.py:20" *)
+  wire [7:0] \$signal$24 ;
+  (* src = "tools/isdbs-lab/viterbi.py:143" *)
+  wire [7:0] \$signal$25 ;
+  (* src = "tools/isdbs-lab/service.py:20" *)
+  wire \$signal$26 ;
+  (* src = "tools/isdbs-lab/viterbi.py:143" *)
   wire \$signal$27 ;
   (* src = "tools/isdbs-lab/service.py:21" *)
   wire \$signal$28 ;
@@ -21369,32 +21452,34 @@ module \radio.receiver.service (rst, \port$4$0 , \port$3970$0 , \port$3974$0 , \
   wire \$signal$29 ;
   (* src = "tools/isdbs-lab/viterbi.py:147" *)
   wire [7:0] \$signal$3 ;
-  (* src = "tools/isdbs-lab/service.py:22" *)
-  wire \$signal$30 ;
-  (* src = "tools/isdbs-lab/viterbi.py:151" *)
-  wire \$signal$31 ;
-  (* src = "tools/isdbs-lab/service.py:22" *)
-  wire [3:0] \$signal$32 ;
-  (* src = "tools/isdbs-lab/viterbi.py:151" *)
-  wire [3:0] \$signal$33 ;
   (* src = "tools/isdbs-lab/service.py:21" *)
-  wire [15:0] \$signal$34 ;
+  wire \$signal$30 ;
   (* src = "tools/isdbs-lab/viterbi.py:144" *)
-  wire [5:0] \$signal$35 ;
+  wire [2:0] \$signal$31 ;
+  (* src = "tools/isdbs-lab/service.py:23" *)
+  wire \$signal$34 ;
+  (* src = "tools/isdbs-lab/viterbi.py:151" *)
+  wire \$signal$35 ;
+  (* src = "tools/isdbs-lab/service.py:23" *)
+  wire [3:0] \$signal$36 ;
+  (* src = "tools/isdbs-lab/viterbi.py:151" *)
+  wire [3:0] \$signal$37 ;
+  (* src = "tools/isdbs-lab/service.py:21" *)
+  wire [15:0] \$signal$38 ;
   (* src = "tools/isdbs-lab/service.py:18" *)
-  wire \$signal$37 ;
+  wire \$signal$39 ;
   (* src = "tools/isdbs-lab/air.py:30" *)
   wire \$signal$4 ;
   (* src = "tools/isdbs-lab/service.py:17" *)
-  wire \$signal$40 ;
-  (* src = "tools/isdbs-lab/service.py:24" *)
-  reg [31:0] \$signal$43  = 32'd0;
+  wire \$signal$42 ;
+  (* src = "tools/isdbs-lab/service.py:25" *)
+  reg [31:0] \$signal$45  = 32'd0;
   (* src = "tools/isdbs-lab/service.py:17" *)
-  wire [7:0] \$signal$44 ;
-  (* src = "tools/isdbs-lab/service.py:24" *)
-  reg [31:0] \$signal$46  = 32'd0;
-  (* src = "tools/isdbs-lab/service.py:24" *)
+  wire [7:0] \$signal$46 ;
+  (* src = "tools/isdbs-lab/service.py:25" *)
   reg [31:0] \$signal$47  = 32'd0;
+  (* src = "tools/isdbs-lab/service.py:25" *)
+  reg [31:0] \$signal$48  = 32'd0;
   (* src = "tools/isdbs-lab/viterbi.py:148" *)
   wire \$signal$5 ;
   (* src = "tools/isdbs-lab/air.py:30" *)
@@ -21405,77 +21490,85 @@ module \radio.receiver.service (rst, \port$4$0 , \port$3970$0 , \port$3974$0 , \
   wire \$signal$8 ;
   (* src = "tools/isdbs-lab/service.py:18" *)
   wire \$signal$9 ;
-  (* src = "tools/isdbs-lab/service.py:33" *)
+  (* src = "tools/isdbs-lab/service.py:34" *)
   reg [383:0] bits = 384'h000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
-  (* src = "tools/isdbs-lab/service.py:63" *)
+  (* src = "tools/isdbs-lab/service.py:49" *)
   reg [7:0] \byte  = 8'h00;
   (* src = "tools/isdbs-lab/viterbi.py:146" *)
   wire full;
   (* src = "tools/isdbs-lab/viterbi.py:145" *)
-  wire [11:0] \level$21 ;
-  (* src = "tools/isdbs-lab/service.py:34" *)
+  wire [11:0] \level$23 ;
+  (* src = "tools/isdbs-lab/service.py:35" *)
   reg [5:0] pos = 6'h00;
-  assign _011_ = _009_ & (* src = "tools/isdbs-lab/service.py:58" *) _010_;
-  assign _012_ = ! (* src = "tools/isdbs-lab/service.py:59" *) bits[346:341];
-  assign _013_ = _011_ & (* src = "tools/isdbs-lab/service.py:58" *) _012_;
-  assign _014_ = ! (* src = "tools/isdbs-lab/service.py:59" *) bits[336:331];
-  assign _015_ = _013_ & (* src = "tools/isdbs-lab/service.py:58" *) _014_;
-  assign _016_ = pos + (* src = "tools/isdbs-lab/service.py:62" *) 1'h1;
-  assign \$signal$13  = \$signal$10  & (* src = "tools/isdbs-lab/service.py:42" *) \port$11369$0 ;
-  assign _000_ = \$signal$13  & (* src = "tools/isdbs-lab/service.py:42" *) full;
-  assign _001_ = ~ (* src = "tools/isdbs-lab/service.py:42" *) \port$11355$0 ;
-  assign _002_ = _000_ & (* src = "tools/isdbs-lab/service.py:42" *) _001_;
-  assign \$signal$8  = \port$11355$0  | (* src = "tools/isdbs-lab/service.py:43" *) _002_;
-  assign _017_ = \$signal$24  & (* src = "tools/isdbs-lab/service.py:66" *) \port$4$0 ;
-  assign _018_ = \byte  == (* src = "tools/isdbs-lab/service.py:67" *) 8'hbb;
-  assign _020_ = \$signal$46  + (* src = "tools/isdbs-lab/service.py:68" *) 1'h1;
-  assign _021_ = \$signal$47  + (* src = "tools/isdbs-lab/service.py:69" *) \$signal$30 ;
-  assign _022_ = \byte  + (* src = "tools/isdbs-lab/service.py:71" *) 1'h1;
-  assign _003_ = ~ (* src = "tools/isdbs-lab/service.py:54" *) \$signal$10 ;
-  assign _004_ = _003_ & (* src = "tools/isdbs-lab/service.py:54" *) \port$11361$0 ;
-  assign _005_ = \$signal$43  + (* src = "tools/isdbs-lab/service.py:53" *) 1'h1;
-  assign _006_ = pos == (* src = "tools/isdbs-lab/service.py:56" *) 6'h2f;
-  assign _007_ = bits[370:367] == (* src = "tools/isdbs-lab/service.py:58" *) 3'h7;
-  assign _008_ = bits[366:361] == (* src = "tools/isdbs-lab/service.py:58" *) 6'h30;
-  assign _009_ = _007_ & (* src = "tools/isdbs-lab/service.py:58" *) _008_;
-  assign _010_ = ! (* src = "tools/isdbs-lab/service.py:59" *) bits[356:351];
+  assign _009_ = ~ (* src = "tools/isdbs-lab/service.py:61" *) \$signal$10 ;
+  assign _010_ = _009_ & (* src = "tools/isdbs-lab/service.py:61" *) \port$11385$0 ;
+  assign _011_ = \$signal$45  + (* src = "tools/isdbs-lab/service.py:60" *) 1'h1;
+  assign _012_ = pos == (* src = "tools/isdbs-lab/service.py:63" *) 6'h2f;
+  assign _013_ = bits[370:367] == (* src = "tools/isdbs-lab/service.py:65" *) 3'h7;
+  assign _014_ = bits[366:361] == (* src = "tools/isdbs-lab/service.py:65" *) 6'h30;
+  assign _015_ = _013_ & (* src = "tools/isdbs-lab/service.py:65" *) _014_;
+  assign _016_ = ! (* src = "tools/isdbs-lab/service.py:66" *) bits[356:351];
+  assign _017_ = _015_ & (* src = "tools/isdbs-lab/service.py:65" *) _016_;
+  assign _018_ = ! (* src = "tools/isdbs-lab/service.py:66" *) bits[346:341];
+  assign _019_ = _017_ & (* src = "tools/isdbs-lab/service.py:65" *) _018_;
+  assign _020_ = ! (* src = "tools/isdbs-lab/service.py:66" *) bits[336:331];
+  assign _021_ = _019_ & (* src = "tools/isdbs-lab/service.py:65" *) _020_;
+  assign _022_ = pos + (* src = "tools/isdbs-lab/service.py:69" *) 1'h1;
+  assign \$signal$13  = \$signal$10  & (* src = "tools/isdbs-lab/service.py:43" *) \port$11393$0 ;
+  assign _006_ = \$signal$13  & (* src = "tools/isdbs-lab/service.py:43" *) full;
+  assign _007_ = ~ (* src = "tools/isdbs-lab/service.py:43" *) \port$11379$0 ;
+  assign _008_ = _006_ & (* src = "tools/isdbs-lab/service.py:43" *) _007_;
+  assign \$signal$8  = \port$11379$0  | (* src = "tools/isdbs-lab/service.py:44" *) _008_;
+  assign _023_ = \$signal$26  & (* src = "tools/isdbs-lab/service.py:72" *) \port$4$0 ;
+  assign _004_ = \byte  == (* src = "tools/isdbs-lab/service.py:73" *) 8'hbb;
+  assign _024_ = \$signal$47  + (* src = "tools/isdbs-lab/service.py:74" *) 1'h1;
+  assign _025_ = \$signal$48  + (* src = "tools/isdbs-lab/service.py:75" *) \$signal$34 ;
+  assign _026_ = \byte  + (* src = "tools/isdbs-lab/service.py:77" *) 1'h1;
+  assign _027_ = ~ (* src = "tools/isdbs-lab/service.py:51" *) _000_;
+  assign \$signal$18  = \port$4$0  | (* src = "tools/isdbs-lab/service.py:51" *) _027_;
+  assign _000_ = \port$11491$0  != (* src = "amaranth/hdl/_ast.py:2425" *) 16'hffff;
+  assign \$signal$26  = \$signal$27  & (* src = "tools/isdbs-lab/service.py:52" *) _000_;
+  assign _001_ = \$signal$31  == (* src = "tools/isdbs-lab/service.py:54" *) 3'h7;
+  assign _002_ = \$signal$20  == (* src = "tools/isdbs-lab/service.py:54" *) last_slot;
+  assign _003_ = _001_ & (* src = "tools/isdbs-lab/service.py:54" *) _002_;
+  assign \$signal$30  = _003_ & (* src = "tools/isdbs-lab/service.py:54" *) _004_;
   (* src = "tools/isdbs-lab/service.py:17" *)
   always @(posedge clk)
-    if (_028_) \$signal$10  <= 1'h0;
-    else if (_024_) \$signal$10  <= _015_;
+    if (_033_) \$signal$10  <= 1'h0;
+    else if (_029_) \$signal$10  <= _021_;
+  (* src = "tools/isdbs-lab/service.py:35" *)
+  always @(posedge clk)
+    if (_033_) pos <= 6'h00;
+    else if (_010_) pos <= _035_;
+  (* src = "tools/isdbs-lab/service.py:25" *)
+  always @(posedge clk)
+    if (rst) \$signal$45  <= 32'd0;
+    else if (_030_) \$signal$45  <= _011_[31:0];
   (* src = "tools/isdbs-lab/service.py:34" *)
   always @(posedge clk)
-    if (_028_) pos <= 6'h00;
-    else if (_004_) pos <= _030_;
-  (* src = "tools/isdbs-lab/service.py:24" *)
-  always @(posedge clk)
-    if (rst) \$signal$43  <= 32'd0;
-    else if (_025_) \$signal$43  <= _005_[31:0];
-  (* src = "tools/isdbs-lab/service.py:33" *)
-  always @(posedge clk)
     if (rst) bits <= 384'h000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
-    else if (_026_) bits <= { bits[375:0], \port$18777$0  };
-  (* src = "tools/isdbs-lab/service.py:63" *)
+    else if (_031_) bits <= { bits[375:0], \port$18833$0  };
+  (* src = "tools/isdbs-lab/service.py:49" *)
   always @(posedge clk)
-    if (_028_) \byte  <= 8'h00;
-    else if (_017_) \byte  <= _029_;
-  (* src = "tools/isdbs-lab/service.py:24" *)
-  always @(posedge clk)
-    if (rst) \$signal$46  <= 32'd0;
-    else if (_027_) \$signal$46  <= _020_[31:0];
-  (* src = "tools/isdbs-lab/service.py:24" *)
+    if (_033_) \byte  <= 8'h00;
+    else if (_023_) \byte  <= _034_;
+  (* src = "tools/isdbs-lab/service.py:25" *)
   always @(posedge clk)
     if (rst) \$signal$47  <= 32'd0;
-    else if (_027_) \$signal$47  <= _021_[31:0];
-  assign _024_ = & { _006_, _004_ };
-  assign _025_ = & { \$signal$8 , _002_ };
-  assign _026_ = & { _004_, _023_ };
-  assign _027_ = & { _018_, _017_, _023_ };
-  assign _028_ = | { \$signal$8 , rst };
-  assign _023_ = ~ \$signal$8 ;
-  assign _029_ = _018_ ? (* full_case = 32'd1 *) 8'h00 : _022_[7:0];
-  assign _030_ = _006_ ? (* full_case = 32'd1 *) 6'h00 : _016_[5:0];
-  function [15:0] _126_;
+    else if (_032_) \$signal$47  <= _024_[31:0];
+  (* src = "tools/isdbs-lab/service.py:25" *)
+  always @(posedge clk)
+    if (rst) \$signal$48  <= 32'd0;
+    else if (_032_) \$signal$48  <= _025_[31:0];
+  assign _029_ = & { _012_, _010_ };
+  assign _030_ = & { \$signal$8 , _008_ };
+  assign _031_ = & { _010_, _028_ };
+  assign _032_ = & { _023_, _004_, _028_ };
+  assign _033_ = | { \$signal$8 , rst };
+  assign _028_ = ~ \$signal$8 ;
+  assign _034_ = _004_ ? (* full_case = 32'd1 *) 8'h00 : _026_[7:0];
+  assign _035_ = _012_ ? (* full_case = 32'd1 *) 6'h00 : _022_[5:0];
+  function [15:0] _139_;
     input [15:0] a;
     input [127:0] b;
     input [7:0] s;
@@ -21483,242 +21576,238 @@ module \radio.receiver.service (rst, \port$4$0 , \port$3970$0 , \port$3974$0 , \
     (* parallel_case *)
     casez (s)
       8'b???????1:
-        _126_ = b[15:0];
+        _139_ = b[15:0];
       8'b??????1?:
-        _126_ = b[31:16];
+        _139_ = b[31:16];
       8'b?????1??:
-        _126_ = b[47:32];
+        _139_ = b[47:32];
       8'b????1???:
-        _126_ = b[63:48];
+        _139_ = b[63:48];
       8'b???1????:
-        _126_ = b[79:64];
+        _139_ = b[79:64];
       8'b??1?????:
-        _126_ = b[95:80];
+        _139_ = b[95:80];
       8'b?1??????:
-        _126_ = b[111:96];
+        _139_ = b[111:96];
       8'b1???????:
-        _126_ = b[127:112];
+        _139_ = b[127:112];
       default:
-        _126_ = a;
+        _139_ = a;
     endcase
   endfunction
-  assign \port$11435$0  = _126_(16'hxxxx, bits[194:67], { _038_, _037_, _036_, _035_, _034_, _033_, _032_, _031_ });
-  assign _031_ = _019_ == (* full_case = 32'd1 *) 3'h7;
-  assign _032_ = _019_ == (* full_case = 32'd1 *) 3'h6;
-  assign _033_ = _019_ == (* full_case = 32'd1 *) 3'h5;
-  assign _034_ = _019_ == (* full_case = 32'd1 *) 3'h4;
-  assign _035_ = _019_ == (* full_case = 32'd1 *) 3'h3;
-  assign _036_ = _019_ == (* full_case = 32'd1 *) 3'h2;
-  assign _037_ = _019_ == (* full_case = 32'd1 *) 3'h1;
-  assign _038_ = ! (* full_case = 32'd1 *) _019_;
-  function [2:0] _135_;
+  assign \port$11491$0  = _139_(16'hxxxx, bits[194:67], { _043_, _042_, _041_, _040_, _039_, _038_, _037_, _036_ });
+  assign _036_ = _005_ == (* full_case = 32'd1 *) 3'h7;
+  assign _037_ = _005_ == (* full_case = 32'd1 *) 3'h6;
+  assign _038_ = _005_ == (* full_case = 32'd1 *) 3'h5;
+  assign _039_ = _005_ == (* full_case = 32'd1 *) 3'h4;
+  assign _040_ = _005_ == (* full_case = 32'd1 *) 3'h3;
+  assign _041_ = _005_ == (* full_case = 32'd1 *) 3'h2;
+  assign _042_ = _005_ == (* full_case = 32'd1 *) 3'h1;
+  assign _043_ = ! (* full_case = 32'd1 *) _005_;
+  function [2:0] _148_;
     input [2:0] a;
     input [143:0] b;
     input [47:0] s;
     (* parallel_case *)
     casez (s)
       48'b???????????????????????????????????????????????1:
-        _135_ = b[2:0];
+        _148_ = b[2:0];
       48'b??????????????????????????????????????????????1?:
-        _135_ = b[5:3];
+        _148_ = b[5:3];
       48'b?????????????????????????????????????????????1??:
-        _135_ = b[8:6];
+        _148_ = b[8:6];
       48'b????????????????????????????????????????????1???:
-        _135_ = b[11:9];
+        _148_ = b[11:9];
       48'b???????????????????????????????????????????1????:
-        _135_ = b[14:12];
+        _148_ = b[14:12];
       48'b??????????????????????????????????????????1?????:
-        _135_ = b[17:15];
+        _148_ = b[17:15];
       48'b?????????????????????????????????????????1??????:
-        _135_ = b[20:18];
+        _148_ = b[20:18];
       48'b????????????????????????????????????????1???????:
-        _135_ = b[23:21];
+        _148_ = b[23:21];
       48'b???????????????????????????????????????1????????:
-        _135_ = b[26:24];
+        _148_ = b[26:24];
       48'b??????????????????????????????????????1?????????:
-        _135_ = b[29:27];
+        _148_ = b[29:27];
       48'b?????????????????????????????????????1??????????:
-        _135_ = b[32:30];
+        _148_ = b[32:30];
       48'b????????????????????????????????????1???????????:
-        _135_ = b[35:33];
+        _148_ = b[35:33];
       48'b???????????????????????????????????1????????????:
-        _135_ = b[38:36];
+        _148_ = b[38:36];
       48'b??????????????????????????????????1?????????????:
-        _135_ = b[41:39];
+        _148_ = b[41:39];
       48'b?????????????????????????????????1??????????????:
-        _135_ = b[44:42];
+        _148_ = b[44:42];
       48'b????????????????????????????????1???????????????:
-        _135_ = b[47:45];
+        _148_ = b[47:45];
       48'b???????????????????????????????1????????????????:
-        _135_ = b[50:48];
+        _148_ = b[50:48];
       48'b??????????????????????????????1?????????????????:
-        _135_ = b[53:51];
+        _148_ = b[53:51];
       48'b?????????????????????????????1??????????????????:
-        _135_ = b[56:54];
+        _148_ = b[56:54];
       48'b????????????????????????????1???????????????????:
-        _135_ = b[59:57];
+        _148_ = b[59:57];
       48'b???????????????????????????1????????????????????:
-        _135_ = b[62:60];
+        _148_ = b[62:60];
       48'b??????????????????????????1?????????????????????:
-        _135_ = b[65:63];
+        _148_ = b[65:63];
       48'b?????????????????????????1??????????????????????:
-        _135_ = b[68:66];
+        _148_ = b[68:66];
       48'b????????????????????????1???????????????????????:
-        _135_ = b[71:69];
+        _148_ = b[71:69];
       48'b???????????????????????1????????????????????????:
-        _135_ = b[74:72];
+        _148_ = b[74:72];
       48'b??????????????????????1?????????????????????????:
-        _135_ = b[77:75];
+        _148_ = b[77:75];
       48'b?????????????????????1??????????????????????????:
-        _135_ = b[80:78];
+        _148_ = b[80:78];
       48'b????????????????????1???????????????????????????:
-        _135_ = b[83:81];
+        _148_ = b[83:81];
       48'b???????????????????1????????????????????????????:
-        _135_ = b[86:84];
+        _148_ = b[86:84];
       48'b??????????????????1?????????????????????????????:
-        _135_ = b[89:87];
+        _148_ = b[89:87];
       48'b?????????????????1??????????????????????????????:
-        _135_ = b[92:90];
+        _148_ = b[92:90];
       48'b????????????????1???????????????????????????????:
-        _135_ = b[95:93];
+        _148_ = b[95:93];
       48'b???????????????1????????????????????????????????:
-        _135_ = b[98:96];
+        _148_ = b[98:96];
       48'b??????????????1?????????????????????????????????:
-        _135_ = b[101:99];
+        _148_ = b[101:99];
       48'b?????????????1??????????????????????????????????:
-        _135_ = b[104:102];
+        _148_ = b[104:102];
       48'b????????????1???????????????????????????????????:
-        _135_ = b[107:105];
+        _148_ = b[107:105];
       48'b???????????1????????????????????????????????????:
-        _135_ = b[110:108];
+        _148_ = b[110:108];
       48'b??????????1?????????????????????????????????????:
-        _135_ = b[113:111];
+        _148_ = b[113:111];
       48'b?????????1??????????????????????????????????????:
-        _135_ = b[116:114];
+        _148_ = b[116:114];
       48'b????????1???????????????????????????????????????:
-        _135_ = b[119:117];
+        _148_ = b[119:117];
       48'b???????1????????????????????????????????????????:
-        _135_ = b[122:120];
+        _148_ = b[122:120];
       48'b??????1?????????????????????????????????????????:
-        _135_ = b[125:123];
+        _148_ = b[125:123];
       48'b?????1??????????????????????????????????????????:
-        _135_ = b[128:126];
+        _148_ = b[128:126];
       48'b????1???????????????????????????????????????????:
-        _135_ = b[131:129];
+        _148_ = b[131:129];
       48'b???1????????????????????????????????????????????:
-        _135_ = b[134:132];
+        _148_ = b[134:132];
       48'b??1?????????????????????????????????????????????:
-        _135_ = b[137:135];
+        _148_ = b[137:135];
       48'b?1??????????????????????????????????????????????:
-        _135_ = b[140:138];
+        _148_ = b[140:138];
       48'b1???????????????????????????????????????????????:
-        _135_ = b[143:141];
+        _148_ = b[143:141];
       default:
-        _135_ = a;
+        _148_ = a;
     endcase
   endfunction
-  assign _019_ = _135_(3'h0, bits[338:195], { _086_, _085_, _084_, _083_, _082_, _081_, _080_, _079_, _078_, _077_, _076_, _075_, _074_, _073_, _072_, _071_, _070_, _069_, _068_, _067_, _066_, _065_, _064_, _063_, _062_, _061_, _060_, _059_, _058_, _057_, _056_, _055_, _054_, _053_, _052_, _051_, _050_, _049_, _048_, _047_, _046_, _045_, _044_, _043_, _042_, _041_, _040_, _039_ });
-  assign _039_ = \$signal$35  == 6'h2f;
-  assign _040_ = \$signal$35  == 6'h2e;
-  assign _041_ = \$signal$35  == 6'h2d;
-  assign _042_ = \$signal$35  == 6'h2c;
-  assign _043_ = \$signal$35  == 6'h2b;
-  assign _044_ = \$signal$35  == 6'h2a;
-  assign _045_ = \$signal$35  == 6'h29;
-  assign _046_ = \$signal$35  == 6'h28;
-  assign _047_ = \$signal$35  == 6'h27;
-  assign _048_ = \$signal$35  == 6'h26;
-  assign _049_ = \$signal$35  == 6'h25;
-  assign _050_ = \$signal$35  == 6'h24;
-  assign _051_ = \$signal$35  == 6'h23;
-  assign _052_ = \$signal$35  == 6'h22;
-  assign _053_ = \$signal$35  == 6'h21;
-  assign _054_ = \$signal$35  == 6'h20;
-  assign _055_ = \$signal$35  == 6'h1f;
-  assign _056_ = \$signal$35  == 6'h1e;
-  assign _057_ = \$signal$35  == 6'h1d;
-  assign _058_ = \$signal$35  == 6'h1c;
-  assign _059_ = \$signal$35  == 6'h1b;
-  assign _060_ = \$signal$35  == 6'h1a;
-  assign _061_ = \$signal$35  == 6'h19;
-  assign _062_ = \$signal$35  == 6'h18;
-  assign _063_ = \$signal$35  == 6'h17;
-  assign _064_ = \$signal$35  == 6'h16;
-  assign _065_ = \$signal$35  == 6'h15;
-  assign _066_ = \$signal$35  == 6'h14;
-  assign _067_ = \$signal$35  == 6'h13;
-  assign _068_ = \$signal$35  == 6'h12;
-  assign _069_ = \$signal$35  == 6'h11;
-  assign _070_ = \$signal$35  == 6'h10;
-  assign _071_ = \$signal$35  == 6'h0f;
-  assign _072_ = \$signal$35  == 6'h0e;
-  assign _073_ = \$signal$35  == 6'h0d;
-  assign _074_ = \$signal$35  == 6'h0c;
-  assign _075_ = \$signal$35  == 6'h0b;
-  assign _076_ = \$signal$35  == 6'h0a;
-  assign _077_ = \$signal$35  == 6'h09;
-  assign _078_ = \$signal$35  == 6'h08;
-  assign _079_ = \$signal$35  == 6'h07;
-  assign _080_ = \$signal$35  == 6'h06;
-  assign _081_ = \$signal$35  == 6'h05;
-  assign _082_ = \$signal$35  == 6'h04;
-  assign _083_ = \$signal$35  == 6'h03;
-  assign _084_ = \$signal$35  == 6'h02;
-  assign _085_ = \$signal$35  == 6'h01;
-  assign _086_ = ! \$signal$35 ;
-  (* src = "tools/isdbs-lab/service.py:28" *)
+  assign _005_ = _148_(3'h0, bits[338:195], { _091_, _090_, _089_, _088_, _087_, _086_, _085_, _084_, _083_, _082_, _081_, _080_, _079_, _078_, _077_, _076_, _075_, _074_, _073_, _072_, _071_, _070_, _069_, _068_, _067_, _066_, _065_, _064_, _063_, _062_, _061_, _060_, _059_, _058_, _057_, _056_, _055_, _054_, _053_, _052_, _051_, _050_, _049_, _048_, _047_, _046_, _045_, _044_ });
+  assign _044_ = \$signal$20  == 6'h2f;
+  assign _045_ = \$signal$20  == 6'h2e;
+  assign _046_ = \$signal$20  == 6'h2d;
+  assign _047_ = \$signal$20  == 6'h2c;
+  assign _048_ = \$signal$20  == 6'h2b;
+  assign _049_ = \$signal$20  == 6'h2a;
+  assign _050_ = \$signal$20  == 6'h29;
+  assign _051_ = \$signal$20  == 6'h28;
+  assign _052_ = \$signal$20  == 6'h27;
+  assign _053_ = \$signal$20  == 6'h26;
+  assign _054_ = \$signal$20  == 6'h25;
+  assign _055_ = \$signal$20  == 6'h24;
+  assign _056_ = \$signal$20  == 6'h23;
+  assign _057_ = \$signal$20  == 6'h22;
+  assign _058_ = \$signal$20  == 6'h21;
+  assign _059_ = \$signal$20  == 6'h20;
+  assign _060_ = \$signal$20  == 6'h1f;
+  assign _061_ = \$signal$20  == 6'h1e;
+  assign _062_ = \$signal$20  == 6'h1d;
+  assign _063_ = \$signal$20  == 6'h1c;
+  assign _064_ = \$signal$20  == 6'h1b;
+  assign _065_ = \$signal$20  == 6'h1a;
+  assign _066_ = \$signal$20  == 6'h19;
+  assign _067_ = \$signal$20  == 6'h18;
+  assign _068_ = \$signal$20  == 6'h17;
+  assign _069_ = \$signal$20  == 6'h16;
+  assign _070_ = \$signal$20  == 6'h15;
+  assign _071_ = \$signal$20  == 6'h14;
+  assign _072_ = \$signal$20  == 6'h13;
+  assign _073_ = \$signal$20  == 6'h12;
+  assign _074_ = \$signal$20  == 6'h11;
+  assign _075_ = \$signal$20  == 6'h10;
+  assign _076_ = \$signal$20  == 6'h0f;
+  assign _077_ = \$signal$20  == 6'h0e;
+  assign _078_ = \$signal$20  == 6'h0d;
+  assign _079_ = \$signal$20  == 6'h0c;
+  assign _080_ = \$signal$20  == 6'h0b;
+  assign _081_ = \$signal$20  == 6'h0a;
+  assign _082_ = \$signal$20  == 6'h09;
+  assign _083_ = \$signal$20  == 6'h08;
+  assign _084_ = \$signal$20  == 6'h07;
+  assign _085_ = \$signal$20  == 6'h06;
+  assign _086_ = \$signal$20  == 6'h05;
+  assign _087_ = \$signal$20  == 6'h04;
+  assign _088_ = \$signal$20  == 6'h03;
+  assign _089_ = \$signal$20  == 6'h02;
+  assign _090_ = \$signal$20  == 6'h01;
+  assign _091_ = ! \$signal$20 ;
+  (* src = "tools/isdbs-lab/service.py:29" *)
   \radio.receiver.service.core  core (
     .clk(clk),
-    .corrected(\$signal$32 ),
+    .corrected(\$signal$36 ),
     .full(full),
     .level(level),
-    .\port$11374$0 (\$signal$8 ),
-    .\port$11375$0 (\$signal$13 ),
-    .\port$11506$0 (\$signal ),
-    .\port$11509$0 (\$signal$4 ),
-    .\port$11511$0 (\$signal$24 ),
-    .\port$11513$0 (\$signal$28 ),
-    .\port$12357$0 (\$signal$2 ),
-    .\port$12380$0 (\$signal$6 ),
-    .\port$12573$0 (\$signal$22 ),
-    .\port$12574$0 (\$signal$26 ),
-    .\port$21167$0 (\$signal$30 ),
-    .\port$21205$0 (\$signal$35 ),
+    .\port$11398$0 (\$signal$8 ),
+    .\port$11399$0 (\$signal$13 ),
+    .\port$11462$0 (\$signal$18 ),
+    .\port$11562$0 (\$signal ),
+    .\port$11565$0 (\$signal$4 ),
+    .\port$11567$0 (\$signal$27 ),
+    .\port$12413$0 (\$signal$2 ),
+    .\port$12436$0 (\$signal$6 ),
+    .\port$12629$0 (\$signal$24 ),
+    .\port$12630$0 (\$signal$28 ),
+    .\port$21231$0 (\$signal$34 ),
+    .\port$21269$0 ({ \$signal$31 , \$signal$20  }),
     .\port$3970$0 (\port$3970$0 ),
     .\port$3974$0 (\port$3974$0 ),
-    .\port$4$0 (\port$4$0 ),
     .rst(rst)
   );
-  assign \port$21169$0  = \$signal$32 ;
-  assign \port$21167$0  = \$signal$30 ;
-  assign \port$20901$0  = \$signal$47 ;
-  assign \port$20899$0  = \$signal$46 ;
-  assign \port$20893$0  = \$signal$43 ;
-  assign \port$20887$0  = \$signal$10 ;
-  assign \port$12574$0  = \$signal$26 ;
-  assign \port$12573$0  = \$signal$22 ;
-  assign \port$11513$0  = \$signal$28 ;
-  assign \port$11511$0  = \$signal$24 ;
-  assign \port$11440$0  = \$signal$8 ;
-  assign \$signal$44  = \port$18777$0 ;
-  assign \$signal$40  = \port$11361$0 ;
-  assign \$signal$37  = \$signal$8 ;
-  assign \$signal$34  = \port$11435$0 ;
-  assign \$signal$33  = \$signal$32 ;
-  assign \$signal$31  = \$signal$30 ;
+  assign \port$21233$0  = \$signal$36 ;
+  assign \port$21231$0  = \$signal$34 ;
+  assign \port$20965$0  = \$signal$48 ;
+  assign \port$20963$0  = \$signal$47 ;
+  assign \port$20957$0  = \$signal$45 ;
+  assign \port$20951$0  = \$signal$10 ;
+  assign \port$12630$0  = \$signal$28 ;
+  assign \port$12629$0  = \$signal$24 ;
+  assign \port$11496$0  = \$signal$8 ;
+  assign \port$11480$0  = \$signal$30 ;
+  assign \port$11475$0  = \$signal$26 ;
+  assign \$signal$46  = \port$18833$0 ;
+  assign \$signal$42  = \port$11385$0 ;
+  assign \$signal$39  = \$signal$8 ;
+  assign \$signal$38  = \port$11491$0 ;
+  assign \$signal$37  = \$signal$36 ;
+  assign \$signal$35  = \$signal$34 ;
   assign \$signal$29  = \$signal$28 ;
-  assign \$signal$27  = \$signal$26 ;
   assign \$signal$25  = \$signal$24 ;
-  assign \$signal$23  = \$signal$22 ;
-  assign \level$21  = level;
+  assign \level$23  = level;
   assign \$signal$19  = \port$4$0 ;
-  assign \$signal$18  = \port$4$0 ;
   assign \$signal$17  = \port$3974$0 ;
   assign \$signal$16  = \port$3974$0 ;
   assign \$signal$15  = \port$3970$0 ;
   assign \$signal$14  = \port$3970$0 ;
-  assign \$signal$11  = \port$11369$0 ;
-  assign \$signal$9  = \port$11355$0 ;
+  assign \$signal$11  = \port$11393$0 ;
+  assign \$signal$9  = \port$11379$0 ;
   assign \$signal$7  = \$signal$6 ;
   assign \$signal$5  = \$signal$4 ;
   assign \$signal$3  = \$signal$2 ;
@@ -21727,13 +21816,10 @@ endmodule
 
 (* src = "tools/isdbs-lab/viterbi.py:154" *)
 (* generator = "Amaranth" *)
-module \radio.receiver.service.core (rst, \port$4$0 , \port$3970$0 , \port$3974$0 , \port$11374$0 , \port$11375$0 , full, \port$11506$0 , \port$11509$0 , \port$11511$0 , \port$11513$0 , level, \port$12357$0 , \port$12380$0 , \port$12573$0 , \port$12574$0 , \port$21167$0 , corrected, \port$21205$0 , clk);
+module \radio.receiver.service.core (rst, \port$3970$0 , \port$3974$0 , \port$11398$0 , \port$11399$0 , \port$11462$0 , full, \port$11562$0 , \port$11565$0 , \port$11567$0 , level, \port$12413$0 , \port$12436$0 , \port$12629$0 , \port$12630$0 , \port$21231$0 , corrected, \port$21269$0 , clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
-  (* src = "tools/isdbs-lab/viterbi.py:143" *)
-  input \port$4$0 ;
-  wire \port$4$0 ;
   (* src = "tools/isdbs-lab/viterbi.py:141" *)
   input [11:0] \port$3970$0 ;
   wire [11:0] \port$3970$0 ;
@@ -21741,57 +21827,56 @@ module \radio.receiver.service.core (rst, \port$4$0 , \port$3970$0 , \port$3974$
   input [11:0] \port$3974$0 ;
   wire [11:0] \port$3974$0 ;
   (* src = "tools/isdbs-lab/rs.py:46" *)
-  input \port$11374$0 ;
-  wire \port$11374$0 ;
+  input \port$11398$0 ;
+  wire \port$11398$0 ;
   (* src = "tools/isdbs-lab/viterbi.py:142" *)
-  input \port$11375$0 ;
-  wire \port$11375$0 ;
+  input \port$11399$0 ;
+  wire \port$11399$0 ;
+  (* src = "tools/isdbs-lab/viterbi.py:143" *)
+  input \port$11462$0 ;
+  wire \port$11462$0 ;
   (* src = "tools/isdbs-lab/viterbi.py:146" *)
   output full;
   wire full;
   (* src = "tools/isdbs-lab/viterbi.py:147" *)
-  output \port$11506$0 ;
-  wire \port$11506$0 ;
+  output \port$11562$0 ;
+  wire \port$11562$0 ;
   (* src = "tools/isdbs-lab/viterbi.py:148" *)
-  output \port$11509$0 ;
-  wire \port$11509$0 ;
+  output \port$11565$0 ;
+  wire \port$11565$0 ;
   (* src = "tools/isdbs-lab/viterbi.py:143" *)
-  output \port$11511$0 ;
-  wire \port$11511$0 ;
-  (* src = "tools/isdbs-lab/viterbi.py:144" *)
-  output \port$11513$0 ;
-  wire \port$11513$0 ;
+  output \port$11567$0 ;
+  wire \port$11567$0 ;
   (* src = "amaranth/lib/fifo.py:239" *)
   output [11:0] level;
   wire [11:0] level;
   (* src = "tools/isdbs-lab/viterbi.py:147" *)
-  output [7:0] \port$12357$0 ;
-  wire [7:0] \port$12357$0 ;
+  output [7:0] \port$12413$0 ;
+  wire [7:0] \port$12413$0 ;
   (* src = "tools/isdbs-lab/rs.py:45" *)
-  output [7:0] \port$12380$0 ;
-  wire [7:0] \port$12380$0 ;
+  output [7:0] \port$12436$0 ;
+  wire [7:0] \port$12436$0 ;
   (* src = "tools/isdbs-lab/rs.py:45" *)
-  output [7:0] \port$12573$0 ;
-  wire [7:0] \port$12573$0 ;
+  output [7:0] \port$12629$0 ;
+  wire [7:0] \port$12629$0 ;
   (* src = "tools/isdbs-lab/rs.py:47" *)
-  output \port$12574$0 ;
-  wire \port$12574$0 ;
+  output \port$12630$0 ;
+  wire \port$12630$0 ;
   (* src = "tools/isdbs-lab/rs.py:47" *)
-  output \port$21167$0 ;
-  wire \port$21167$0 ;
+  output \port$21231$0 ;
+  wire \port$21231$0 ;
   (* src = "tools/isdbs-lab/rs.py:48" *)
   output [3:0] corrected;
   wire [3:0] corrected;
-  (* src = "tools/isdbs-lab/viterbi.py:144" *)
-  output [5:0] \port$21205$0 ;
-  wire [5:0] \port$21205$0 ;
+  (* src = "tools/isdbs-lab/rs.py:49" *)
+  output [8:0] \port$21269$0 ;
+  wire [8:0] \port$21269$0 ;
   (* src = "amaranth/hdl/_ir.py:283" *)
   input clk;
   wire clk;
   wire _00_;
   wire _01_;
   wire _02_;
-  wire _03_;
   (* src = "tools/isdbs-lab/viterbi.py:142" *)
   wire \$signal ;
   (* src = "tools/isdbs-lab/viterbi.py:29" *)
@@ -21866,8 +21951,6 @@ module \radio.receiver.service.core (rst, \port$4$0 , \port$3970$0 , \port$3974$
   wire \$signal$63 ;
   (* src = "tools/isdbs-lab/rs.py:47" *)
   wire \$signal$64 ;
-  (* src = "tools/isdbs-lab/viterbi.py:144" *)
-  wire \$signal$65 ;
   (* src = "tools/isdbs-lab/rs.py:47" *)
   wire \$signal$66 ;
   (* src = "tools/isdbs-lab/rs.py:49" *)
@@ -21933,21 +22016,19 @@ module \radio.receiver.service.core (rst, \port$4$0 , \port$3970$0 , \port$3974$
   (* src = "amaranth/lib/fifo.py:88" *)
   wire w_rdy;
   assign \$signal  = w_rdy & (* src = "tools/isdbs-lab/viterbi.py:163" *) _00_;
-  assign w_en = \port$11375$0  & (* src = "tools/isdbs-lab/viterbi.py:163" *) \$signal ;
+  assign w_en = \port$11399$0  & (* src = "tools/isdbs-lab/viterbi.py:163" *) \$signal ;
   assign full = ~ (* src = "tools/isdbs-lab/viterbi.py:165" *) w_rdy;
   assign _01_ = r_rdy & (* src = "tools/isdbs-lab/viterbi.py:166" *) \$signal$13 ;
   assign pop = _01_ & (* src = "tools/isdbs-lab/viterbi.py:166" *) _00_;
   assign \$signal$34  = \$signal$29  & (* src = "tools/isdbs-lab/viterbi.py:171" *) \$signal$31 ;
   assign _02_ = \$signal$40  & (* src = "tools/isdbs-lab/viterbi.py:173" *) \$signal$41 ;
   assign \$signal$39  = _02_ & (* src = "tools/isdbs-lab/viterbi.py:173" *) _00_;
-  assign _00_ = ~ (* src = "tools/isdbs-lab/viterbi.py:181" *) \port$11374$0 ;
+  assign _00_ = ~ (* src = "tools/isdbs-lab/viterbi.py:181" *) \port$11398$0 ;
   assign \$signal$59  = \$signal$60  & (* src = "tools/isdbs-lab/viterbi.py:181" *) _00_;
-  assign _03_ = \$signal$67  == (* src = "tools/isdbs-lab/viterbi.py:182" *) 9'h1ef;
-  assign \$signal$65  = \$signal$66  & (* src = "tools/isdbs-lab/viterbi.py:182" *) _03_;
   (* src = "tools/isdbs-lab/viterbi.py:158" *)
   \radio.receiver.service.core.fifo  fifo (
     .clk(clk),
-    .\port$11374$0 (\port$11374$0 ),
+    .\port$11398$0 (\port$11398$0 ),
     .\port$3970$0 (\port$3970$0 ),
     .\port$3974$0 (\port$3974$0 ),
     .r_data(r_data),
@@ -21967,42 +22048,42 @@ module \radio.receiver.service.core (rst, \port$4$0 , \port$3970$0 , \port$3974$
     .m2(mag2),
     .m3(mag3),
     .out_valid(\$signal$19 ),
-    .\port$11374$0 (\port$11374$0 ),
-    .\port$11559$0 (r_data),
-    .\port$20958$0 (\$signal$13 ),
+    .\port$11398$0 (\port$11398$0 ),
+    .\port$11615$0 (r_data),
+    .\port$21022$0 (\$signal$13 ),
     .rst(rst),
     .valid(pop)
   );
   (* src = "tools/isdbs-lab/viterbi.py:159" *)
   \radio.receiver.service.core.outer  outer (
     .clk(clk),
-    .\port$11374$0 (\port$11374$0 ),
-    .\port$12357$0 (\$signal$27 ),
-    .\port$12361$0 (\$signal$31 ),
-    .\port$12380$0 (\$signal$37 ),
-    .\port$12525$0 (\$signal$41 ),
-    .\port$20960$0 (\$signal$29 ),
-    .\port$21147$0 (\$signal$40 ),
-    .\port$21153$0 (\$signal$55 ),
-    .\port$21155$0 (\$signal$54 ),
+    .\port$11398$0 (\port$11398$0 ),
+    .\port$12413$0 (\$signal$27 ),
+    .\port$12417$0 (\$signal$31 ),
+    .\port$12436$0 (\$signal$37 ),
+    .\port$12581$0 (\$signal$41 ),
+    .\port$21024$0 (\$signal$29 ),
+    .\port$21211$0 (\$signal$40 ),
+    .\port$21217$0 (\$signal$55 ),
+    .\port$21219$0 (\$signal$54 ),
     .rst(rst)
   );
   (* src = "tools/isdbs-lab/viterbi.py:178" *)
   \radio.receiver.service.core.rs  rs (
     .clk(clk),
     .corrected(\$signal$72 ),
-    .\port$11374$0 (\port$11374$0 ),
-    .\port$12525$0 (\$signal$41 ),
-    .\port$12528$0 (\$signal$60 ),
-    .\port$12573$0 (\$signal$57 ),
-    .\port$12574$0 (\$signal$63 ),
-    .\port$12575$0 (\$signal$66 ),
-    .\port$21147$0 (\$signal$40 ),
-    .\port$21153$0 (\$signal$55 ),
-    .\port$21155$0 (\$signal$54 ),
-    .\port$21167$0 (\$signal$70 ),
-    .\port$21205$0 (\$signal$67 ),
-    .\port$4$0 (\port$4$0 ),
+    .\port$11398$0 (\port$11398$0 ),
+    .\port$11462$0 (\port$11462$0 ),
+    .\port$12581$0 (\$signal$41 ),
+    .\port$12584$0 (\$signal$60 ),
+    .\port$12629$0 (\$signal$57 ),
+    .\port$12630$0 (\$signal$63 ),
+    .\port$12631$0 (\$signal$66 ),
+    .\port$21211$0 (\$signal$40 ),
+    .\port$21217$0 (\$signal$55 ),
+    .\port$21219$0 (\$signal$54 ),
+    .\port$21231$0 (\$signal$70 ),
+    .\port$21269$0 (\$signal$67 ),
     .rst(rst),
     .wr__data(\$signal$37 )
   );
@@ -22016,33 +22097,32 @@ module \radio.receiver.service.core (rst, \port$4$0 , \port$3970$0 , \port$3974$
     .mag1(mag1),
     .mag2(mag2),
     .mag3(mag3),
-    .\port$11374$0 (\port$11374$0 ),
-    .\port$12361$0 (\$signal$31 ),
-    .\port$20919$0 (\$signal$19 ),
-    .\port$20958$0 (\$signal$13 ),
-    .\port$20960$0 (\$signal$29 ),
+    .\port$11398$0 (\port$11398$0 ),
+    .\port$12417$0 (\$signal$31 ),
+    .\port$20983$0 (\$signal$19 ),
+    .\port$21022$0 (\$signal$13 ),
+    .\port$21024$0 (\$signal$29 ),
     .rst(rst),
     .sign(sign)
   );
-  assign \port$21205$0  = \$signal$67 [5:0];
+  assign \port$21269$0  = \$signal$67 ;
   assign corrected = \$signal$72 ;
-  assign \port$21167$0  = \$signal$70 ;
-  assign \port$12574$0  = \$signal$63 ;
-  assign \port$12573$0  = \$signal$57 ;
-  assign \port$12380$0  = \$signal$37 ;
-  assign \port$12357$0  = \$signal$27 ;
-  assign \port$11513$0  = \$signal$65 ;
-  assign \port$11511$0  = \$signal$59 ;
-  assign \port$11509$0  = \$signal$39 ;
-  assign \port$11506$0  = \$signal$34 ;
+  assign \port$21231$0  = \$signal$70 ;
+  assign \port$12630$0  = \$signal$63 ;
+  assign \port$12629$0  = \$signal$57 ;
+  assign \port$12436$0  = \$signal$37 ;
+  assign \port$12413$0  = \$signal$27 ;
+  assign \port$11567$0  = \$signal$59 ;
+  assign \port$11565$0  = \$signal$39 ;
+  assign \port$11562$0  = \$signal$34 ;
   assign \$signal$71  = \$signal$70 ;
   assign \$signal$69  = \$signal$67 [5:0];
   assign \$signal$68  = \$signal$67 [8:6];
   assign \$signal$64  = \$signal$63 ;
-  assign \$signal$62  = \port$4$0 ;
-  assign \$signal$61  = \port$4$0 ;
+  assign \$signal$62  = \port$11462$0 ;
+  assign \$signal$61  = \port$11462$0 ;
   assign \$signal$58  = \$signal$57 ;
-  assign \$signal$56  = \port$11374$0 ;
+  assign \$signal$56  = \port$11398$0 ;
   assign \$signal$53  = { \$signal$55 , \$signal$54  };
   assign \$signal$52  = \$signal$41 ;
   assign \$signal$51  = \$signal$40 ;
@@ -22057,7 +22137,7 @@ module \radio.receiver.service.core (rst, \port$4$0 , \port$3970$0 , \port$3974$
   assign \$signal$32  = \$signal$31 ;
   assign \$signal$30  = \$signal$29 ;
   assign \$signal$28  = \$signal$27 ;
-  assign \$signal$26  = \port$11374$0 ;
+  assign \$signal$26  = \port$11398$0 ;
   assign decision = \$signal$24 ;
   assign c2 = sign;
   assign out_valid = \$signal$19 ;
@@ -22069,13 +22149,13 @@ module \radio.receiver.service.core (rst, \port$4$0 , \port$3970$0 , \port$3974$
   assign \$signal$7  = \port$3974$0 ;
   assign \$signal$6  = \port$3970$0 ;
   assign w_data = { \port$3974$0 , \port$3970$0  };
-  assign \$signal$4  = \port$11375$0 ;
-  assign \$signal$2  = \port$11374$0 ;
+  assign \$signal$4  = \port$11399$0 ;
+  assign \$signal$2  = \port$11398$0 ;
 endmodule
 
 (* src = "amaranth/lib/fifo.py:242" *)
 (* generator = "Amaranth" *)
-module \radio.receiver.service.core.fifo (rst, \port$3970$0 , \port$3974$0 , \port$11374$0 , w_en, r_en, w_rdy, w_level, r_data, r_rdy, clk);
+module \radio.receiver.service.core.fifo (rst, \port$3970$0 , \port$3974$0 , \port$11398$0 , w_en, r_en, w_rdy, w_level, r_data, r_rdy, clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
@@ -22084,8 +22164,8 @@ module \radio.receiver.service.core.fifo (rst, \port$3970$0 , \port$3974$0 , \po
   input [11:0] \port$3974$0 ;
   wire [11:0] \port$3974$0 ;
   (* src = "tools/isdbs-lab/viterbi.py:142" *)
-  input \port$11374$0 ;
-  wire \port$11374$0 ;
+  input \port$11398$0 ;
+  wire \port$11398$0 ;
   (* src = "amaranth/lib/fifo.py:89" *)
   input w_en;
   wire w_en;
@@ -22200,13 +22280,13 @@ module \radio.receiver.service.core.fifo (rst, \port$3970$0 , \port$3974$0 , \po
     else if (_12_) inner_level <= _17_;
   assign _11_ = | { r_port__en, r_en };
   assign _12_ = | { _06_, _03_ };
-  assign _13_ = | { \port$11374$0 , rst };
+  assign _13_ = | { \port$11398$0 , rst };
   assign _14_ = r_en ? 1'h0 : 1'hx;
   assign _15_ = r_port__en ? 1'h1 : _14_;
   assign _16_ = _03_ ? _04_[11:0] : 12'hxxx;
   assign _17_ = _06_ ? _07_[11:0] : _16_;
   assign _08_[11:0] = w_level;
-  assign \$signal  = \port$11374$0 ;
+  assign \$signal  = \port$11398$0 ;
   assign r_port__data = r_data;
   assign consume = r_port__addr;
   assign w_data = { \port$3974$0 , \port$3970$0  };
@@ -22218,18 +22298,18 @@ endmodule
 
 (* src = "tools/isdbs-lab/compact/fast_metric.py:12" *)
 (* generator = "Amaranth" *)
-module \radio.receiver.service.core.metric (rst, \port$11374$0 , valid, \port$11559$0 , out_valid, c2, m0, m1, m2, m3, \port$20958$0 , clk);
+module \radio.receiver.service.core.metric (rst, \port$11398$0 , valid, \port$11615$0 , out_valid, c2, m0, m1, m2, m3, \port$21022$0 , clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
   (* src = "tools/isdbs-lab/viterbi.py:142" *)
-  input \port$11374$0 ;
-  wire \port$11374$0 ;
+  input \port$11398$0 ;
+  wire \port$11398$0 ;
   (* src = "tools/isdbs-lab/metric.py:17" *)
   input valid;
   wire valid;
-  input [23:0] \port$11559$0 ;
-  wire [23:0] \port$11559$0 ;
+  input [23:0] \port$11615$0 ;
+  wire [23:0] \port$11615$0 ;
   (* src = "tools/isdbs-lab/metric.py:18" *)
   output out_valid;
   reg out_valid = 1'h0;
@@ -22249,8 +22329,8 @@ module \radio.receiver.service.core.metric (rst, \port$11374$0 , valid, \port$11
   output [11:0] m3;
   reg [11:0] m3 = 12'h000;
   (* src = "tools/isdbs-lab/viterbi.py:29" *)
-  input \port$20958$0 ;
-  wire \port$20958$0 ;
+  input \port$21022$0 ;
+  wire \port$21022$0 ;
   (* src = "amaranth/hdl/_ir.py:283" *)
   input clk;
   wire clk;
@@ -22348,7 +22428,7 @@ module \radio.receiver.service.core.metric (rst, \port$11374$0 , valid, \port$11
   assign _28_ = b < (* src = "tools/isdbs-lab/compact/fast_metric.py:23" *) 8'h80;
   assign _31_ = b + (* src = "tools/isdbs-lab/compact/fast_metric.py:23" *) 8'h80;
   assign _32_ = _28_ ? (* src = "tools/isdbs-lab/compact/fast_metric.py:23" *) { 1'h0, _31_[13:1] } : { 1'h0, b };
-  assign _33_ = $signed(\port$11559$0 [23:12]) - (* src = "tools/isdbs-lab/compact/fast_metric.py:15" *) $signed(\port$11559$0 [11:0]);
+  assign _33_ = $signed(\port$11615$0 [23:12]) - (* src = "tools/isdbs-lab/compact/fast_metric.py:15" *) $signed(\port$11615$0 [11:0]);
   assign _01_ = $signed(\$signal$13 ) >= (* src = "amaranth/hdl/_ast.py:870" *) $signed(1'h0);
   assign _02_ = - (* src = "amaranth/hdl/_ast.py:870" *) $signed(\$signal$13 );
   assign _03_ = _01_ ? (* src = "amaranth/hdl/_ast.py:870" *) { \$signal$13 [13], \$signal$13  } : _02_;
@@ -22358,129 +22438,129 @@ module \radio.receiver.service.core.metric (rst, \port$11374$0 , valid, \port$11
   assign _05_[27:1] = \b$15  * (* src = "tools/isdbs-lab/compact/fast_metric.py:19" *) 14'h2d41;
   assign _06_ = { _05_[27:1], 1'h0 } + (* src = "tools/isdbs-lab/compact/fast_metric.py:19" *) 15'h4000;
   assign _10_ = _07_ ? (* src = "tools/isdbs-lab/compact/fast_metric.py:23" *) { 1'h0, _09_[29:1] } : { 16'h0000, _06_[28:15] };
-  assign _11_ = $signed(\port$11559$0 [11:0]) + (* src = "tools/isdbs-lab/compact/fast_metric.py:15" *) $signed(\port$11559$0 [23:12]);
+  assign _11_ = $signed(\port$11615$0 [11:0]) + (* src = "tools/isdbs-lab/compact/fast_metric.py:15" *) $signed(\port$11615$0 [23:12]);
   (* src = "tools/isdbs-lab/compact/fast_metric.py:13" *)
   always @(posedge clk)
     if (_34_) \$signal$3  <= 1'h0;
-    else if (\port$20958$0 ) \$signal$3  <= valid;
+    else if (\port$21022$0 ) \$signal$3  <= valid;
   (* src = "tools/isdbs-lab/compact/fast_metric.py:13" *)
   always @(posedge clk)
     if (_34_) v2 <= 1'h0;
-    else if (\port$20958$0 ) v2 <= \$signal$3 ;
+    else if (\port$21022$0 ) v2 <= \$signal$3 ;
   (* src = "tools/isdbs-lab/metric.py:18" *)
   always @(posedge clk)
     if (_34_) out_valid <= 1'h0;
-    else if (\port$20958$0 ) out_valid <= v2;
+    else if (\port$21022$0 ) out_valid <= v2;
   (* src = "tools/isdbs-lab/compact/fast_metric.py:16" *)
   always @(posedge clk)
     if (_34_) \$signal$7  <= 14'h0000;
-    else if (\port$20958$0 ) \$signal$7  <= { \port$11559$0 [11], \port$11559$0 [11], \port$11559$0 [11:0] };
+    else if (\port$21022$0 ) \$signal$7  <= { \port$11615$0 [11], \port$11615$0 [11], \port$11615$0 [11:0] };
   (* src = "tools/isdbs-lab/compact/fast_metric.py:16" *)
   always @(posedge clk)
     if (_34_) b <= 13'h0000;
-    else if (\port$20958$0 ) b <= _14_[12:0];
+    else if (\port$21022$0 ) b <= _14_[12:0];
   (* src = "tools/isdbs-lab/compact/fast_metric.py:17" *)
   always @(posedge clk)
     if (_34_) sign <= 1'h0;
-    else if (\port$20958$0 ) sign <= _21_;
+    else if (\port$21022$0 ) sign <= _21_;
   (* src = "tools/isdbs-lab/metric.py:20" *)
   always @(posedge clk)
     if (_34_) c2 <= 4'h0;
-    else if (\port$20958$0 ) c2 <= { \sign$24 , \sign$20 , \sign$16 , sign };
+    else if (\port$21022$0 ) c2 <= { \sign$24 , \sign$20 , \sign$16 , sign };
   (* src = "tools/isdbs-lab/metric.py:19" *)
   always @(posedge clk)
     if (_34_) m0 <= 12'h000;
-    else if (\port$20958$0 ) m0 <= _32_[11:0];
+    else if (\port$21022$0 ) m0 <= _32_[11:0];
   (* src = "tools/isdbs-lab/compact/fast_metric.py:16" *)
   always @(posedge clk)
     if (_34_) \$signal$13  <= 14'h0000;
-    else if (\port$20958$0 ) \$signal$13  <= { _33_[12], _33_ };
+    else if (\port$21022$0 ) \$signal$13  <= { _33_[12], _33_ };
   (* src = "tools/isdbs-lab/compact/fast_metric.py:16" *)
   always @(posedge clk)
     if (_34_) \b$15  <= 13'h0000;
-    else if (\port$20958$0 ) \b$15  <= _03_[12:0];
+    else if (\port$21022$0 ) \b$15  <= _03_[12:0];
   (* src = "tools/isdbs-lab/compact/fast_metric.py:17" *)
   always @(posedge clk)
     if (_34_) \sign$16  <= 1'h0;
-    else if (\port$20958$0 ) \sign$16  <= _04_;
+    else if (\port$21022$0 ) \sign$16  <= _04_;
   (* src = "tools/isdbs-lab/metric.py:19" *)
   always @(posedge clk)
     if (_34_) m1 <= 12'h000;
-    else if (\port$20958$0 ) m1 <= _10_[11:0];
+    else if (\port$21022$0 ) m1 <= _10_[11:0];
   (* src = "tools/isdbs-lab/compact/fast_metric.py:16" *)
   always @(posedge clk)
     if (_34_) \$signal$18  <= 14'h0000;
-    else if (\port$20958$0 ) \$signal$18  <= { _11_[12], _11_ };
+    else if (\port$21022$0 ) \$signal$18  <= { _11_[12], _11_ };
   (* src = "tools/isdbs-lab/compact/fast_metric.py:16" *)
   always @(posedge clk)
     if (_34_) \b$19  <= 13'h0000;
-    else if (\port$20958$0 ) \b$19  <= _15_[12:0];
+    else if (\port$21022$0 ) \b$19  <= _15_[12:0];
   (* src = "tools/isdbs-lab/compact/fast_metric.py:17" *)
   always @(posedge clk)
     if (_34_) \sign$20  <= 1'h0;
-    else if (\port$20958$0 ) \sign$20  <= _16_;
+    else if (\port$21022$0 ) \sign$20  <= _16_;
   (* src = "tools/isdbs-lab/metric.py:19" *)
   always @(posedge clk)
     if (_34_) m2 <= 12'h000;
-    else if (\port$20958$0 ) m2 <= _22_[11:0];
+    else if (\port$21022$0 ) m2 <= _22_[11:0];
   (* src = "tools/isdbs-lab/compact/fast_metric.py:16" *)
   always @(posedge clk)
     if (_34_) \$signal$22  <= 14'h0000;
-    else if (\port$20958$0 ) \$signal$22  <= { \port$11559$0 [23], \port$11559$0 [23], \port$11559$0 [23:12] };
+    else if (\port$21022$0 ) \$signal$22  <= { \port$11615$0 [23], \port$11615$0 [23], \port$11615$0 [23:12] };
   (* src = "tools/isdbs-lab/compact/fast_metric.py:16" *)
   always @(posedge clk)
     if (_34_) \b$23  <= 13'h0000;
-    else if (\port$20958$0 ) \b$23  <= _25_[12:0];
+    else if (\port$21022$0 ) \b$23  <= _25_[12:0];
   (* src = "tools/isdbs-lab/compact/fast_metric.py:17" *)
   always @(posedge clk)
     if (_34_) \sign$24  <= 1'h0;
-    else if (\port$20958$0 ) \sign$24  <= _26_;
+    else if (\port$21022$0 ) \sign$24  <= _26_;
   (* src = "tools/isdbs-lab/metric.py:19" *)
   always @(posedge clk)
     if (_34_) m3 <= 12'h000;
-    else if (\port$20958$0 ) m3 <= _30_[11:0];
-  assign _34_ = | { \port$11374$0 , rst };
+    else if (\port$21022$0 ) m3 <= _30_[11:0];
+  assign _34_ = | { \port$11398$0 , rst };
   assign _17_[0] = 1'h0;
   assign _05_[0] = 1'h0;
-  assign \$signal$26  = \port$11374$0 ;
-  assign q = \port$11559$0 [23:12];
-  assign i = \port$11559$0 [11:0];
-  assign \$signal  = \port$20958$0 ;
+  assign \$signal$26  = \port$11398$0 ;
+  assign q = \port$11615$0 [23:12];
+  assign i = \port$11615$0 [11:0];
+  assign \$signal  = \port$21022$0 ;
 endmodule
 
 (* src = "tools/isdbs-lab/outer.py:23" *)
 (* generator = "Amaranth" *)
-module \radio.receiver.service.core.outer (rst, \port$11374$0 , \port$12357$0 , \port$12361$0 , \port$12380$0 , \port$12525$0 , \port$20960$0 , \port$21147$0 , \port$21153$0 , \port$21155$0 , clk);
+module \radio.receiver.service.core.outer (rst, \port$11398$0 , \port$12413$0 , \port$12417$0 , \port$12436$0 , \port$12581$0 , \port$21024$0 , \port$21211$0 , \port$21217$0 , \port$21219$0 , clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
   (* src = "tools/isdbs-lab/outer.py:18" *)
-  input \port$11374$0 ;
-  wire \port$11374$0 ;
+  input \port$11398$0 ;
+  wire \port$11398$0 ;
   (* src = "tools/isdbs-lab/outer.py:17" *)
-  input [7:0] \port$12357$0 ;
-  wire [7:0] \port$12357$0 ;
+  input [7:0] \port$12413$0 ;
+  wire [7:0] \port$12413$0 ;
   (* src = "tools/isdbs-lab/outer.py:18" *)
-  output \port$12361$0 ;
-  wire \port$12361$0 ;
+  output \port$12417$0 ;
+  wire \port$12417$0 ;
   (* src = "tools/isdbs-lab/outer.py:17" *)
-  output [7:0] \port$12380$0 ;
-  wire [7:0] \port$12380$0 ;
+  output [7:0] \port$12436$0 ;
+  wire [7:0] \port$12436$0 ;
   (* src = "tools/isdbs-lab/outer.py:18" *)
-  input \port$12525$0 ;
-  wire \port$12525$0 ;
+  input \port$12581$0 ;
+  wire \port$12581$0 ;
   (* src = "tools/isdbs-lab/outer.py:18" *)
-  input \port$20960$0 ;
-  wire \port$20960$0 ;
+  input \port$21024$0 ;
+  wire \port$21024$0 ;
   (* src = "tools/isdbs-lab/outer.py:18" *)
-  output \port$21147$0 ;
-  wire \port$21147$0 ;
+  output \port$21211$0 ;
+  wire \port$21211$0 ;
   (* src = "tools/isdbs-lab/outer.py:20" *)
-  output [2:0] \port$21153$0 ;
-  wire [2:0] \port$21153$0 ;
+  output [2:0] \port$21217$0 ;
+  wire [2:0] \port$21217$0 ;
   (* src = "tools/isdbs-lab/outer.py:20" *)
-  output [5:0] \port$21155$0 ;
-  wire [5:0] \port$21155$0 ;
+  output [5:0] \port$21219$0 ;
+  wire [5:0] \port$21219$0 ;
   (* src = "amaranth/hdl/_ir.py:283" *)
   input clk;
   wire clk;
@@ -22628,7 +22708,7 @@ module \radio.receiver.service.core.outer (rst, \port$11374$0 , \port$12357$0 , 
   initial $readmemb("radio-70.mem", store);
   always @(posedge clk) begin
     if (\$signature__en )
-      store[\$signature__addr ] <= \port$12357$0 ;
+      store[\$signature__addr ] <= \port$12413$0 ;
   end
   reg [7:0] _190_;
   always @(posedge clk) begin
@@ -22650,7 +22730,7 @@ module \radio.receiver.service.core.outer (rst, \port$11374$0 , \port$12357$0 , 
   assign _013_ = pos + (* src = "tools/isdbs-lab/outer.py:53" *) 1'h1;
   assign _014_ = full >> r;
   assign _015_ = ~ (* src = "tools/isdbs-lab/outer.py:35" *) \$signal$12 ;
-  assign _016_ = _015_ | (* src = "tools/isdbs-lab/outer.py:35" *) \port$12525$0 ;
+  assign _016_ = _015_ | (* src = "tools/isdbs-lab/outer.py:35" *) \port$12581$0 ;
   assign _017_ = _014_ & (* src = "tools/isdbs-lab/outer.py:35" *) _016_;
   assign _001_ = _017_ & (* src = "tools/isdbs-lab/outer.py:35" *) _018_;
   assign _022_ = _020_ & (* src = "tools/isdbs-lab/outer.py:37" *) _021_;
@@ -22682,7 +22762,7 @@ module \radio.receiver.service.core.outer (rst, \port$11374$0 , \port$12357$0 , 
   assign _000_ = full >> \$signal$2 ;
   assign _011_ = ~ (* src = "tools/isdbs-lab/outer.py:40" *) _000_;
   assign \$signal  = _011_ & (* src = "tools/isdbs-lab/outer.py:40" *) _018_;
-  assign \$signature__en  = \$signal  & (* src = "tools/isdbs-lab/outer.py:41" *) \port$20960$0 ;
+  assign \$signature__en  = \$signal  & (* src = "tools/isdbs-lab/outer.py:41" *) \port$21024$0 ;
   assign _031_ = \$signal$2  ? (* src = "tools/isdbs-lab/outer.py:41" *) 17'h13080 : 17'h00000;
   assign \$signature__addr  = _031_ + (* src = "tools/isdbs-lab/outer.py:41" *) pos;
   (* src = "tools/isdbs-lab/outer.py:26" *)
@@ -22748,7 +22828,7 @@ module \radio.receiver.service.core.outer (rst, \port$11374$0 , \port$12357$0 , 
   assign _046_ = | { _020_, _002_ };
   assign _047_ = | { _042_, _020_ };
   assign _048_ = { _037_, _024_ } != 2'h2;
-  assign _049_ = | { \port$12525$0 , _001_ };
+  assign _049_ = | { \port$12581$0 , _001_ };
   assign _050_ = & { \$signature__en , _010_ };
   assign _051_ = & { _024_, _001_ };
   assign _052_ = & { _021_, _020_, _001_ };
@@ -22757,9 +22837,9 @@ module \radio.receiver.service.core.outer (rst, \port$11374$0 , \port$12357$0 , 
   assign _055_ = & { _001_, _046_, _047_ };
   assign _056_ = & { _001_, _048_ };
   assign _057_ = & { _018_, _001_ };
-  assign _058_ = | { \port$11374$0 , rst };
-  assign _018_ = ~ \port$11374$0 ;
-  assign _059_ = \port$12525$0  ? 1'h0 : 1'hx;
+  assign _058_ = | { \port$11398$0 , rst };
+  assign _018_ = ~ \port$11398$0 ;
+  assign _059_ = \port$12581$0  ? 1'h0 : 1'hx;
   assign _060_ = _001_ ? 1'h1 : _059_;
   assign _061_ = _037_ ? 15'hxxxx : { state[6:0], _033_, _032_, _030_, _029_, _028_, _027_, _026_, _025_ };
   assign _062_ = _024_ ? 15'h00a9 : _061_;
@@ -22789,64 +22869,64 @@ module \radio.receiver.service.core.outer (rst, \port$11374$0 , \port$12357$0 , 
   assign _084_ = _001_ ? _083_ : _081_;
   assign _008_[17:0] = rd__addr;
   assign _004_[3:0] = 4'h0;
-  assign \port$21155$0  = \$signal$29 ;
-  assign \port$21153$0  = \$signal$28 ;
-  assign \port$21147$0  = \$signal$12 ;
-  assign \port$12380$0  = \$signal$19 ;
-  assign \port$12361$0  = \$signal ;
-  assign \$signal$13  = \port$12525$0 ;
-  assign \$signal$9  = \port$12357$0 ;
-  assign \$signature__data  = \port$12357$0 ;
-  assign \$signal$5  = \port$20960$0 ;
-  assign \$signal$3  = \port$11374$0 ;
+  assign \port$21219$0  = \$signal$29 ;
+  assign \port$21217$0  = \$signal$28 ;
+  assign \port$21211$0  = \$signal$12 ;
+  assign \port$12436$0  = \$signal$19 ;
+  assign \port$12417$0  = \$signal ;
+  assign \$signal$13  = \port$12581$0 ;
+  assign \$signal$9  = \port$12413$0 ;
+  assign \$signature__data  = \port$12413$0 ;
+  assign \$signal$5  = \port$21024$0 ;
+  assign \$signal$3  = \port$11398$0 ;
 endmodule
 
 (* src = "tools/isdbs-lab/rs.py:56" *)
 (* generator = "Amaranth" *)
-module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__data, \port$12525$0 , \port$12528$0 , \port$12573$0 , \port$12574$0 , \port$12575$0 , \port$21147$0 , \port$21153$0 , \port$21155$0 , \port$21167$0 , corrected, \port$21205$0 , clk);
+module \radio.receiver.service.core.rs (rst, \port$11398$0 , \port$11462$0 , wr__data, \port$12581$0 , \port$12584$0 , \port$12629$0 , \port$12630$0 , \port$12631$0 , \port$21211$0 , \port$21217$0 , \port$21219$0 , \port$21231$0 , corrected, \port$21269$0 , clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
   (* src = "tools/isdbs-lab/rs.py:46" *)
-  input \port$4$0 ;
-  wire \port$4$0 ;
+  input \port$11398$0 ;
+  wire \port$11398$0 ;
   (* src = "tools/isdbs-lab/rs.py:46" *)
-  input \port$11374$0 ;
-  wire \port$11374$0 ;
+  input \port$11462$0 ;
+  wire \port$11462$0 ;
   (* src = "tools/isdbs-lab/rs.py:45" *)
   input [7:0] wr__data;
   wire [7:0] wr__data;
   (* src = "tools/isdbs-lab/rs.py:46" *)
-  output \port$12525$0 ;
-  wire \port$12525$0 ;
+  output \port$12581$0 ;
+  wire \port$12581$0 ;
   (* src = "tools/isdbs-lab/rs.py:46" *)
-  output \port$12528$0 ;
-  wire \port$12528$0 ;
+  output \port$12584$0 ;
+  wire \port$12584$0 ;
   (* src = "tools/isdbs-lab/rs.py:45" *)
-  output [7:0] \port$12573$0 ;
-  wire [7:0] \port$12573$0 ;
+  output [7:0] \port$12629$0 ;
+  wire [7:0] \port$12629$0 ;
   (* src = "tools/isdbs-lab/rs.py:47" *)
-  output \port$12574$0 ;
-  wire \port$12574$0 ;
+  output \port$12630$0 ;
+  wire \port$12630$0 ;
   (* src = "tools/isdbs-lab/rs.py:47" *)
-  output \port$12575$0 ;
-  wire \port$12575$0 ;
+  output \port$12631$0 ;
+  wire \port$12631$0 ;
   (* src = "tools/isdbs-lab/rs.py:46" *)
-  input \port$21147$0 ;
-  wire \port$21147$0 ;
-  input [2:0] \port$21153$0 ;
-  wire [2:0] \port$21153$0 ;
-  input [5:0] \port$21155$0 ;
-  wire [5:0] \port$21155$0 ;
+  input \port$21211$0 ;
+  wire \port$21211$0 ;
+  input [2:0] \port$21217$0 ;
+  wire [2:0] \port$21217$0 ;
+  input [5:0] \port$21219$0 ;
+  wire [5:0] \port$21219$0 ;
   (* src = "tools/isdbs-lab/rs.py:47" *)
-  output \port$21167$0 ;
-  wire \port$21167$0 ;
+  output \port$21231$0 ;
+  wire \port$21231$0 ;
   (* src = "tools/isdbs-lab/rs.py:48" *)
   output [3:0] corrected;
   reg [3:0] corrected = 4'h0;
   (* src = "tools/isdbs-lab/rs.py:49" *)
-  output [8:0] \port$21205$0 ;
-  wire [8:0] \port$21205$0 ;
+  output [8:0] \port$21269$0 ;
+  wire [8:0] \port$21269$0 ;
   (* src = "amaranth/hdl/_ir.py:283" *)
   input clk;
   wire clk;
@@ -25519,17 +25599,17 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _1375_ = _1367_ ? (* src = "tools/isdbs-lab/rs.py:89" *) 8'h80 : 8'h00;
   assign _1381_ = rd__data | (* src = "tools/isdbs-lab/rs.py:89" *) _1375_;
   assign \$signal$46  = \$signal$47  ? (* src = "tools/isdbs-lab/rs.py:93" *) _1381_ : _0975_;
-  assign wr__en = \port$21147$0  & (* src = "tools/isdbs-lab/rs.py:95" *) \$signal$42 ;
+  assign wr__en = \port$21211$0  & (* src = "tools/isdbs-lab/rs.py:95" *) \$signal$42 ;
   assign _1680_ = j >= (* src = "tools/isdbs-lab/rs.py:104" *) shift;
   assign _1687_ = j - (* src = "tools/isdbs-lab/rs.py:104" *) shift;
   assign _1695_ = _1680_ ? (* src = "tools/isdbs-lab/rs.py:104" *) _1689_ : 8'h00;
   assign _1658_ = \$signal$94  - (* src = "tools/isdbs-lab/rs.py:106" *) j;
-  assign _0046_ = \port$12574$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : syndrome0;
+  assign _0046_ = \port$12630$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : syndrome0;
   assign _0052_ = _0046_ ^ (* src = "tools/isdbs-lab/rs.py:117" *) wr__data;
   assign _0083_ = syndrome1[1] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome1[7];
   assign _0097_ = syndrome1[2] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome1[7];
   assign _0113_ = syndrome1[3] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome1[7];
-  assign _0139_ = \port$12574$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { syndrome1[6:4], _0113_, _0097_, _0083_, syndrome1[0], syndrome1[7] };
+  assign _0139_ = \port$12630$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { syndrome1[6:4], _0113_, _0097_, _0083_, syndrome1[0], syndrome1[7] };
   assign _0147_ = _0139_ ^ (* src = "tools/isdbs-lab/rs.py:117" *) wr__data;
   assign _0183_ = syndrome2[0] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome2[6];
   assign _0198_ = syndrome2[1] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome2[6];
@@ -25537,7 +25617,7 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _0219_ = syndrome2[2] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome2[6];
   assign _0227_ = _0219_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome2[7];
   assign _0240_ = syndrome2[3] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome2[7];
-  assign _0257_ = \port$12574$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { syndrome2[5:4], _0240_, _0227_, _0205_, _0183_, syndrome2[7:6] };
+  assign _0257_ = \port$12630$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { syndrome2[5:4], _0240_, _0227_, _0205_, _0183_, syndrome2[7:6] };
   assign _0265_ = _0257_ ^ (* src = "tools/isdbs-lab/rs.py:117" *) wr__data;
   assign _0297_ = syndrome3[5] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome3[7];
   assign _0312_ = syndrome3[0] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome3[5];
@@ -25548,7 +25628,7 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _0360_ = syndrome3[2] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome3[6];
   assign _0369_ = _0360_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome3[7];
   assign _0385_ = syndrome3[3] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome3[7];
-  assign _0400_ = \port$12574$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { syndrome3[4], _0385_, _0369_, _0351_, _0320_, _0297_, syndrome3[6:5] };
+  assign _0400_ = \port$12630$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { syndrome3[4], _0385_, _0369_, _0351_, _0320_, _0297_, syndrome3[6:5] };
   assign _0405_ = _0400_ ^ (* src = "tools/isdbs-lab/rs.py:117" *) wr__data;
   assign _0441_ = syndrome4[4] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome4[6];
   assign _0452_ = syndrome4[4] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome4[5];
@@ -25562,7 +25642,7 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _0511_ = syndrome4[2] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome4[6];
   assign _0519_ = _0511_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome4[7];
   assign _0531_ = syndrome4[3] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome4[7];
-  assign _0538_ = \port$12574$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _0531_, _0519_, _0503_, _0482_, _0457_, _0441_, syndrome4[5:4] };
+  assign _0538_ = \port$12630$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _0531_, _0519_, _0503_, _0482_, _0457_, _0441_, syndrome4[5:4] };
   assign _0546_ = _0538_ ^ (* src = "tools/isdbs-lab/rs.py:117" *) wr__data;
   assign _0567_ = syndrome5[3] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome5[7];
   assign _0588_ = syndrome5[3] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome5[5];
@@ -25579,7 +25659,7 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _0693_ = _0685_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome5[7];
   assign _0708_ = syndrome5[2] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome5[6];
   assign _0716_ = _0708_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome5[7];
-  assign _0725_ = \port$12574$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _0716_, _0693_, _0661_, _0635_, _0621_, _0597_, syndrome5[4], _0567_ };
+  assign _0725_ = \port$12630$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _0716_, _0693_, _0661_, _0635_, _0621_, _0597_, syndrome5[4], _0567_ };
   assign _0732_ = _0725_ ^ (* src = "tools/isdbs-lab/rs.py:117" *) wr__data;
   assign _0755_ = syndrome6[2] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome6[6];
   assign _0763_ = _0755_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome6[7];
@@ -25599,7 +25679,7 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _0916_ = syndrome6[1] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome6[5];
   assign _0923_ = _0916_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome6[6];
   assign _0932_ = _0923_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome6[7];
-  assign _0935_ = \port$12574$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _0932_, _0901_, _0880_, _0857_, _0834_, _0805_, _0778_, _0763_ };
+  assign _0935_ = \port$12630$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _0932_, _0901_, _0880_, _0857_, _0834_, _0805_, _0778_, _0763_ };
   assign _0945_ = _0935_ ^ (* src = "tools/isdbs-lab/rs.py:117" *) wr__data;
   assign _0977_ = syndrome7[1] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome7[5];
   assign _0981_ = _0977_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome7[6];
@@ -25621,7 +25701,7 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _1042_ = syndrome7[0] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome7[4];
   assign _1046_ = _1042_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome7[5];
   assign _1047_ = _1046_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome7[6];
-  assign _1048_ = \port$12574$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _1047_, _1029_, _1026_, _1011_, _1008_, _0995_, _0984_, _0982_ };
+  assign _1048_ = \port$12630$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _1047_, _1029_, _1026_, _1011_, _1008_, _0995_, _0984_, _0982_ };
   assign _1050_ = _1048_ ^ (* src = "tools/isdbs-lab/rs.py:117" *) wr__data;
   assign _1067_ = syndrome8[0] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome8[4];
   assign _1071_ = _1067_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome8[5];
@@ -25645,7 +25725,7 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _1157_ = _1156_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome8[4];
   assign _1174_ = syndrome8[3] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome8[4];
   assign _1181_ = _1174_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome8[5];
-  assign _1182_ = \port$12574$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _1181_, _1157_, _1155_, _1131_, _1127_, _1101_, _1087_, _1072_ };
+  assign _1182_ = \port$12630$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _1181_, _1157_, _1155_, _1131_, _1127_, _1101_, _1087_, _1072_ };
   assign _1183_ = _1182_ ^ (* src = "tools/isdbs-lab/rs.py:117" *) wr__data;
   assign _1190_ = syndrome9[3] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome9[4];
   assign _1198_ = _1190_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome9[5];
@@ -25668,7 +25748,7 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _1284_ = _1283_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome9[7];
   assign _1285_ = syndrome9[2] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome9[3];
   assign _1290_ = _1285_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome9[4];
-  assign _1299_ = \port$12574$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _1290_, _1284_, _1263_, _1256_, _1238_, _1230_, _1207_, _1198_ };
+  assign _1299_ = \port$12630$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _1290_, _1284_, _1263_, _1256_, _1238_, _1230_, _1207_, _1198_ };
   assign _1307_ = _1299_ ^ (* src = "tools/isdbs-lab/rs.py:117" *) wr__data;
   assign _1314_ = syndrome10[2] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome10[3];
   assign _1315_ = _1314_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome10[4];
@@ -25689,7 +25769,7 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _1325_ = syndrome10[1] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome10[2];
   assign _1335_ = _1325_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome10[3];
   assign _1336_ = _1335_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome10[7];
-  assign _1337_ = \port$12574$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _1336_, _1334_, _1331_, _1329_, _1327_, _1323_, _1319_, _1315_ };
+  assign _1337_ = \port$12630$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _1336_, _1334_, _1331_, _1329_, _1327_, _1323_, _1319_, _1315_ };
   assign _1338_ = _1337_ ^ (* src = "tools/isdbs-lab/rs.py:117" *) wr__data;
   assign _1341_ = _1340_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome11[3];
   assign _1342_ = _1341_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome11[7];
@@ -25708,7 +25788,7 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _1349_ = syndrome11[0] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome11[1];
   assign _1357_ = _1349_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome11[2];
   assign _1358_ = _1357_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome11[6];
-  assign _1360_ = \port$12574$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _1358_, _1350_, _1356_, _1353_, _1352_, _1348_, _1344_, _1342_ };
+  assign _1360_ = \port$12630$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _1358_, _1350_, _1356_, _1353_, _1352_, _1348_, _1344_, _1342_ };
   assign _1361_ = _1360_ ^ (* src = "tools/isdbs-lab/rs.py:117" *) wr__data;
   assign _1363_ = _1362_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome12[2];
   assign _1364_ = _1363_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome12[6];
@@ -25728,7 +25808,7 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _1380_ = _1372_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome12[7];
   assign _1362_ = syndrome12[0] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome12[1];
   assign _1382_ = _1362_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome12[5];
-  assign _1383_ = \port$12574$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _1382_, _1380_, _1379_, _1378_, _1376_, _1371_, _1368_, _1364_ };
+  assign _1383_ = \port$12630$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _1382_, _1380_, _1379_, _1378_, _1376_, _1371_, _1368_, _1364_ };
   assign _1384_ = _1383_ ^ (* src = "tools/isdbs-lab/rs.py:117" *) wr__data;
   assign _1386_ = _1385_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome13[5];
   assign _1385_ = syndrome13[0] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome13[1];
@@ -25749,7 +25829,7 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _1401_ = syndrome13[3] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome13[6];
   assign _1402_ = syndrome13[0] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome13[4];
   assign _1403_ = _1402_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome13[7];
-  assign _1404_ = \port$12574$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _1403_, _1401_, _1400_, _1398_, _1395_, _1392_, _1388_, _1386_ };
+  assign _1404_ = \port$12630$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _1403_, _1401_, _1400_, _1398_, _1395_, _1392_, _1388_, _1386_ };
   assign _1405_ = _1404_ ^ (* src = "tools/isdbs-lab/rs.py:117" *) wr__data;
   assign _1406_ = syndrome14[0] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome14[4];
   assign _1407_ = _1406_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome14[7];
@@ -25772,9 +25852,9 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _1424_ = syndrome14[2] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome14[5];
   assign _1425_ = _1424_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome14[7];
   assign _1426_ = syndrome14[3] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome14[6];
-  assign _1427_ = \port$12574$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _1426_, _1425_, _1423_, _1420_, _1416_, _1413_, _1409_, _1407_ };
+  assign _1427_ = \port$12630$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _1426_, _1425_, _1423_, _1420_, _1416_, _1413_, _1409_, _1407_ };
   assign _1428_ = _1427_ ^ (* src = "tools/isdbs-lab/rs.py:117" *) wr__data;
-  assign \port$12574$0  = ! (* src = "tools/isdbs-lab/rs.py:117" *) pos;
+  assign \port$12630$0  = ! (* src = "tools/isdbs-lab/rs.py:117" *) pos;
   assign _1429_ = syndrome15[3] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome15[6];
   assign _1431_ = syndrome15[0] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome15[4];
   assign _1432_ = _1431_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome15[7];
@@ -25798,7 +25878,7 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _1450_ = _1449_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome15[7];
   assign _1451_ = syndrome15[2] ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome15[5];
   assign _1452_ = _1451_ ^ (* src = "tools/isdbs-lab/rs.py:31" *) syndrome15[7];
-  assign _1453_ = \port$12574$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _1452_, _1450_, _1447_, _1443_, _1440_, _1436_, _1432_, _1429_ };
+  assign _1453_ = \port$12630$0  ? (* src = "tools/isdbs-lab/rs.py:117" *) 8'h00 : { _1452_, _1450_, _1447_, _1443_, _1440_, _1436_, _1432_, _1429_ };
   assign _1454_ = _1453_ ^ (* src = "tools/isdbs-lab/rs.py:117" *) wr__data;
   assign _1455_ = ! (* src = "tools/isdbs-lab/rs.py:123" *) { syndrome15, syndrome14, syndrome13, syndrome12, syndrome11, syndrome10, syndrome9, syndrome8, syndrome7, syndrome6, syndrome5, syndrome4, syndrome3, syndrome2, syndrome1, syndrome0 };
   assign _1475_ = ! (* src = "tools/isdbs-lab/rs.py:135" *) \$signal$111 ;
@@ -27208,7 +27288,7 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _1316_ = { _1312_, _1310_, _1306_, _1302_, _1298_, _1294_, _1289_, _1287_ } ^ (* src = "tools/isdbs-lab/rs.py:196" *) _0975_;
   assign _0493_ = pos == (* src = "tools/isdbs-lab/rs.py:197" *) 8'hcb;
   assign _1317_ = ! (* src = "tools/isdbs-lab/rs.py:200" *) { verify15, verify14, verify13, verify12, verify11, verify10, verify9, verify8, verify7, verify6, verify5, verify4, verify3, verify2, verify1, verify0 };
-  assign \port$12575$0  = pos == (* src = "tools/isdbs-lab/rs.py:206" *) 8'hbb;
+  assign \port$12631$0  = pos == (* src = "tools/isdbs-lab/rs.py:206" *) 8'hbb;
   assign _0494_ = pos + (* src = "tools/isdbs-lab/rs.py:207" *) 1'h1;
   (* src = "tools/isdbs-lab/rs.py:58" *)
   always @(posedge clk)
@@ -27297,7 +27377,7 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   (* src = "tools/isdbs-lab/rs.py:49" *)
   always @(posedge clk)
     if (rst) \$signal$135  <= 9'h000;
-    else if (_1807_) \$signal$135  <= { \port$21153$0 , \port$21155$0  };
+    else if (_1807_) \$signal$135  <= { \port$21217$0 , \port$21219$0  };
   (* src = "tools/isdbs-lab/rs.py:63" *)
   always @(posedge clk)
     if (rst) lambda0 <= 8'h00;
@@ -27852,14 +27932,14 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
     else if (_1858_) verify15 <= _2086_;
   assign _1745_ = | { _2018_, _2008_ };
   assign _1746_ = | { _1883_, _1860_ };
-  assign _1751_ = | { _2037_, _2029_, _2027_, _2021_, _2018_, _2014_, _2013_, _2008_, _2007_, _1894_, _1893_, _1892_, _1884_, _1883_, _1880_, _1878_, _1875_, _1860_, _1354_, _1339_ };
-  assign _1752_ = { _0493_, _1339_ } != 2'h1;
-  assign _1754_ = { \port$12575$0 , _1354_ } != 2'h1;
+  assign _1750_ = | { _2037_, _2029_, _2027_, _2021_, _2018_, _2014_, _2013_, _2008_, _2007_, _1894_, _1893_, _1892_, _1884_, _1883_, _1880_, _1878_, _1875_, _1860_, _1354_, _1339_ };
+  assign _1751_ = { _0493_, _1339_ } != 2'h1;
+  assign _1754_ = { \port$12631$0 , _1354_ } != 2'h1;
   assign _1755_ = { _1883_, _1457_ } != 2'h3;
   assign _1757_ = { _1860_, _1557_ } != 2'h3;
   assign _1758_ = { _2027_, _0493_ } != 2'h2;
   assign _1759_ = | { _2029_, _2027_, _2021_, _1354_, _1339_, _1745_ };
-  assign _1750_ = { _1354_, \port$4$0  } != 2'h2;
+  assign _1753_ = { \port$11462$0 , _1354_ } != 2'h1;
   assign _1762_ = { _2029_, _0493_ } != 2'h3;
   assign _1763_ = { _1892_, _1555_ } != 2'h2;
   assign _1760_ = { _2021_, _0440_ } != 2'h2;
@@ -27869,9 +27949,9 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _1766_ = | { _2021_, _2018_, _2014_, _2013_, _1892_ };
   assign _1767_ = { _2013_, _1317_ } != 2'h2;
   assign _1768_ = | { _2014_, _2013_ };
-  assign _1769_ = { _1339_, \port$12574$0  } != 2'h2;
+  assign _1769_ = { _1339_, \port$12630$0  } != 2'h2;
   assign _1770_ = | { _2008_, _2007_, _1339_ };
-  assign _1753_ = { wr__en, _1339_ } != 2'h1;
+  assign _1752_ = { wr__en, _1339_ } != 2'h1;
   assign _1772_ = { _2004_, _1880_ } != 2'h1;
   assign _1756_ = { _1880_, _1480_ } != 2'h2;
   assign _1773_ = { _1880_, grows } != 2'h2;
@@ -27904,12 +27984,12 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _1799_ = | { _2029_, _2008_ };
   assign _1800_ = | { _2037_, _2027_ };
   assign _1801_ = & { _1750_, _1751_, _1752_, _1753_, _1754_, _1755_, _1756_, _1757_, _1758_ };
-  assign _1802_ = & { _1750_, _1753_, _1759_, _1760_, _1761_, _1762_ };
+  assign _1802_ = & { _1752_, _1753_, _1759_, _1760_, _1761_, _1762_ };
   assign _1803_ = & { _1760_, _1761_, _1763_, _1764_, _1765_, _1766_ };
   assign _1804_ = & { _1767_, _1768_ };
-  assign _1805_ = & { _1753_, _1769_, _1770_ };
+  assign _1805_ = & { _1752_, _1769_, _1770_ };
   assign _1806_ = & { wr__en, _1339_ };
-  assign _1807_ = & { wr__en, _1345_, _1339_, \port$12574$0  };
+  assign _1807_ = & { wr__en, _1345_, _1339_, \port$12630$0  };
   assign _1808_ = & { _1345_, _1771_, _1772_ };
   assign _1810_ = & { _1345_, _1771_, _1774_ };
   assign _1811_ = & { _1345_, _1771_, _1775_ };
@@ -27961,8 +28041,8 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _1851_ = & { _2007_, _2108_, _1345_ };
   assign _1853_ = & { _2007_, _2106_, _1345_ };
   assign _1858_ = & { _1345_, _1800_ };
-  assign _1859_ = | { \port$11374$0 , rst };
-  assign _1345_ = ~ \port$11374$0 ;
+  assign _1859_ = | { \port$11398$0 , rst };
+  assign _1345_ = ~ \port$11398$0 ;
   assign _1747_ = ~ _1475_;
   assign _1748_ = ~ _1557_;
   assign _1749_ = ~ _0447_;
@@ -28709,7 +28789,7 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
     endcase
   endfunction
   assign _2006_ = _4351_(4'hx, { _2010_, 4'h0, _0492_[3:0] }, { _1339_, _2008_, _2007_ });
-  assign _2009_ = \port$12574$0  ? 4'h0 : 4'hx;
+  assign _2009_ = \port$12630$0  ? 4'h0 : 4'hx;
   assign _2010_ = wr__en ? _2009_ : 4'hx;
   assign _2011_ = _1317_ ? errors : 4'hx;
   function [3:0] _4355_;
@@ -28756,8 +28836,8 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _2019_ = _0447_ ? 1'h1 : 1'hx;
   assign _2020_ = _0440_ ? _2019_ : 1'hx;
   assign _2022_ = _1555_ ? 1'h1 : 1'hx;
-  assign _2023_ = \port$12575$0  ? (* full_case = 32'd1 *) 8'h00 : _0494_[7:0];
-  assign _2024_ = \port$4$0  ? _2023_ : 8'hxx;
+  assign _2023_ = \port$12631$0  ? (* full_case = 32'd1 *) 8'h00 : _0494_[7:0];
+  assign _2024_ = \port$11462$0  ? _2023_ : 8'hxx;
   function [7:0] _4367_;
     input [7:0] a;
     input [47:0] b;
@@ -28787,8 +28867,8 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _2030_ = _0447_ ? 8'h00 : 8'hxx;
   assign _2031_ = _0440_ ? _2030_ : 8'hxx;
   assign _2032_ = wr__en ? _2026_ : 8'hxx;
-  assign _2033_ = \port$12575$0  ? 5'h00 : 5'hxx;
-  assign _2034_ = \port$4$0  ? _2033_ : 5'hxx;
+  assign _2033_ = \port$12631$0  ? 5'h00 : 5'hxx;
+  assign _2034_ = \port$11462$0  ? _2033_ : 5'hxx;
   function [4:0] _4376_;
     input [4:0] a;
     input [99:0] b;
@@ -29832,42 +29912,42 @@ module \radio.receiver.service.core.rs (rst, \port$4$0 , \port$11374$0 , wr__dat
   assign _2008_ = state == 5'h0b;
   assign _1483_ = \$signal$94  == (* full_case = 32'd1 *) 4'hf;
   assign _2052_ = \$signal$94  == 4'he;
-  assign \port$21205$0  = \$signal$135 ;
-  assign \port$21167$0  = \$signal$47 ;
-  assign \port$12573$0  = \$signal$46 ;
-  assign \port$12528$0  = \$signal$45 ;
-  assign \port$12525$0  = \$signal$42 ;
-  assign \$signal$202  = \port$4$0 ;
-  assign \$signal$136  = { \port$21153$0 , \port$21155$0  };
+  assign \port$21269$0  = \$signal$135 ;
+  assign \port$21231$0  = \$signal$47 ;
+  assign \port$12629$0  = \$signal$46 ;
+  assign \port$12584$0  = \$signal$45 ;
+  assign \port$12581$0  = \$signal$42 ;
+  assign \$signal$202  = \port$11462$0 ;
+  assign \$signal$136  = { \port$21217$0 , \port$21219$0  };
   assign rd__addr = pos;
   assign \$signal$73  = wr__data;
   assign wr__addr = pos;
-  assign \$signal$70  = \port$21147$0 ;
-  assign \$signal$68  = \port$12575$0 ;
-  assign \$signal$67  = \port$12574$0 ;
-  assign \$signal$44  = \port$11374$0 ;
+  assign \$signal$70  = \port$21211$0 ;
+  assign \$signal$68  = \port$12631$0 ;
+  assign \$signal$67  = \port$12630$0 ;
+  assign \$signal$44  = \port$11398$0 ;
   assign \$signal$34  = forney_mul_x0;
   assign \$signal  = shared_x0;
 endmodule
 
 (* src = "tools/isdbs-lab/viterbi.py:36" *)
 (* generator = "Amaranth" *)
-module \radio.receiver.service.core.vit (rst, \port$11374$0 , fetch__data, \port$12361$0 , \port$20919$0 , sign, mag0, mag1, mag2, mag3, decision, \port$20958$0 , \port$20960$0 , frame_end, clk);
+module \radio.receiver.service.core.vit (rst, \port$11398$0 , fetch__data, \port$12417$0 , \port$20983$0 , sign, mag0, mag1, mag2, mag3, decision, \port$21022$0 , \port$21024$0 , frame_end, clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
   (* src = "tools/isdbs-lab/viterbi.py:142" *)
-  input \port$11374$0 ;
-  wire \port$11374$0 ;
+  input \port$11398$0 ;
+  wire \port$11398$0 ;
   (* src = "amaranth/lib/memory.py:241" *)
   output [7:0] fetch__data;
   wire [7:0] fetch__data;
   (* src = "tools/isdbs-lab/viterbi.py:30" *)
-  input \port$12361$0 ;
-  wire \port$12361$0 ;
+  input \port$12417$0 ;
+  wire \port$12417$0 ;
   (* src = "tools/isdbs-lab/viterbi.py:29" *)
-  input \port$20919$0 ;
-  wire \port$20919$0 ;
+  input \port$20983$0 ;
+  wire \port$20983$0 ;
   (* src = "tools/isdbs-lab/viterbi.py:28" *)
   input [3:0] sign;
   wire [3:0] sign;
@@ -29887,11 +29967,11 @@ module \radio.receiver.service.core.vit (rst, \port$11374$0 , fetch__data, \port
   output [63:0] decision;
   wire [63:0] decision;
   (* src = "tools/isdbs-lab/viterbi.py:29" *)
-  output \port$20958$0 ;
-  wire \port$20958$0 ;
+  output \port$21022$0 ;
+  wire \port$21022$0 ;
   (* src = "tools/isdbs-lab/viterbi.py:30" *)
-  output \port$20960$0 ;
-  wire \port$20960$0 ;
+  output \port$21024$0 ;
+  wire \port$21024$0 ;
   (* src = "tools/isdbs-lab/viterbi.py:32" *)
   output frame_end;
   wire frame_end;
@@ -31308,7 +31388,7 @@ module \radio.receiver.service.core.vit (rst, \port$11374$0 , fetch__data, \port
   assign _0458_ = frame == (* src = "tools/isdbs-lab/viterbi.py:128" *) 3'h7;
   assign _0460_ = _0458_ ? (* src = "tools/isdbs-lab/viterbi.py:128" *) 64'h0000000000000001 : 64'h8000000000000000;
   assign _0320_ = out_pos + (* src = "tools/isdbs-lab/viterbi.py:132" *) 1'h1;
-  assign \$signature__en  = \port$20919$0  & (* src = "tools/isdbs-lab/viterbi.py:55" *) \$signal$2 ;
+  assign \$signature__en  = \port$20983$0  & (* src = "tools/isdbs-lab/viterbi.py:55" *) \$signal$2 ;
   assign { _0000_[16], \$signal$18  } = pm0 + (* src = "tools/isdbs-lab/viterbi.py:66" *) mag0;
   assign { _0096_[16], b } = pm1 + (* src = "tools/isdbs-lab/viterbi.py:66" *) mag3;
   assign _0269_ = b - (* src = "tools/isdbs-lab/viterbi.py:17" *) \$signal$18 ;
@@ -31878,7 +31958,7 @@ module \radio.receiver.service.core.vit (rst, \port$11374$0 , fetch__data, \port
   assign _0489_ = { _0324_, _0318_ } != 2'h2;
   assign _0490_ = | { _0324_, _0321_ };
   assign _0491_ = { \$signature__en , _0321_ } != 2'h1;
-  assign _0492_ = { \port$12361$0 , _0324_ } != 2'h1;
+  assign _0492_ = { \port$12417$0 , _0324_ } != 2'h1;
   assign _0493_ = { \final , _0324_ } != 2'h1;
   assign _0494_ = | { _0519_, _0321_ };
   assign _0495_ = { _0437_, _0321_ } != 2'h1;
@@ -31899,10 +31979,10 @@ module \radio.receiver.service.core.vit (rst, \port$11374$0 , fetch__data, \port
   assign _0510_ = & { _0522_, _0449_ };
   assign _0511_ = & { _0501_, _0502_ };
   assign _0512_ = & { _0500_, _0503_ };
-  assign _0513_ = & { \final , \port$12361$0 , _0324_, _0318_ };
-  assign _0514_ = | { \port$11374$0 , rst };
+  assign _0513_ = & { \final , \port$12417$0 , _0324_, _0318_ };
+  assign _0514_ = | { \port$11398$0 , rst };
   assign _0515_ = _0318_ ? (* full_case = 32'd1 *) out_pos : _0320_[9:0];
-  assign _0516_ = \port$12361$0  ? _0515_ : out_pos;
+  assign _0516_ = \port$12417$0  ? _0515_ : out_pos;
   function [9:0] _1283_;
     input [9:0] a;
     input [19:0] b;
@@ -31937,7 +32017,7 @@ module \radio.receiver.service.core.vit (rst, \port$11374$0 , fetch__data, \port
   assign _0521_ = _0449_ ? _0450_[5:0] : 6'hxx;
   assign _0523_ = \final  ? 16'h0000 : 16'hxxxx;
   assign _0524_ = _0318_ ? _0523_ : 16'hxxxx;
-  assign _0525_ = \port$12361$0  ? _0524_ : 16'hxxxx;
+  assign _0525_ = \port$12417$0  ? _0524_ : 16'hxxxx;
   function [15:0] _1290_;
     input [15:0] a;
     input [31:0] b;
@@ -31955,7 +32035,7 @@ module \radio.receiver.service.core.vit (rst, \port$11374$0 , fetch__data, \port
   assign _0526_ = _1290_(16'hxxxx, { _0527_, _0525_ }, { _0321_, _0324_ });
   assign _0527_ = \$signature__en  ? _0441_[15:0] : 16'hxxxx;
   assign _0528_ = _0318_ ? 3'h0 : 3'hx;
-  assign _0529_ = \port$12361$0  ? _0528_ : 3'hx;
+  assign _0529_ = \port$12417$0  ? _0528_ : 3'hx;
   function [2:0] _1294_;
     input [2:0] a;
     input [17:0] b;
@@ -32054,7 +32134,7 @@ module \radio.receiver.service.core.vit (rst, \port$11374$0 , fetch__data, \port
   assign _0550_ = \$signature__en  ? _0549_ : 13'hxxxx;
   assign _0551_ = \final  ? _0460_ : 64'hxxxxxxxxxxxxxxxx;
   assign _0552_ = _0318_ ? _0551_ : 64'hxxxxxxxxxxxxxxxx;
-  assign _0553_ = \port$12361$0  ? _0552_ : 64'hxxxxxxxxxxxxxxxx;
+  assign _0553_ = \port$12417$0  ? _0552_ : 64'hxxxxxxxxxxxxxxxx;
   function [63:0] _1315_;
     input [63:0] a;
     input [127:0] b;
@@ -32073,7 +32153,7 @@ module \radio.receiver.service.core.vit (rst, \port$11374$0 , fetch__data, \port
   assign _0555_ = \$signature__en  ? { _0430_, _0429_, _0428_, _0427_, _0426_, _0425_, _0424_, _0423_, _0422_, _0421_, _0420_, _0419_, _0418_, _0417_, _0416_, _0415_, _0414_, _0413_, _0412_, _0411_, _0409_, _0408_, _0407_, _0406_, _0405_, _0404_, _0403_, _0402_, _0401_, _0400_, _0398_, _0397_, _0430_, _0429_, _0428_, _0427_, _0426_, _0425_, _0424_, _0423_, _0422_, _0421_, _0420_, _0419_, _0418_, _0417_, _0416_, _0415_, _0414_, _0413_, _0412_, _0411_, _0409_, _0408_, _0407_, _0406_, _0405_, _0404_, _0403_, _0402_, _0401_, _0400_, _0398_, _0397_ } : 64'hxxxxxxxxxxxxxxxx;
   assign _0536_ = \final  ? 13'h0000 : 13'hxxxx;
   assign _0537_ = _0318_ ? _0536_ : 13'hxxxx;
-  assign _0538_ = \port$12361$0  ? _0537_ : 13'hxxxx;
+  assign _0538_ = \port$12417$0  ? _0537_ : 13'hxxxx;
   function [12:0] _1320_;
     input [12:0] a;
     input [25:0] b;
@@ -32091,7 +32171,7 @@ module \radio.receiver.service.core.vit (rst, \port$11374$0 , fetch__data, \port
   assign _0556_ = _1320_(13'hxxxx, { _0557_, _0538_ }, { _0321_, _0324_ });
   assign _0557_ = \$signature__en  ? _0396_[12:0] : 13'hxxxx;
   assign frame_end = _0324_ ? _0319_ : 1'h0;
-  assign \port$20960$0  = _0324_ ? 1'h1 : 1'h0;
+  assign \port$21024$0  = _0324_ ? 1'h1 : 1'h0;
   function [0:0] _1324_;
     input [0:0] a;
     input [1:0] b;
@@ -32113,7 +32193,7 @@ module \radio.receiver.service.core.vit (rst, \port$11374$0 , fetch__data, \port
   assign \$signature__en$15  = _0519_ ? _0317_ : 1'h0;
   assign _0519_ = fsm_state == 3'h3;
   assign _0558_ = _0318_ ? (* full_case = 32'd1 *) 1'h0 : 1'h1;
-  assign _0559_ = \port$12361$0  ? _0558_ : 1'h0;
+  assign _0559_ = \port$12417$0  ? _0558_ : 1'h0;
   function [0:0] _1332_;
     input [0:0] a;
     input [1:0] b;
@@ -32465,23 +32545,23 @@ module \radio.receiver.service.core.vit (rst, \port$11374$0 , fetch__data, \port
   assign _0472_[15:0] = \$signal$25 ;
   assign _0096_[15:0] = b;
   assign _0000_[15:0] = \$signal$18 ;
-  assign \port$20958$0  = \$signal$2 ;
+  assign \port$21022$0  = \$signal$2 ;
   assign fetch__data = \$signal$16 ;
-  assign \$signal$236  = \port$11374$0 ;
-  assign \$signal$227  = \port$12361$0 ;
-  assign \$signal$223  = \port$20960$0 ;
+  assign \$signal$236  = \port$11398$0 ;
+  assign \$signal$227  = \port$12417$0 ;
+  assign \$signal$223  = \port$21024$0 ;
   assign \$signature__data$218 [6:0] = { state[5], pack };
   assign index[11:2] = \$signature__addr$217 ;
   assign trace_addr = get__addr;
   assign issue = get__en;
   assign \$signature__data  = { sign, decision };
   assign head = \$signature__addr ;
-  assign \$signal  = \port$20919$0 ;
+  assign \$signal  = \port$20983$0 ;
 endmodule
 
 (* src = "tools/isdbs-lab/compact/align.py:122" *)
 (* generator = "Amaranth" *)
-module \radio.receiver.syncer (rst, \port$288$0 , \port$613$0 , \port$3769$0 , \port$19707$0 , \port$19743$0 , ov, \port$19779$0 , \port$19871$0 , \port$19873$0 , \port$19977$0 , clk);
+module \radio.receiver.syncer (rst, \port$288$0 , \port$613$0 , \port$3769$0 , \port$19763$0 , \port$19799$0 , ov, \port$19835$0 , \port$19927$0 , \port$19929$0 , \port$20033$0 , clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
@@ -32495,26 +32575,26 @@ module \radio.receiver.syncer (rst, \port$288$0 , \port$613$0 , \port$3769$0 , \
   output [31:0] \port$3769$0 ;
   wire [31:0] \port$3769$0 ;
   (* src = "tools/isdbs-lab/compact/align.py:110" *)
-  input [15:0] \port$19707$0 ;
-  wire [15:0] \port$19707$0 ;
+  input [15:0] \port$19763$0 ;
+  wire [15:0] \port$19763$0 ;
   (* src = "tools/isdbs-lab/compact/align.py:110" *)
-  input [15:0] \port$19743$0 ;
-  wire [15:0] \port$19743$0 ;
+  input [15:0] \port$19799$0 ;
+  wire [15:0] \port$19799$0 ;
   (* src = "tools/isdbs-lab/compact/align.py:111" *)
   output ov;
   reg ov = 1'h0;
   (* src = "tools/isdbs-lab/compact/align.py:114" *)
-  output \port$19779$0 ;
-  wire \port$19779$0 ;
+  output \port$19835$0 ;
+  wire \port$19835$0 ;
   (* src = "tools/isdbs-lab/compact/align.py:113" *)
-  output [15:0] \port$19871$0 ;
-  wire [15:0] \port$19871$0 ;
+  output [15:0] \port$19927$0 ;
+  wire [15:0] \port$19927$0 ;
   (* src = "tools/isdbs-lab/compact/align.py:113" *)
-  output [2:0] \port$19873$0 ;
-  wire [2:0] \port$19873$0 ;
+  output [2:0] \port$19929$0 ;
+  wire [2:0] \port$19929$0 ;
   (* src = "tools/isdbs-lab/compact/align.py:114" *)
-  output \port$19977$0 ;
-  wire \port$19977$0 ;
+  output \port$20033$0 ;
+  wire \port$20033$0 ;
   (* src = "amaranth/hdl/_ir.py:283" *)
   input clk;
   wire clk;
@@ -33231,7 +33311,7 @@ module \radio.receiver.syncer (rst, \port$288$0 , \port$613$0 , \port$3769$0 , \
   initial $readmemb("radio-85.mem", samples);
   always @(posedge clk) begin
     if (\$signature__en )
-      samples[count[11:0]] <= { \port$19743$0 , \port$19707$0  };
+      samples[count[11:0]] <= { \port$19799$0 , \port$19763$0  };
   end
   reg [31:0] _960_;
   reg [31:0] _961_;
@@ -34478,15 +34558,15 @@ module \radio.receiver.syncer (rst, \port$288$0 , \port$613$0 , \port$3769$0 , \
   (* src = "tools/isdbs-lab/compact/align.py:123" *)
   \radio.receiver.syncer.tail  tail (
     .clk(clk),
-    .\port$19707$0 (\port$19707$0 ),
-    .\port$19743$0 (\port$19743$0 ),
-    .\port$19977$0 (\$signal$8 ),
-    .\port$19987$0 (\$signal$10 ),
-    .\port$19989$0 (\$signal$12 ),
-    .\port$20199$0 (\$signal$14 ),
-    .\port$20201$0 (\$signal$16 ),
-    .\port$20203$0 (\$signal$57 ),
-    .\port$20205$0 (\$signal$59 ),
+    .\port$19763$0 (\port$19763$0 ),
+    .\port$19799$0 (\port$19799$0 ),
+    .\port$20033$0 (\$signal$8 ),
+    .\port$20043$0 (\$signal$10 ),
+    .\port$20045$0 (\$signal$12 ),
+    .\port$20255$0 (\$signal$14 ),
+    .\port$20257$0 (\$signal$16 ),
+    .\port$20259$0 (\$signal$57 ),
+    .\port$20261$0 (\$signal$59 ),
     .\port$288$0 (\port$288$0 ),
     .\port$613$0 (\port$613$0 ),
     .rst(rst)
@@ -34496,26 +34576,26 @@ module \radio.receiver.syncer (rst, \port$288$0 , \port$613$0 , \port$3769$0 , \
   assign _131_[31:0] = addr;
   assign _112_[31:0] = age;
   assign _104_[11:0] = \$signature__addr$23 ;
-  assign \port$19977$0  = \$signal$8 ;
-  assign \port$19873$0  = \$signal$102 ;
-  assign \port$19871$0  = \$signal$101 ;
-  assign \port$19779$0  = \$signal$54 ;
+  assign \port$20033$0  = \$signal$8 ;
+  assign \port$19929$0  = \$signal$102 ;
+  assign \port$19927$0  = \$signal$101 ;
+  assign \port$19835$0  = \$signal$54 ;
   assign \port$3769$0  = \$signature__data$25 ;
   assign rp__addr = addr[11:0];
   assign \$signal$26  = \$signature__data$25 [31:16];
   assign \$signal$24  = \$signature__data$25 [15:0];
   assign \$signature__en$22  = \$signature__en ;
-  assign \$signature__data  = { \port$19743$0 , \port$19707$0  };
+  assign \$signature__data  = { \port$19799$0 , \port$19763$0  };
   assign \$signature__addr  = count[11:0];
   assign \$signal$17  = \$signal$16 ;
   assign \$signal$15  = \$signal$14 ;
   assign ref_im = \$signal$12 ;
   assign \$signal$11  = \$signal$10 ;
   assign \$signal$9  = \$signal$8 ;
-  assign \$signal$7  = \port$19743$0 ;
-  assign \$signal$6  = \port$19743$0 ;
-  assign \$signal$5  = \port$19707$0 ;
-  assign \$signal$4  = \port$19707$0 ;
+  assign \$signal$7  = \port$19799$0 ;
+  assign \$signal$6  = \port$19799$0 ;
+  assign \$signal$5  = \port$19763$0 ;
+  assign \$signal$4  = \port$19763$0 ;
   assign \$signal$3  = \port$288$0 ;
   assign \$signal$2  = \port$288$0 ;
   assign \$signal$1  = \port$613$0 ;
@@ -34524,7 +34604,7 @@ endmodule
 
 (* src = "tools/isdbs-lab/compact/align.py:23" *)
 (* generator = "Amaranth" *)
-module \radio.receiver.syncer.tail (rst, \port$288$0 , \port$613$0 , \port$19707$0 , \port$19743$0 , \port$19977$0 , \port$19987$0 , \port$19989$0 , \port$20199$0 , \port$20201$0 , \port$20203$0 , \port$20205$0 , clk);
+module \radio.receiver.syncer.tail (rst, \port$288$0 , \port$613$0 , \port$19763$0 , \port$19799$0 , \port$20033$0 , \port$20043$0 , \port$20045$0 , \port$20255$0 , \port$20257$0 , \port$20259$0 , \port$20261$0 , clk);
   (* src = "amaranth/hdl/_ir.py:283" *)
   input rst;
   wire rst;
@@ -34535,32 +34615,32 @@ module \radio.receiver.syncer.tail (rst, \port$288$0 , \port$613$0 , \port$19707
   input \port$613$0 ;
   wire \port$613$0 ;
   (* src = "tools/isdbs-lab/compact/align.py:18" *)
-  input [15:0] \port$19707$0 ;
-  wire [15:0] \port$19707$0 ;
+  input [15:0] \port$19763$0 ;
+  wire [15:0] \port$19763$0 ;
   (* src = "tools/isdbs-lab/compact/align.py:18" *)
-  input [15:0] \port$19743$0 ;
-  wire [15:0] \port$19743$0 ;
+  input [15:0] \port$19799$0 ;
+  wire [15:0] \port$19799$0 ;
   (* src = "tools/isdbs-lab/compact/align.py:17" *)
-  input \port$19977$0 ;
-  wire \port$19977$0 ;
+  input \port$20033$0 ;
+  wire \port$20033$0 ;
   (* src = "tools/isdbs-lab/compact/align.py:19" *)
-  input [15:0] \port$19987$0 ;
-  wire [15:0] \port$19987$0 ;
+  input [15:0] \port$20043$0 ;
+  wire [15:0] \port$20043$0 ;
   (* src = "tools/isdbs-lab/compact/align.py:19" *)
-  input [15:0] \port$19989$0 ;
-  wire [15:0] \port$19989$0 ;
+  input [15:0] \port$20045$0 ;
+  wire [15:0] \port$20045$0 ;
   (* src = "tools/isdbs-lab/compact/align.py:20" *)
-  output \port$20199$0 ;
-  wire \port$20199$0 ;
+  output \port$20255$0 ;
+  wire \port$20255$0 ;
   (* src = "tools/isdbs-lab/compact/align.py:20" *)
-  output \port$20201$0 ;
-  wire \port$20201$0 ;
+  output \port$20257$0 ;
+  wire \port$20257$0 ;
   (* src = "tools/isdbs-lab/compact/align.py:21" *)
-  output [15:0] \port$20203$0 ;
-  wire [15:0] \port$20203$0 ;
+  output [15:0] \port$20259$0 ;
+  wire [15:0] \port$20259$0 ;
   (* src = "tools/isdbs-lab/compact/align.py:21" *)
-  output [15:0] \port$20205$0 ;
-  wire [15:0] \port$20205$0 ;
+  output [15:0] \port$20261$0 ;
+  wire [15:0] \port$20261$0 ;
   (* src = "amaranth/hdl/_ir.py:283" *)
   input clk;
   wire clk;
@@ -34967,8 +35047,8 @@ module \radio.receiver.syncer.tail (rst, \port$288$0 , \port$613$0 , \port$19707
     end
   end
   assign pr__data = _424_;
-  assign _000_ = $signed(\port$19707$0 [15:4]) * (* src = "tools/isdbs-lab/compact/align.py:35" *) $signed(\port$19707$0 [15:4]);
-  assign _083_ = $signed(\port$19743$0 [15:4]) * (* src = "tools/isdbs-lab/compact/align.py:35" *) $signed(\port$19743$0 [15:4]);
+  assign _000_ = $signed(\port$19763$0 [15:4]) * (* src = "tools/isdbs-lab/compact/align.py:35" *) $signed(\port$19763$0 [15:4]);
+  assign _083_ = $signed(\port$19799$0 [15:4]) * (* src = "tools/isdbs-lab/compact/align.py:35" *) $signed(\port$19799$0 [15:4]);
   assign { _091_[24], instantaneous } = $signed(_000_) + (* src = "tools/isdbs-lab/compact/align.py:35" *) $signed(_083_);
   assign _102_ = \$signal$4  + (* src = "tools/isdbs-lab/compact/align.py:36" *) instantaneous;
   assign _112_ = \$signal$5  >= (* src = "tools/isdbs-lab/compact/align.py:36" *) 5'h14;
@@ -35031,12 +35111,12 @@ module \radio.receiver.syncer.tail (rst, \port$288$0 , \port$613$0 , \port$19707
   assign _133_ = $signed(hi3) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(_132_);
   assign _134_ = $signed(hi1) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(hi0);
   assign _135_ = $signed(_133_) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(_134_);
-  assign _136_ = $signed(_135_) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(\port$19707$0 [15:4]);
+  assign _136_ = $signed(_135_) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(\port$19763$0 [15:4]);
   assign _137_ = - (* src = "tools/isdbs-lab/compact/align.py:57" *) $signed(hq2);
   assign _138_ = $signed(hq3) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(_137_);
   assign _139_ = $signed(hq1) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(hq0);
   assign _140_ = $signed(_138_) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(_139_);
-  assign _141_ = $signed(_140_) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(\port$19743$0 [15:4]);
+  assign _141_ = $signed(_140_) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(\port$19799$0 [15:4]);
   assign _142_ = $signed(\$signal$90 ) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(\$signal$92 );
   assign _143_ = $signed(\$signal$94 ) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(\$signal$96 );
   assign _144_ = $signed(_142_) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(_143_);
@@ -35087,7 +35167,7 @@ module \radio.receiver.syncer.tail (rst, \port$288$0 , \port$613$0 , \port$19707
   assign _031_ = - (* src = "tools/isdbs-lab/compact/align.py:56" *) $signed(hi0);
   assign _032_ = $signed(_030_) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(_031_);
   assign _033_ = $signed(_029_) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(_032_);
-  assign _034_ = - (* src = "tools/isdbs-lab/compact/align.py:56" *) $signed(\port$19707$0 [15:4]);
+  assign _034_ = - (* src = "tools/isdbs-lab/compact/align.py:56" *) $signed(\port$19763$0 [15:4]);
   assign _035_ = $signed(_033_) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(_034_);
   assign _036_ = - (* src = "tools/isdbs-lab/compact/align.py:57" *) $signed(hq3);
   assign _037_ = $signed(_036_) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(hq2);
@@ -35095,7 +35175,7 @@ module \radio.receiver.syncer.tail (rst, \port$288$0 , \port$613$0 , \port$19707
   assign _039_ = - (* src = "tools/isdbs-lab/compact/align.py:57" *) $signed(hq0);
   assign _040_ = $signed(_038_) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(_039_);
   assign _041_ = $signed(_037_) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(_040_);
-  assign _042_ = - (* src = "tools/isdbs-lab/compact/align.py:57" *) $signed(\port$19743$0 [15:4]);
+  assign _042_ = - (* src = "tools/isdbs-lab/compact/align.py:57" *) $signed(\port$19799$0 [15:4]);
   assign _043_ = $signed(_041_) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(_042_);
   assign _045_ = $signed(\$signal$98 ) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(\$signal$100 );
   assign _046_ = $signed(\$signal$102 ) + (* src = "tools/isdbs-lab/acquire.py:16" *) $signed(\$signal$104 );
@@ -35119,8 +35199,8 @@ module \radio.receiver.syncer.tail (rst, \port$288$0 , \port$613$0 , \port$19707
   assign _066_ = pr__data[34] & (* src = "tools/isdbs-lab/compact/align.py:89" *) cq;
   assign _067_ = history == (* src = "tools/isdbs-lab/compact/align.py:89" *) 8'hb5;
   assign _068_ = _066_ & (* src = "tools/isdbs-lab/compact/align.py:89" *) _067_;
-  assign _069_ = $signed(\$signal$111 [33:18]) * (* src = "tools/isdbs-lab/compact/align.py:97" *) $signed(\port$19987$0 );
-  assign _070_ = $signed(im[33:18]) * (* src = "tools/isdbs-lab/compact/align.py:97" *) $signed(\port$19989$0 );
+  assign _069_ = $signed(\$signal$111 [33:18]) * (* src = "tools/isdbs-lab/compact/align.py:97" *) $signed(\port$20043$0 );
+  assign _070_ = $signed(im[33:18]) * (* src = "tools/isdbs-lab/compact/align.py:97" *) $signed(\port$20045$0 );
   assign _071_ = $signed(_069_) + (* src = "tools/isdbs-lab/compact/align.py:97" *) $signed(_070_);
   assign _072_ = $signed(_071_) >= (* src = "tools/isdbs-lab/compact/align.py:97" *) $signed(1'h0);
   assign _074_ = $signed(\$signal$111 ) > (* src = "tools/isdbs-lab/compact/align.py:97" *) $signed(1'h0);
@@ -35129,7 +35209,7 @@ module \radio.receiver.syncer.tail (rst, \port$288$0 , \port$613$0 , \port$19707
   assign _077_ = _075_ ? (* src = "tools/isdbs-lab/acquire.py:20" *) _076_ : { im[34], im };
   assign _078_ = $signed({ \$signal$111 [34], \$signal$111 , 3'h0 }) > (* src = "tools/isdbs-lab/compact/align.py:97" *) $signed(_077_);
   assign _079_ = _074_ & (* src = "tools/isdbs-lab/compact/align.py:97" *) _078_;
-  assign _080_ = \port$19977$0  ? (* src = "tools/isdbs-lab/compact/align.py:96" *) _072_ : _079_;
+  assign _080_ = \port$20033$0  ? (* src = "tools/isdbs-lab/compact/align.py:96" *) _072_ : _079_;
   (* src = "tools/isdbs-lab/compact/align.py:34" *)
   always @(posedge clk)
     if (\port$613$0 ) power0 <= instantaneous;
@@ -35209,11 +35289,11 @@ module \radio.receiver.syncer.tail (rst, \port$288$0 , \port$613$0 , \port$19707
   (* src = "tools/isdbs-lab/compact/align.py:25" *)
   always @(posedge clk)
     if (_162_) hi0 <= 12'h000;
-    else if (\port$613$0 ) hi0 <= \port$19707$0 [15:4];
+    else if (\port$613$0 ) hi0 <= \port$19763$0 [15:4];
   (* src = "tools/isdbs-lab/compact/align.py:26" *)
   always @(posedge clk)
     if (_162_) hq0 <= 12'h000;
-    else if (\port$613$0 ) hq0 <= \port$19743$0 [15:4];
+    else if (\port$613$0 ) hq0 <= \port$19799$0 [15:4];
   (* src = "tools/isdbs-lab/compact/align.py:25" *)
   always @(posedge clk)
     if (_162_) hi1 <= 12'h000;
@@ -35497,19 +35577,19 @@ module \radio.receiver.syncer.tail (rst, \port$288$0 , \port$613$0 , \port$19707
   assign _044_[1:0] = 2'h0;
   assign _131_[27:0] = power;
   assign _091_[23:0] = instantaneous;
-  assign \port$20205$0  = \$signal$121 ;
-  assign \port$20203$0  = \$signal$120 ;
-  assign \port$20201$0  = \$signal$116 ;
-  assign \port$20199$0  = \$signal$115 ;
-  assign \$signal$119  = \port$19989$0 ;
-  assign \$signal$118  = \port$19987$0 ;
-  assign \$signal$117  = \port$19977$0 ;
+  assign \port$20261$0  = \$signal$121 ;
+  assign \port$20259$0  = \$signal$120 ;
+  assign \port$20257$0  = \$signal$116 ;
+  assign \port$20255$0  = \$signal$115 ;
+  assign \$signal$119  = \port$20045$0 ;
+  assign \$signal$118  = \port$20043$0 ;
+  assign \$signal$117  = \port$20033$0 ;
   assign \$signal$44  = \$signal$4 ;
   assign pr__en = \$signature__en ;
   assign \$signal$20  = \port$288$0 ;
   assign \$signal$19  = \port$613$0 ;
   assign \$signature__data  = { quality0, cq0, ci0 };
   assign pptr = \$signature__addr ;
-  assign \$signal$2  = \port$19743$0 ;
-  assign \$signal  = \port$19707$0 ;
+  assign \$signal$2  = \port$19799$0 ;
+  assign \$signal  = \port$19763$0 ;
 endmodule

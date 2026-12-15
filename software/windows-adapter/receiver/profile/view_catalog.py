@@ -8,6 +8,7 @@ import uuid
 
 APP_FILES = ("TVTest.exe", "TVTest_Image.dll", "TVTestVideoDecoder.ax",
              "TVTest.style.ini", "B25.tvcas", "Plugins/CasProcessor.tvtp")
+DATA_TAP = "Plugins/YuriData.tvtp"
 AV_PROBE = "Plugins/LibreYuri_ViewerProbe.tvtp"
 
 DRIVER = "BonDriver_YuriTuner"
@@ -67,7 +68,9 @@ def plan(request):
     return list(routes.values()), routes[tuple(start)]
 
 
-def stage(rows, source, out):
+def stage(rows, source, out, port=None):
+    if port is not None and not 1<=port<=65535:
+        raise ValueError("Invalid viewing relay")
     # Never write TVTest's original directory or any current player's files.
     if out.resolve() == source.resolve():
         raise ValueError("The catalogue viewer requires a separate profile.")
@@ -88,15 +91,21 @@ def stage(rows, source, out):
                 shutil.copyfile(source / filename, work / filename)
             if (source / AV_PROBE).is_file():
                 shutil.copyfile(source / AV_PROBE, work / AV_PROBE)
+            if (source / DATA_TAP).is_file():
+                shutil.copyfile(source / DATA_TAP, work / DATA_TAP)
             initialized = True
         elif any(not (out / name).is_file() for name in HOST_PROFILE_FILES):
             raise ValueError(f"The isolated TVTest profile is incomplete: {out}")
         (work / (DRIVER + ".tsv")).write_text("\n".join(tsv) + "\n", encoding="utf-8", newline="\n")
         (work / (DRIVER + ".ch2")).write_text("\n".join(ch2) + "\n", encoding="utf-16", newline="\r\n")
+        suffixes = [".tsv", ".ch2"]
+        if port is not None:
+            (work / (DRIVER + ".ini")).write_bytes(f"[Receiver]\r\nHost=127.0.0.1\r\nPort={port}\r\n".encode("ascii"))
+            suffixes.append(".ini")
         if initialized:
             work.rename(out)
         else:
-            for suffix in (".tsv", ".ch2"):
+            for suffix in suffixes:
                 name = DRIVER + suffix
                 (work / name).replace(out / name)
     finally:
@@ -109,9 +118,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("request", "source", "out"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument("--port", type=int)
     args = parser.parse_args()
     rows, start = plan(json.loads(args.request.read_text(encoding="utf-8-sig")))
-    stage(rows, args.source, args.out)
+    stage(rows, args.source, args.out, args.port)
     print(json.dumps({"count": len(rows), "index": start["index"], "if_hz": start["if_hz"],
                       "tsid": start["tsid"], "sid": start["sid"]}))
 
