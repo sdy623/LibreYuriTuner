@@ -1,90 +1,45 @@
 # LibreYuriTuner
 
-[简体中文](README.zh-CN.md) · [FPGA and simulation](fpga/README.md) · [Windows desktop adapter](software/windows-adapter/README.md) · [ReceiverLab](LibreYuriTuner/docs/README.md) · [Station Guide](LibreYuriTuner/station-guide/USAGE.md) · [Licenses](NOTICE)
+[English](README.en.md) · [導入手順](docs/ja/install.md) · [受信の仕組み](docs/ja/architecture.md) · [FPGA の配置とタイミング](docs/ja/fpga.md) · [AGENT.md](AGENT.md) · [ダウンロード](https://github.com/sdy623/LibreYuriTuner/releases/tag/v0.2.0-rc.1)
 
-**A first-generation ISDB-S receiver for LibreSDR Rev.5.** The Zynq-7020 programmable logic takes complex samples at 40 MS/s through automatic frequency correction, symbol recovery, TMCC, TC8PSK, Viterbi and outer FEC. It selects a transport by TS_ID and writes 188-byte packets to a DDR ring over HP0. The ARM service controls tuning and streams the complete multiplex. A desktop client selects a programme by SID.
+LibreYuriTuner は、LibreSDR Rev.5 で BS デジタル放送（ISDB-S）と地上デジタル放送（ISDB-T）を受信する実験用チューナーです。
 
-![From BS-IF and I/Q through the programmable logic to transport packets](tools/isdbs-b2/service/LibreYuriTuner-PL-en.png)
+BS から地デジに切り替えるときは、Zynq-7020 の FPGA にある復調回路だけを入れ替えます。どちらの放送も、復調から誤り訂正までを FPGA で処理し、Windows には 188 バイト単位の MPEG-TS を送ります。受信できるのは一度にどちらか一方です。
 
-[Diagram PDF](LibreYuriTuner/docs/LibreYuriTuner-PL-en.pdf) · [Editable draw.io](LibreYuriTuner/docs/LibreYuriTuner-PL-en.drawio)
+![BS と地デジの受信経路。AD9361 から FPGA、ARM 上の受信サービスを経て Windows に TS が届く](docs/figures/receiver-ja.svg)
 
-**[Download ReceiverLab in English · v0.1.0-rc.1](https://github.com/sdy623/LibreYuriTuner/releases/download/v0.1.0-rc.1/ReceiverLab-en-v0.1.0-rc.1.zip)** — extract the whole ZIP, open `ReceiverLab-en.ipynb` and run all cells with Python 3.10+, NumPy and Jupyter. The default lesson needs no hardware, submodules or recordings.
+## 実機がなくても試せること
 
-**[v0.1.0-rc.2 · Monitor-02](MONITOR-02.md)** adds a matched Rev.5 boot pair, a separate armhf daemon, receiver-side symbol snapshots and an updated Windows adapter. Hardware boot and live reception with this combination are **pending**. Use the existing synthetic lab for an offline introduction.
+[FPGA の配置図](https://github.com/sdy623/LibreYuriTuner/releases/download/v0.2.0-rc.1/ST02-Explorer.html)をダウンロードして、ブラウザーで開いてみてください。ISDB-S と ISDB-T を切り替えると、同じ領域にそれぞれの復調回路をどう配置したかがわかります。
 
-## Choose a starting point
+| 試したいこと | 手順 | 必要な環境 |
+|---|---|---|
+| 選局から受信停止までの動作を確認する | [テスト用の TS を受信する](docs/ja/install.md) | Linux または WSL、G++、Python 3.10 以上 |
+| DDR 転送やエラー時の動作を調べる | [RTL シミュレーション](fpga/dfx-st-02/README.ja.md) | Verilator 5.020、GNU Make、C++ コンパイラー |
+| Windows で手元の TS ファイルからデータ放送を読む | [Windows 版のビルド](software/st02-windows/README.ja.md) | Windows x64、Visual Studio 2022、.NET 8 など |
 
-- **Explore the receiver without hardware.** Extract the entire ReceiverLab ZIP or build it below. Open the English or Chinese notebook in Jupyter. Section 0 compares BS 161 and CS110 161. A–E demonstrate discovery, selection and packet analysis. F decodes an original synthetic Japanese caption with FFmpeg and libaribcaption. For the [Windows playback bench](tools/isdbs-b2/service/MEDIA.md), provide your own authorized local content.
-- **Simulate the hardware.** [Run the RTL tests and generate a tri-mux IQ vector](fpga/README.md). The frozen seven HDL files and 90 memories do not require Python HDL generation. Amaranth sources and a pinned regeneration path are included.
-- **Build a network receiver client.** Run the Linux mock below. It does not need a radio, card, pre-recorded TS or elevated permissions. See [API v1](tools/isdbs-b2/service/README.md).
-- **Use the Windows desktop adapter.** [Build the standalone launcher and console](software/windows-adapter/README.md) for a paired Yuri receiver. It reuses LibreYuriDTV's interface for scanning, saved channels and optional TVTest playback. Supply your own TVTest and authorized card software; neither is distributed here.
-- **Connect hardware later.** Provide your own dish and LNB with a compatible BS-IF output. Use the actual oscillator and IF for your installation. The r5 base, operating system, matching handoff files and vendor tools are separate. This repository does not build a card image or install a service.
+v0.2.0-rc.1 で配布するのはソースコードと説明書です。実機の起動に必要な SD カードイメージや `BOOT.BIN` は含みません。Monitor-02 に ST-02 の部分ビットストリームだけを読み込ませることはできません。
 
-## Source and optional submodules
+## 地デジの A 層と B 層を両方受信する理由
 
-The checked-in RTL, memories, mock service and notebooks work without a recursive clone. For development, start with the exact release:
+地デジの受信データを調べたところ、番組を探すための PAT は B 層に、放送局名を含む SDT は A 層にありました。この例では、B 層だけを受信すると映像のパケットが届いても局名がわかりません。
 
-```sh
-git clone --branch v0.1.0-rc.2 https://github.com/sdy623/LibreYuriTuner.git
-cd LibreYuriTuner
-# For the Rust IQ vector generator:
-git submodule update --init -- vendor/isdb-rs
-# For the optional platform and its pinned r5 HDL only:
-git submodule update --init -- vendor/PYNQ-LibreSDR
-git -C vendor/PYNQ-LibreSDR submodule update --init -- vendor/hdl
-```
+そこで ST-02 では、A 層と B 層を FPGA で復号し、両方のパケットを送出順に並べてから PC に渡すようにしました。全サービスを含めても、PC への転送に必要な帯域は計算上、従来の約 325 Mbit/s から約 30 Mbit/s に下がります。[1 フレームあたりのパケット数と転送速度の計算](docs/ja/architecture.md)
 
-See [the pinned commits](LibreYuriTuner/dependencies.lock.json). The platform owns the OS and board HDL. The local frontend contains a START reset modification; do not replace it with the unmodified reference. GitHub source archives omit submodule contents. To regenerate the English kit, run `python -B tools/isdbs-b2/service/package_lab.py --english ReceiverLab-en-local.zip` with the packaging environment below.
+## 対応する放送方式
 
-## ReceiverLab and reference data
-
-Use Python 3.12 with SQLite 3.49.1 for packaging: the reviewed database is rebuilt and checked byte for byte. Notebook runtime: Python 3.10+, NumPy and Jupyter. For headless verification use nbclient, nbconvert and a registered Python 3 kernel.
-
-```sh
-python -B LibreYuriTuner/station-guide/seed.py check
-python -B tools/isdbs-b2/service/package_lab.py ReceiverLab.zip
-python -B tools/isdbs-b2/service/check_lab.py --bilingual ReceiverLab.zip proof
-python -B tools/isdbs-b2/service/package_lab.py --guide-only StationGuide.zip
-```
-
-The public reference contains **36 BS and 54 right-hand 110°CS services**, 21 carriers and 38 transports. Six secondary BS entries have historical evidence. A station is not a received signal; join by system, ONID, TS_ID and SID. Short-lived EIT listings stay separate from the long-lived reference. Clear private Notebook output before sharing.
-
-## Build and test
-
-Linux, C++17, Python 3.10+:
-
-```sh
-g++ -O2 -std=c++17 tools/isdbs-b2/service/receiver.cpp -o yuritunerd
-python3 -B tools/isdbs-b2/service/check_demo.py ./yuritunerd
-```
-
-To leave a local mock running for ReceiverLab, start the following in a separate terminal. Set MODE to "mock" and PORT to 21520 in A. Choose 1049.480 MHz for the synthetic lesson. Stop the daemon with Ctrl+C.
-
-```sh
-./yuritunerd --mock "$PWD/tools/isdbs-b2/service/board/demo_worker.py" --stations "$PWD/LibreYuriTuner/station-guide/public/stations.tsv" --port 21520
-```
-
-Windows, VS 2022 x64, CMake 3.20+ and your own compatible BonDriver SDK headers including IBonDriver2.h:
-
-```powershell
-cmake -S LibreYuriTuner -B build -G "Visual Studio 17 2022" -A x64 -DBON_SDK=C:/path/to/headers
-cmake --build build --config Release
-```
-
-The [BonDriver](tools/isdbs-b2/service/windows/driver.cpp) uses the service protocol, not the original UDP transport. The service binds loopback. Do not expose it directly on a public network.
-
-## What has been verified
-
-| Evidence | Result |
+| 方式 | 対応範囲 |
 |---|---|
-| rc.1 RTL, synthetic IQ | 3,155,070 samples → 1,920 packets. Three exact 640-packet suffixes after 128 acquisition packets per transport. |
-| rc.1 RTL, private 100 ms recording | 4,000,000 samples → 2,688 packets. Each stream matched 896 Rust packets byte for byte after the same prefix. No post-prefix mismatch or DDR sequence gap. Startup counters include four ADC losses and one receiver restart. |
-| Prior B2b-CFO-03 routing | Vivado 2022.2, 80 MHz receiver. Whole-board WNS +0.292 ns, WHS +0.059 ns, 45,492 LUTs, 39,267 FFs, 90 BRAM36 equivalents and 168 DSPs. [Counters and scope](fpga/validation.json). |
-| Prior field milestone | 600 s of SID 151 with the earlier UDP player path, not the current daemon. |
-| Current software | Native Linux demo, Windows x64 build, bilingual synthetic exercises. ARM/QEMU replay using local fixtures identified nine A/V services and a data-only SID 768. |
+| ISDB-S | 全スロットが TC8PSK 2/3 の BS 放送。TS_ID を指定して受信 |
+| ISDB-T | モード 3、ガードインターバル 1/8。A 層は 1 セグメント（QPSK 2/3）、B 層は 12 セグメント（64QAM 3/4） |
+| ISDB-S3（BS 4K など） | 非対応 |
 
-**Pending:** cold boot of the [routed Monitor-02 design](fpga/monitor-02.json), full external I/O and inherited CDC sign-off, continuous hardware playback with this daemon, and complete field caption decoding. The current caption exercise does not overlay subtitles on HLS. This preview targets the full-slot TC8PSK 2/3 configuration; it is not a universal ISDB receiver.
+## 実機での受信結果
 
-## Distribution
+BS の受信待ちから地デジの 1 波（557.154590 MHz）に切り替えると、10 秒間で Windows に **202,936 パケット**（36 PID）が届きました。連続性カウンターのエラーは 0 件で、TEI が 1 のパケットもありませんでした。データ放送のモジュールは 12 個すべてがそろい、BML 1 ページの静的な部分を表示できました。受信を止めるとバッファーが空になり、BS の受信待ちに戻りました。
 
-See [NOTICE](NOTICE), [source pins](LibreYuriTuner/dependencies.lock.json), [isdb-rs notices](fpga/NOTICE.isdb-rs) and [data attribution](LibreYuriTuner/station-guide/public/NOTICE.md). Keep component licenses with the source. Recordings and private listings are excluded. Boot artifacts are separate prerelease assets, not repository files.
+この試験ではカードを使わず、PC に届いた TS までを確認しました。TVTest での実放送の映像・音声、長時間の連続受信、別の TMCC 構成、ST-02 での BS 複数波の受信は未確認です。[測定結果と未確認項目（JSON）](docs/evidence/st02.json)
+
+[FPGA のソース](fpga/dfx-st-02/README.ja.md) · [ARM/Linux の受信サービス](software/st02-service/README.ja.md) · [Windows 版と BonDriver](software/st02-windows/README.ja.md) · [付録：80 MHz でのタイミング違反を解消するまで](docs/ja/fpga.md)
+
+[v0.1.x の導入手順](README.v0.1.md) · [Monitor-02](MONITOR-02.md) · [ReceiverLab](LibreYuriTuner/docs/README.md) · [放送局データ](LibreYuriTuner/station-guide/USAGE.md) · [ライセンスと出典](NOTICE)

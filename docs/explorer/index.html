@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>LibreYuriTuner · ST-02 / Placement</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081321;color:#edf5ff;font:16px/1.55 "Segoe UI","Yu Gothic UI",sans-serif}main{max-width:1220px;margin:auto;padding:2vw 3vw}header,.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #294159;padding-bottom:16px;color:#61e9c5;letter-spacing:1px}button,select{color:inherit;background:#142942;border:1px solid #38536c;font:inherit;padding:6px 14px;border-radius:6px;cursor:pointer}button:hover,select:hover{border-color:#61e9c5}button[aria-pressed=true]{background:#61e9c5;color:#081321;font-weight:700}h1{font-size:clamp(23px,3vw,36px);margin:.55em 0 .2em}p{margin:4px 0 18px;color:#b1c5da}section{display:grid;grid-template-columns:1fr 320px;gap:36px;margin-top:20px}#map{background:#0a1624;position:relative;overflow:hidden;border:1px solid #33495f;aspect-ratio:187/157;touch-action:none}canvas{display:block;width:100%;height:100%;cursor:grab}canvas:active{cursor:grabbing}#controls{display:flex;gap:6px;position:absolute;bottom:10px;right:10px}#controls button{background:#0e2135ef}
+#count,#probe{font:15px/1.6 Consolas,monospace;color:#bcd1e5;padding:6px 0}#count{margin:8px 0;color:#fff}select{width:100%;max-width:100%}h2{font-size:19px;margin:0 0 .6em}#metrics{margin:1em 0 1.6em}.bar{height:6px;background:#21374d;margin:6px 0 12px}.bar i{display:block;height:100%;background:#83beff}.line span{font-variant-numeric:tabular-nums}#slack{font-size:16px}#slack b{color:#61e9c5}footer{border-top:1px solid #294159;margin-top:14px;padding-top:14px;color:#adc2d8;font-size:15px}
+@media(max-width:840px){main{padding:16px}section{display:flex;flex-direction:column;gap:10px}#controls button{font-size:14px;padding:4px 10px}header{font-size:14px}#probe{min-height:50px}}
+</style></head>
+<body><main>
+<header><b>LIBREYURI / ST-02 &nbsp;·&nbsp; XC7Z020</b><button id="lang">English</button></header>
+<div class="line"><h1 id="heading"></h1><div><button id="s">ISDB-S</button> <button id="t">ISDB-T</button></div></div>
+<p id="lead"></p>
+<section><div><div id="map"><canvas id="chip" width="1496" height="1256" aria-label="FPGA placement"></canvas>
+<div id="controls"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home"></button></div></div>
+<div id="probe" aria-live="polite"></div></div>
+<aside><h2><label id="which" for="filter"></label></h2><select id="filter"></select><div id="count"></div>
+<h2 id="use"></h2><div id="metrics"></div><h2 id="timing"></h2><div id="slack"></div></aside></section>
+<footer id="note"></footer></main>
+<script src="map.js"></script><script src="viewer.js"></script></body></html>

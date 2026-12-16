@@ -1,0 +1,102 @@
+{
+  "release": "v0.2.0-rc.1",
+  "board": "LibreSDR Rev.5",
+  "part": "xc7z020clg400-2",
+  "vivado": "2022.2",
+  "route_evidence": "VERIFIED: original routed shell 04, S and IQ retained, T replaced by child 05. Not a rerun of the public recipe.",
+  "route": {
+    "s": {
+      "instances": 96002,
+      "slices": 12761,
+      "lut": 41213,
+      "ff": 40438,
+      "bram36": 122,
+      "dsp": 168,
+      "nets": 76512,
+      "wns_ns": 0.056,
+      "whs_ns": 0.05,
+      "rx_wns_ns": 0.329
+    },
+    "t": {
+      "instances": 93097,
+      "slices": 12526,
+      "lut": 40790,
+      "ff": 35547,
+      "bram36": 123,
+      "dsp": 92,
+      "nets": 71717,
+      "wns_ns": 0.056,
+      "whs_ns": 0.052,
+      "rx_wns_ns": 0.186
+    },
+    "loop": {
+      "lut": 17918,
+      "bram36": 37.5,
+      "dsp": 28,
+      "nets": 37750,
+      "wns_ns": 0.014,
+      "whs_ns": 0.052,
+      "rx_wns_ns": 0.014
+    }
+  },
+  "timing": {
+    "method": "post-route static timing, not SDF simulation",
+    "rx_mhz": 80,
+    "external_input_delays_missing": 10,
+    "external_output_delays_missing": 16,
+    "t_04": {
+      "data_ns": 19.344,
+      "route_ns": 17.998,
+      "rx_wns_ns": -7.414
+    },
+    "t_05": {
+      "data_ns": 12.16,
+      "route_ns": 11.781,
+      "rx_wns_ns": 0.186
+    }
+  },
+  "cycle_sim": {
+    "evidence": "VERIFIED: final T RTL, private fixed vector and reference",
+    "complex_samples": 40634915,
+    "frames": 20,
+    "warmup": 4,
+    "compared_packets": 73728,
+    "different_bytes": 0,
+    "uncompared_tail_packets": 3568
+  },
+  "lab": {
+    "evidence": "VERIFIED: one warm connection, S to T to S; Windows parser, no card, not live TVTest",
+    "frequency_hz": 557154590,
+    "tsid": 32736,
+    "sid": 1024,
+    "window_s": 10,
+    "packets": 202936,
+    "bytes": 38151968,
+    "pids": 36,
+    "cc_errors": 0,
+    "tei": 0,
+    "scrambled_packets": 101535,
+    "steady_mbps_5_to_10_s": 29.966,
+    "first_ts_ms": 4418,
+    "first_send_ms": 4609,
+    "stop_round_trip_ms": 4125,
+    "s_image_write_ms": 52.109,
+    "data_sid": 1408,
+    "dsmcc_modules": 12,
+    "static_pages": 1,
+    "drained": true
+  },
+  "pending": [
+    "Public Vivado route rerun",
+    "Board installation from public source",
+    "Live TVTest A/V",
+    "Long runs and other TMCC profiles",
+    "New S multi-carrier sweep"
+  ],
+  "excluded": [
+    "ISDB-S3",
+    "board boot kit",
+    "card middleware",
+    "broadcast fixtures"
+  ]
+}

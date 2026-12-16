@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LibreYuriDTV · ISDB-T Demodulation Console</title>
+  <link rel="stylesheet" href="console.css">
+  <link rel="stylesheet" href="receiver-setup.css">
+</head>
+<body data-phase="off">
+<main class="console">
+  <header class="masthead">
+    <div class="brand"><h1>Libre<span class="brand-yuri">Yuri</span><span class="brand-dtv">DTV</span></h1><span data-i18n="appTitle">ISDB-T Demodulation Console</span></div>
+    <div class="platform"><span class="eyebrow" data-i18n="implementationPlatform">IMPLEMENTATION PLATFORM</span><strong>LibreSDR <span aria-hidden="true">·</span> libiio</strong></div>
+    <div class="header-tools">
+      <div class="connection" id="connection" role="status"><i aria-hidden="true"></i><span id="connectionText">CONNECTING</span></div>
+      <div class="language" role="group" aria-label="Interface language" data-i18n-aria="interfaceLanguage"><button type="button" id="langEn" lang="en" aria-pressed="true">EN</button><button type="button" id="langJa" lang="ja" aria-label="日本語" title="日本語" aria-pressed="false">JP</button><button type="button" id="langZh" lang="zh-CN" aria-label="中文" title="中文" aria-pressed="false">ZH</button></div>
+      <div class="header-links"><button type="button" id="receiverSetup" class="text-button" data-i18n="regionSetup">Setup</button><button type="button" id="help" class="text-button" data-i18n="help">Help</button><button type="button" id="advancedDebug" class="text-button" data-i18n="advancedDebug">Advanced debug</button></div>
+    </div>
+  </header>
+
+  <section class="command-band" aria-label="Receiver controls" data-i18n-aria="receiverControls">
+    <div class="channel-block"><span class="eyebrow" data-i18n="channel">CURRENT CHANNEL</span>
+      <div id="channelDisplay">
+        <div class="channel-name" id="channel">Waiting for TVTest</div>
+        <span id="yuriStandard" class="mono" hidden></span>
+        <span id="yuriSid" class="mono" hidden></span>
+        <svg id="yuriArrow" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="m5 8 5 5 5-5"/></svg>
+        <select id="yuriChannel" data-i18n-aria="b2Target" aria-label="TVTest channels" disabled hidden></select>
+      </div>
+    </div>
+    <section class="reception-summary" id="receptionSummary" aria-label="Reception status" data-i18n-aria="receptionStatus" data-state="unknown"><div><span class="eyebrow" data-i18n="receptionStatus">RECEPTION</span><strong id="receptionState" role="status">Waiting</strong></div><div class="reception-rates" aria-label="D E S growth rates" data-i18n-aria="desGrowth"><span>D <b id="receptionD">—</b><small>/s</small></span><span>E <b id="receptionE">—</b><small>/s</small></span><span>S <b id="receptionS">—</b><small>/s</small></span></div><div class="reception-offset"><span data-i18n="frequencyOffset">Frequency offset</span><span><b id="receptionCfo">—</b> Hz</span></div><div class="cas-status" id="casStatus"><span>B-CAS</span><strong id="casState" role="status" data-state="unknown"><span id="casMark" aria-hidden="true"></span><span id="casLabel">NOT CHECKED</span></strong></div></section>
+    <div class="receiver-status"><span class="eyebrow" data-i18n="receiverStatus">RECEIVER STATUS</span><p id="message" role="status">Connecting to the local controller…</p></div>
+    <div class="command-actions">
+      <button type="button" id="toggle" class="button primary" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v8M5.2 4.8a7 7 0 1 0 9.6 0"/></svg><span id="toggleLabel" data-i18n="start">Start receiver</span></button>
+      <button type="button" id="focus" class="button" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4H3v13h13v-5M11 3h6v6M8 12l9-9"/></svg><span data-i18n="openTv">Open TVTest</span></button>
+      <button type="button" id="scan" class="button" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="m12 12 5 5M8 5v6M5 8h6"/></svg><span id="scanLabel" data-i18n="scanChannels">Scan & import</span></button>
+      <button type="button" id="yuriFullScan" class="button" aria-controls="yuriFullConfirm" aria-expanded="false" disabled hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 17h16M4 14v-4m4 4V6m4 8V3m4 11V8"/></svg><span data-i18n="b2FullScan">Scan BS-IF band</span></button>
+    </div>
+  </section>
+  <label class="receiver-nhk-policy" id="yuriNhkPolicy" hidden><input id="yuriAllowNhk" type="checkbox" disabled aria-describedby="yuriNhkNote"><span><strong data-i18n="regionNhkEnable">Receive NHK broadcasts</strong><small id="yuriNhkNote" data-i18n="regionNhkWarning">Before selecting this option, please review NHK’s information on reception contracts and reception fees. This app does not handle reception-contract procedures.</small></span></label>
+  <section class="device-config" aria-label="IIO device">
+    <label for="deviceUri" data-i18n="iioDevice">IIO device address</label>
+    <div class="device-config-input"><input id="deviceUri" type="text" spellcheck="false" autocomplete="off" placeholder="ip:192.0.2.10" aria-describedby="deviceStatus"><button id="applyDevice" type="button" class="button" data-i18n="deviceApply" disabled>Apply</button><button id="discoverDevices" type="button" class="button" data-i18n="deviceDiscover" disabled>Scan IIO devices</button></div>
+    <select id="deviceCandidates" aria-label="Detected IIO devices" data-i18n-aria="deviceChooseLabel" hidden></select>
+    <p id="deviceStatus" role="status" data-i18n="deviceNotConfigured">Enter an IP address or scan for IIO devices.</p>
+  </section>
+  <div class="notice" id="notice" role="status" hidden></div>
+  <div class="notice" id="casNotice" role="status" hidden></div>
+  <div class="notice error" id="antennaNotice" role="status" hidden></div>
+  <section id="scanProgress" class="scan-progress" role="status" aria-live="polite" aria-busy="false" aria-label="Channel scan progress" data-i18n-aria="scanProgressLabel" hidden><div><strong id="scanStage">Preparing scan</strong><span id="scanCount" class="mono">—</span></div><progress id="scanBar" max="100" aria-label="Overall scan progress" data-i18n-aria="scanProgressTotal"></progress><p id="scanMessage" class="scan-message">Preparing scan</p><p id="scanDetail">—</p></section>
+  <form id="yuriScanConfirm" class="device-config" hidden>
+    <label for="yuriScanIf" data-i18n="b2IfLabel">Receive IF (MHz)</label>
+    <div class="device-config-input"><input id="yuriScanIf" type="text" inputmode="decimal" pattern="[0-9]{2,4}(\.[0-9]{1,6})?" placeholder="1318.000" required aria-describedby="yuriScanNote"><button class="button primary" type="submit" data-i18n="b2ConfirmScan">Scan this IF</button><button class="button" type="button" id="yuriScanCancel" data-i18n="close">Close</button></div>
+    <p id="yuriScanNote" data-i18n="b2ScanNote">Tunes only the entered BS-IF. Results are staged separately from TVTest.</p>
+  </form>
+  <form id="yuriFullConfirm" class="scan-progress b2-full-confirm" aria-labelledby="yuriPlanTitle" hidden>
+    <strong id="yuriPlanTitle" data-i18n="b2PlanTitle">First-generation BS · right-hand polarization</strong>
+    <p id="yuriPlanSummary"></p><ul id="yuriPlanFrequencies" class="b2-plan-frequencies"></ul>
+    <p data-i18n="b2PlanNote">For BS-IF from a 10,678 MHz LNB; excludes 4K/8K and CS. This is a tuning plan, not a reception result.</p>
+    <div class="b2-confirm-actions"><button class="button primary" id="yuriConfirmPlan" type="submit" data-i18n="b2ConfirmPlan">Start BS-IF scan</button><button class="button" type="button" id="yuriPlanCancel" data-i18n="close">Close</button></div>
+  </form>
+  <section id="yuriScanResults" class="scan-progress" aria-labelledby="yuriScanResultsTitle" hidden>
+    <strong id="yuriScanResultsTitle" data-i18n="b2Performance">Scan performance</strong>
+    <dl id="yuriScanSummary" class="b2-scan-summary"></dl>
+    <div class="b2-table-scroll" tabindex="0" role="region" aria-label="Per-carrier performance" data-i18n-aria="b2CarrierPerformance">
+      <table class="b2-scan-table"><thead><tr><th scope="col" data-i18n="b2Carrier">Carrier</th><th scope="col" data-i18n="b2RequestedShort">IF (MHz)</th><th scope="col" data-i18n="b2ActualShort">Readback (MHz)</th><th scope="col" data-i18n="b2LockState">Reception</th><th scope="col" data-i18n="b2FirstLock">First lock (ms)</th><th scope="col">RSSI (dB)</th><th scope="col" data-i18n="b2ServiceCount">Services</th><th scope="col" data-i18n="b2Packets">TS packets</th><th scope="col" data-i18n="b2BadRs">RS bad</th></tr></thead><tbody id="yuriScanAttempts"></tbody></table>
+    </div>
+    <p id="yuriMonitorNote" data-i18n="b2MonitorNote">First lock is estimated from Windows status polls. RSSI is an IIO reading, not SNR. — means unavailable.</p>
+    <p id="yuriMonitorError" hidden></p>
+    <details class="b2-counters"><summary data-i18n="b2Counters">Counter changes during the scan</summary><dl id="yuriScanCounters" class="b2-scan-summary"></dl></details>
+    <p id="yuriNhkExcluded"></p>
+  </section>
+  <section id="yuriLibrary" class="scan-progress" aria-labelledby="yuriLibraryTitle" hidden>
+    <div class="b2-library-head">
+      <div><h2 id="yuriLibraryTitle"><button id="yuriLibraryToggle" type="button" aria-expanded="false" aria-controls="yuriLibraryBody"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span data-i18n="b2LibraryTitle">Saved channels</span></button></h2><p id="yuriLibraryCount"></p></div>
+      <button type="button" id="yuriSyncChannels" class="button" disabled data-i18n="b2LibrarySync">Sync from Yuri</button>
+    </div>
+    <p id="yuriLibraryStatus" role="status" hidden></p>
+    <div id="yuriLibraryBody" hidden>
+      <p id="yuriTerrestrialHint" class="b2-library-hint" data-i18n="b2TerrestrialHint" hidden>Check the receiver to enable ISDB-T on a compatible DFX build.</p>
+      <div class="b2-library-controls">
+        <label for="yuriChannelFilter" data-i18n="b2LibraryFilter">Find channel</label>
+        <input type="search" id="yuriChannelFilter" spellcheck="false" autocomplete="off">
+      </div>
+      <p id="yuriLibraryEmpty" hidden></p>
+      <div id="yuriChannelScroll" class="b2-table-scroll b2-library-scroll" tabindex="0" role="region" aria-labelledby="yuriLibraryTitle">
+        <table class="b2-scan-table b2-library-table">
+          <thead><tr><th scope="col" data-i18n="b2LibraryChannel">Channel</th><th scope="col" data-i18n="b2Carrier">Carrier</th><th scope="col">TS_ID</th><th scope="col">SID</th><th scope="col">ONID</th><th scope="col" data-i18n="b2LibrarySource">Saved from</th><th scope="col">TVTest</th></tr></thead>
+          <tbody id="yuriServices"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="readout-band" aria-label="Primary signal measurements" data-i18n-aria="primaryMeasurements">
+    <div class="readout"><span class="eyebrow">MER</span><div><strong id="mer">—</strong><span class="unit">dB</span></div><span class="readout-note" data-i18n="merNote">Modulation error ratio</span></div>
+    <div class="readout"><span class="eyebrow">EVM</span><div><strong id="evm">—</strong><span class="unit">%</span></div><span class="readout-note" data-i18n="evmNote">Error vector magnitude</span></div>
+    <div class="readout" id="sampleReadout"><span class="eyebrow" data-i18n="inputRate">SAMPLE RATE</span><div><strong id="inputRate">—</strong><span class="unit">MS/s</span></div><span class="readout-note" id="inputRatio">—</span></div>
+    <div class="readout quality"><span class="eyebrow" data-i18n="quality">QUALITY ESTIMATE</span><div><strong id="qualityScore">—</strong><span class="unit">/ 100</span></div><div class="quality-caption"><span id="qualityLabel">Waiting for data</span><span class="quality-meter" aria-hidden="true"><i id="qualityBar"></i></span></div></div>
+  </section>
+
+  <section class="analysis-grid">
+    <section class="plot-panel" aria-labelledby="constellationTitle">
+      <div class="section-head plot-heading"><h2 id="constellationTitle" data-i18n="constellation">Constellation</h2><span id="plotSource" class="eyebrow">LAYER B · 64QAM</span></div>
+      <div class="plot-toolbar">
+        <div class="segmented" role="group" aria-label="Constellation display mode" data-i18n-aria="plotMode"><button type="button" id="densityMode" aria-pressed="true" data-i18n="density">Density</button><button type="button" id="pointsMode" aria-pressed="false" data-i18n="points">Points</button></div>
+        <div class="plot-tools"><button type="button" id="hold" class="text-button" aria-pressed="false" disabled data-i18n="hold">Hold</button><label class="check-control"><input id="reference" type="checkbox" checked><span data-i18n="reference">Reference</span></label></div>
+      </div>
+      <div class="plot-viewport"><canvas id="constellation" role="img" aria-label="Equal-aspect I/Q constellation. Waiting for samples.">Equal-aspect I/Q constellation.</canvas><div id="plotOverlay" class="plot-overlay"><strong id="plotEmptyTitle">No constellation data</strong><span id="plotEmptyDetail">Start the receiver and select a channel in TVTest.</span></div><span id="plotFlag" class="plot-flag" hidden></span></div>
+      <div class="plot-caption"><div class="legend"><span><i class="sample-key"></i><span data-i18n="samples">Samples</span></span><span id="referenceLegend"><i class="reference-key"></i><span data-i18n="reference">Reference</span></span></div><span id="pointCount" class="mono">0 samples</span></div>
+      <div class="plot-detail" id="plotDetail">I/Q range ±1.4 · Equal axis scale</div>
+    </section>
+
+    <aside class="signal-panel">
+      <section aria-labelledby="acquisitionTitle"><div class="section-head"><h2 id="acquisitionTitle" data-i18n="acquisition">Acquisition</h2><span id="lockText" class="section-detail">Waiting</span></div>
+        <div class="acquisition-row"><span data-i18n="iqInput">IQ input</span><span id="iqBadge" class="stage-state"><i aria-hidden="true"></i><span>Waiting</span></span></div>
+        <div class="acquisition-row"><span data-i18n="ofdmSync">OFDM sync</span><span id="ofdmBadge" class="stage-state"><i aria-hidden="true"></i><span>Waiting</span></span></div>
+        <div class="acquisition-row"><span data-i18n="tsFlow">TS flow</span><span id="tsBadge" class="stage-state"><i aria-hidden="true"></i><span>Waiting</span></span></div>
+      </section>
+      <section class="signal-metrics" aria-labelledby="signalTitle"><div class="section-head"><h2 id="signalTitle" data-i18n="signalMetrics">Signal metrics</h2></div>
+        <dl class="metric-list"><div><dt>IQ RMS</dt><dd><b id="rms">—</b><span>dBFS</span></dd></div><div><dt data-i18n="clipping">Clipping</dt><dd><b id="clip">—</b><span>%</span></dd></div><div><dt data-i18n="frequencyOffsetShort">Freq. offset</dt><dd><b id="cfo">—</b><span>Hz</span></dd></div><div><dt>SFO</dt><dd><b id="sfo">—</b><span>ppm</span></dd></div><div><dt data-i18n="ripple">CH ripple</dt><dd><b id="ripple">—</b><span>dB</span></dd></div><div><dt data-i18n="delay">RMS delay</dt><dd><b id="delay">—</b><span>µs</span></dd></div></dl>
+      </section>
+      <div class="signal-footnote" data-i18n="signalNote">Equalized Layer B measurements. Acquisition and transport integrity are reported separately.</div>
+    </aside>
+  </section>
+
+  <section class="transport-band" aria-labelledby="transportTitle">
+    <div class="section-head"><h2 id="transportTitle" data-i18n="transport">Transport</h2><span class="section-detail" id="desInterval" data-i18n="desInterval">Last report interval</span></div>
+    <div class="transport-readouts" id="desPanel" aria-describedby="desPosition">
+      <section class="des-stage" data-des-stage="input" aria-labelledby="inputDesTitle"><div class="des-stage-heading"><h3 id="inputDesTitle" data-i18n="inputDes">Input</h3><span>UDP → BonDriver</span></div>
+        <dl class="des-counters">
+          <div data-des-metric="D"><dt><b>D</b><span data-i18n="desDrop">Continuity</span></dt><dd><strong id="inputD">—</strong></dd></div>
+          <div data-des-metric="E"><dt><b>E</b><span data-i18n="desError">Errors</span></dt><dd><strong id="inputE">—</strong></dd></div>
+          <div data-des-metric="S"><dt><b>ENC</b><span data-i18n="desEncrypted">Encrypted</span></dt><dd><strong id="inputS">—</strong></dd></div>
+        </dl>
+      </section>
+      <section class="des-stage" data-des-stage="output" aria-labelledby="outputDesTitle"><div class="des-stage-heading"><h3 id="outputDesTitle" data-i18n="outputDes">TVTest output</h3><span data-i18n="desPostStage">After descrambling</span></div>
+        <dl class="des-counters">
+          <div data-des-metric="D"><dt><b>D</b><span data-i18n="desDrop">Continuity</span></dt><dd><strong id="outputD">—</strong></dd></div>
+          <div data-des-metric="E"><dt><b>E</b><span data-i18n="desError">Errors</span></dt><dd><strong id="outputE">—</strong></dd></div>
+          <div data-des-metric="S"><dt><b>S</b><span data-i18n="desScrambled">Scrambled</span></dt><dd><strong id="outputS">—</strong></dd></div>
+        </dl>
+      </section>
+    </div>
+    <div class="transport-secondary"><div class="transport-item"><span>CC / SYNC / TEI</span><b id="sourceIntegrity">— / — / —</b></div><div class="transport-item"><span data-i18n="queueDrops">Queue drops</span><b id="queueDrops">—</b></div><span id="desPosition" data-i18n="desPosition">Input ENC is encrypted traffic; output S is residual scrambling after TVTest.</span></div>
+    <details class="des-explanation"><summary data-i18n="desExplanation">How D / E / S are counted</summary><div class="des-explanation-content">
+      <dl><div><dt>D</dt><dd data-i18n="desDropHelp">Continuity-break events at the input; TVTest drop-count delta at the output. Not an exact missing-packet total.</dd></div><div><dt>E</dt><dd data-i18n="desErrorHelp">Input error indications; TVTest error-count delta at the output. TVTest errors include drops.</dd></div><div><dt>S</dt><dd data-i18n="desScrambledHelp">TVTest packets left scrambled after descrambling. Input ENC is normal encrypted traffic.</dd></div></dl>
+      <p data-i18n="desWindowHelp">Counts are increases since the previous report. The first report, or a new channel generation, uses the current generation's totals. These are not per-second rates.</p>
+      <p data-i18n="desColorHelp">Green: zero counted · Red: D / E errors · Amber: scrambled packets · Gray: unavailable or unconfirmed.</p>
+      <p id="receptionExplanation">Red TS ERRORS requires rapid D/E growth; the threshold is adjustable in Advanced debug.</p>
+      <p data-i18n="desAfterHelp">Descrambling failures: not reported by the current receiver interface.</p>
+    </div></details>
+  </section>
+  <div class="continuity-line"><span data-i18n="continuityTrend">Continuity trend</span><span id="continuityStats" class="mono">—</span></div>
+
+  <section class="session-band" aria-labelledby="sessionTitle"><h2 id="sessionTitle" data-i18n="session">Session</h2><div class="recording-status"><span class="recording-dot" aria-hidden="true"></span><div><strong id="recording">No recording</strong><span id="recordingDetail" class="section-detail"></span></div></div><div class="session-actions"><button type="button" id="record" class="button" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg><span id="recordLabel" data-i18n="recordStart">Start QA recording</span></button><button type="button" id="open" class="button" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h6l2 2h8v10H2zM2 5V3h6l2 2"/></svg><span data-i18n="openSession">Open session</span></button></div></section>
+
+  <details id="diagnostics" class="diagnostics"><summary><span data-i18n="diagnostics">Diagnostics & log</span><span id="faultSummary" class="diagnostic-summary">Waiting for controller</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary><div class="diagnostic-content">
+    <dl class="diagnostic-list"><div><dt data-i18n="faultDomain">Fault attribution</dt><dd id="fault">Not checked</dd></div><div><dt data-i18n="sourceDetail">Source detail</dt><dd id="faultDetail">—</dd></div><div><dt data-i18n="tuningPlan">Tuning plan</dt><dd id="plan">—</dd></div><div><dt data-i18n="qualityEvents">Quality events</dt><dd id="qualityEvent">—</dd></div><div><dt data-i18n="decoderStatistics">Decoder statistics</dt><dd id="stats">—</dd></div><div><dt data-i18n="controllerMessage">Controller message</dt><dd id="controllerMessage">—</dd></div></dl>
+    <div class="log-heading"><span class="eyebrow" data-i18n="sourceLog">SOURCE LOG</span><span class="section-detail" data-i18n="sourceLogNote">Original messages; source language is preserved.</span></div><pre id="log" class="log" tabindex="0">Waiting for controller</pre>
+  </div></details>
+  <footer><span data-i18n="footer">Quality is a receiver estimate. D: continuity · E: errors · S: residual scrambling after TVTest.</span><span id="dataAge">—</span></footer>
+</main>
+<dialog id="receiverSetupDialog" class="utility-dialog receiver-setup-dialog" aria-labelledby="receiverSetupTitle">
+  <header class="dialog-header"><div><h2 id="receiverSetupTitle" data-i18n="regionSetupTitle">Reception setup</h2><p class="section-detail" data-i18n="regionSetupNote">Choose a regional reference and the signal presented at the receiver input.</p></div><form method="dialog"><button class="button" data-i18n="close">Close</button></form></header>
+  <form id="receiverSetupForm" class="receiver-setup-form">
+    <div id="regionSetupStatus" class="receiver-setup-status" role="status" data-state="loading" data-i18n="regionCatalogLoading">Loading regional presets…</div>
+    <fieldset class="receiver-input-mode"><legend data-i18n="regionInputLegend">Receiver input</legend>
+      <label><input type="radio" name="receiverInputMode" value="antenna" checked><span><strong data-i18n="regionInputAntenna">Terrestrial antenna</strong><small data-i18n="regionInputAntennaHelp">Use the selected transmitter as an unverified starting point, then confirm by scanning.</small></span></label>
+      <label><input type="radio" name="receiverInputMode" value="catv_passthrough"><span><strong data-i18n="regionInputCatv">CATV ISDB-T pass-through</strong><small data-i18n="regionInputCatvHelp">For same-frequency or frequency-converted ISDB-T pass-through. Operator carriage must be measured.</small></span></label>
+    </fieldset>
+    <div class="receiver-region-fields">
+      <label for="receiverPrefecture"><span data-i18n="regionPrefecture">Prefecture</span><select id="receiverPrefecture" disabled><option data-i18n="regionChoosePrefecture">Choose a prefecture</option></select></label>
+      <label for="receiverTransmitter"><span data-i18n="regionTransmitter">Transmitter</span><select id="receiverTransmitter" disabled><option data-i18n="regionChooseTransmitter">Choose a transmitter</option></select></label>
+    </div>
+    <label class="receiver-wide-scan" id="receiverWideScanRow"><input id="receiverWideScan" type="checkbox" checked><span><strong data-i18n="regionWideScan">Also scan all terrestrial UHF channels 13–52</strong><small data-i18n="regionWideScanHelp">Find neighbouring wide-area stations that are absent from the selected transmitter row.</small></span></label>
+    <label class="receiver-nhk-policy" id="receiverNhkRow"><input id="receiverIncludeNhk" type="checkbox"><span><strong data-i18n="regionNhkEnable">Receive NHK broadcasts</strong><small data-i18n="regionNhkWarning">Before selecting this option, please review NHK’s information on reception contracts and reception fees. This app does not handle reception-contract procedures.</small></span></label>
+    <section class="receiver-channel-preview" aria-labelledby="receiverPresetTitle"><div><h3 id="receiverPresetTitle" data-i18n="regionPresetChannels">Preset channel references</h3><span id="receiverPresetCount">—</span></div><ul id="receiverPresetChannels"><li data-i18n="regionChooseTransmitterHint">Choose a transmitter to inspect its reference channels.</li></ul></section>
+    <p id="receiverInputNotice" class="dialog-note"></p>
+    <p class="receiver-source-note"><span data-i18n="regionPresetDisclaimer">Preset/unverified: the list is a scan seed, not proof of reception or CATV carriage.</span> <span id="receiverCatalogDate"></span></p>
+    <div class="receiver-setup-actions"><button type="submit" id="receiverSetupSave" class="button primary" disabled data-i18n="regionSave">Save reception setup</button></div>
+  </form>
+</dialog>
+<dialog id="helpDialog" class="utility-dialog" aria-labelledby="architectureTitle">
+  <header class="dialog-header"><div><h2 id="architectureTitle" data-i18n="architectureTitle">Receiver architecture</h2><p class="section-detail" data-i18n="architectureNote">LibreYuriDTV reception chain · TVTest path</p></div><form method="dialog"><button class="button" data-i18n="close">Close</button></form></header>
+  <div class="dialog-toolbar"><div class="segmented"><button type="button" id="fitArchitecture" aria-pressed="true" data-i18n="fitDiagram">Fit</button><button type="button" id="actualArchitecture" aria-pressed="false" data-i18n="actualDiagram">100%</button></div></div>
+  <div class="architecture-stage" id="architectureStage"><img src="assets/opentv-architecture.svg" alt="LibreYuriDTV architecture: LibreSDR, Windows libiio, WSL GNU Radio, BonDriver and TVTest." data-i18n-alt="architectureAlt"></div>
+  <p class="dialog-note" data-i18n="linkCheckTodo">TODO · Checks between link stages are planned; this view does not run checks.</p>
+</dialog>
+<dialog id="debugDialog" class="utility-dialog" aria-labelledby="debugTitle">
+  <header class="dialog-header"><div><h2 id="debugTitle" data-i18n="advancedDebug">Advanced debug</h2><p id="historySource" class="section-detail">Current-channel history · this console session</p></div><form method="dialog"><button class="button" data-i18n="close">Close</button></form></header>
+  <div class="dialog-toolbar"><div class="segmented" role="group" data-i18n-aria="historyWindow" aria-label="History window"><button type="button" data-history-seconds="30" aria-pressed="false">30s</button><button type="button" data-history-seconds="60" aria-pressed="true">60s</button><button type="button" data-history-seconds="300" aria-pressed="false">5min</button><button type="button" data-history-seconds="600" aria-pressed="false">10min</button><button type="button" data-history-seconds="3600" aria-pressed="false">60min</button></div><span class="section-detail" id="historySampleCount">0 reports</span><button type="button" id="clearHistory" class="text-button" data-i18n="clearHistory">Clear history</button></div>
+  <p class="history-resolution" id="historyResolution">RAW · Every source sample</p>
+  <div class="history-grid">
+    <section><h3>MER <span>dB</span></h3><p class="history-stats" id="mer-stats">—</p><figure><figcaption data-i18n="historyTrend">Time history</figcaption><canvas id="mer-trend" role="img"></canvas></figure></section>
+    <section><h3>EVM <span>%</span></h3><p class="history-stats" id="evm-stats">—</p><figure><figcaption data-i18n="historyTrend">Time history</figcaption><canvas id="evm-trend" role="img"></canvas></figure></section>
+    <section id="qualityHistory"><h3><b data-i18n="qualityShort">QUALITY</b> <span>/ 100</span></h3><p class="history-stats" id="quality-stats">—</p><figure><figcaption data-i18n="historyTrend">Time history</figcaption><canvas id="quality-trend" role="img"></canvas></figure></section>
+  </div>
+  <p class="dialog-note" data-i18n="historyNote">Time runs left to right. History collects while this console is open; a new tune starts a new series. Stopping retains the last series. Missing samples remain gaps.</p>
+  <div class="debug-setting" id="rapidThresholdSetting"><label for="rapidThreshold" data-i18n="rapidThreshold">Rapid D/E threshold</label><input id="rapidThreshold" type="number" min="0.1" max="1000" step="0.1" value="5"><span>/s</span><p data-i18n="rapidThresholdNote">Each counter, events/s. Software alert setting; does not change receiver recovery.</p></div>
+</dialog>
+<script src="i18n.js"></script>
+<script src="constellation.js"></script>
+<script src="transport-metrics.js"></script>
+<script src="history-metrics.js"></script>
+<script src="scan-progress-state.js"></script>
+<script src="receiver-setup.js"></script>
+<script src="satellite.js"></script>
+<script src="console.js"></script>
+</body>
+</html>

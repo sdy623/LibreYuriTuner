@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 516" width="1120" height="516" role="img">
+<title>BS・地上デジタル放送の受信経路（RF 入力から Windows まで）</title>
+<rect width="1120" height="516" fill="#081321" rx="15"/>
+<g font-family="Segoe UI, Noto Sans JP, Hiragino Sans, Meiryo, sans-serif">
+<text x="28" y="39" font-size="17" fill="#61e9c5" font-weight="700">LIBREYURI  /  ST-02</text>
+<text x="832" y="39" font-size="16" fill="#afc3d9" font-weight="600">XC7Z020   +   AD9361   /   REV.5</text>
+<text x="28" y="83" font-size="32" fill="#f3f7ff" font-weight="700">BS と地デジの復調回路を FPGA 内で切り替える</text>
+<text x="30" y="134" font-size="16" fill="#afc3d9" font-weight="700">01    RF</text>
+<text x="223" y="134" font-size="16" fill="#afc3d9" font-weight="700">02    FPGA 内の信号処理</text>
+<text x="697" y="134" font-size="16" fill="#afc3d9" font-weight="700">03    ARM / Linux</text>
+<text x="911" y="134" font-size="16" fill="#afc3d9" font-weight="700">04    WINDOWS</text>
+<rect x="28" y="157" width="144" height="254" rx="10" stroke="#254058" fill="#112338"/>
+<rect x="211" y="149" width="433" height="270" rx="10" stroke="#3f617d" fill="#0c1b2d"/>
+<rect x="692" y="157" width="169" height="254" rx="10" stroke="#254058" fill="#112338"/>
+<rect x="904" y="157" width="188" height="254" rx="10" stroke="#254058" fill="#112338"/>
+<text x="45" y="191" font-size="21" fill="#f3f7ff" font-weight="700">AD9361</text>
+<text x="45" y="227" font-size="19" fill="#ffbd72" font-weight="500">BS-IF</text>
+<text x="45" y="252" font-size="18" fill="#61e9c5" font-weight="500">または UHF</text>
+<path d="M45 296q10 -40 20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#ffbd72" stroke-width="2" stroke-linejoin="round"/>
+<path d="M45 311q10 40 20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#61e9c5" stroke-width="2" stroke-linejoin="round"/>
+<text x="45" y="382" font-size="17" fill="#f3f7ff" font-weight="500">I/Q サンプル</text>
+<path d="M172 287h18V226h38 M190 287v30h38" fill="none" stroke="#86bdff" stroke-width="2" stroke-linejoin="round"/>
+<path d="M228 226l-9 -6v12z" fill="#86bdff"/>
+<path d="M228 317l-9 -6v12z" fill="#86bdff"/>
+<text x="229" y="177" font-size="16" fill="#86bdff" font-weight="600">DFX  /  受信方式に応じて切り替え</text>
+<rect x="229" y="191" width="397" height="74" rx="10" stroke="#70533b" fill="#302720"/>
+<text x="245" y="220" font-size="22" fill="#ffbd72" font-weight="700">ISDB-S</text>
+<text x="333" y="220" font-size="18" fill="#f3f7ff" font-weight="500">TC8PSK   →   Viterbi   →   RS</text>
+<text x="245" y="248" font-size="17" fill="#afc3d9" font-weight="500">TS_ID を指定して 1 本の TS を選択</text>
+<rect x="229" y="279" width="397" height="74" rx="10" stroke="#29625b" fill="#0c302f"/>
+<text x="245" y="308" font-size="22" fill="#61e9c5" font-weight="700">ISDB-T</text>
+<text x="333" y="308" font-size="18" fill="#f3f7ff" font-weight="500">OFDM   →   FFT   →   FEC</text>
+<text x="245" y="336" font-size="17" fill="#afc3d9" font-weight="500">A 層・B 層  /  DDR で時間デインターリーブ*</text>
+<text x="229" y="393" font-size="17" fill="#86bdff" font-weight="600">* 固定部：DDR 接続・A/B 多重化・TS DMA</text>
+<path d="M626 226h41v91h-41M667 271h25" fill="none" stroke="#86bdff" stroke-width="2" stroke-linejoin="round"/>
+<path d="M692 271l-9 -6v12z" fill="#86bdff"/>
+<text x="710" y="191" font-size="21" fill="#f3f7ff" font-weight="700">Zynq PS</text>
+<text x="710" y="233" font-size="19" fill="#86bdff" font-weight="600">DDR ring</text>
+<text x="710" y="262" font-size="16" fill="#afc3d9" font-weight="500">188 B + タグ</text>
+<text x="710" y="319" font-size="19" fill="#f3f7ff" font-weight="600">yuritunerd</text>
+<text x="710" y="350" font-size="17" fill="#afc3d9" font-weight="500">選局・停止</text>
+<text x="710" y="382" font-size="16" fill="#86bdff" font-weight="500">SSH 経由で TS</text>
+<path d="M861 271h42" fill="none" stroke="#86bdff" stroke-width="2" stroke-linejoin="round"/>
+<path d="M903 271l-9 -6v12z" fill="#86bdff"/>
+<text x="922" y="191" font-size="21" fill="#61e9c5" font-weight="700">TS188</text>
+<text x="922" y="232" font-size="18" fill="#f3f7ff" font-weight="500">全サービス</text>
+<text x="922" y="261" font-size="16" fill="#afc3d9" font-weight="500">PSI / DSM-CC</text>
+<text x="922" y="318" font-size="19" fill="#f3f7ff" font-weight="600">BonDriver</text>
+<text x="922" y="350" font-size="18" fill="#86bdff" font-weight="600">TVTest</text>
+<text x="922" y="382" font-size="17" fill="#afc3d9" font-weight="500">SID でサービス選択</text>
+<path d="M29 444H1091" fill="none" stroke="#254058" stroke-width="1" stroke-linejoin="round"/>
+<text x="29" y="485" font-size="18" fill="#86bdff" font-weight="700">チャンネル切替</text>
+<text x="216" y="485" font-size="17" fill="#f3f7ff" font-weight="500">同一 TS → SID</text>
+<text x="453" y="485" font-size="17" fill="#f3f7ff" font-weight="500">周波数変更 → 再同調</text>
+<text x="720" y="485" font-size="17" fill="#f3f7ff" font-weight="500">BS・地デジの切り替え → 部分再構成</text>
+</g></svg>

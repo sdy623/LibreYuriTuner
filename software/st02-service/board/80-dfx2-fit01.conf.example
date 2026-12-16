@@ -1,0 +1,6 @@
+[Unit]
+RequiresMountsFor=/boot /opt/libreyurituner
+
+[Service]
+ExecStart=
+ExecStart=/usr/bin/python3 -IB /opt/libreyurituner/dfx-st-02/runtime.py serve

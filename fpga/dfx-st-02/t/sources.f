@@ -1,0 +1,15 @@
+st02_rs.v
+st02_vit.sv
+st02_fec.sv
+front.v
+fft8192.sv
+integer_rx.sv
+sp_rx.sv
+tmcc_rx.sv
+timing.sv
+terrestrial.sv
+equalize.sv
+terrestrial_payload.sv
+iq_cdc.v
+demod_top.v
+demap_metrics.sv

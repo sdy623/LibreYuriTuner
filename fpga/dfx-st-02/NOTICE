@@ -1,0 +1,19 @@
+LibreYuriTuner — DFX ST-02 FPGA source
+
+Original LibreYuriTuner integration work continues under the repository license.
+The S fixed-point frontend inside s/radio.v includes modified isdb-rs logic
+(pinned revision 5ddbf99d1a5a191f7631b427b653cdbf2fb2f23c). The S integration
+includes the local reset/START behavior and compact feedback specialization.
+The T pilot-sign and carrier-map tables and TMCC conventions likewise use that
+reference revision. Retain LICENSE.isdb-rs (Apache-2.0) and NOTICE.isdb-rs.
+
+The generated Verilog and ROMs are checked-in project logic, not vendor IP
+netlists. t/st02_rs.v reuses this project's generated RS204 circuit with
+named ports and inlined ROMs. The exact synthesis inputs are retained to
+avoid a dependency on unreleased generator scripts. The ROMs hold numerical
+coefficients, initial states and mapping/scheduling tables, not programme TS.
+
+The Analog Devices platform, AMD Vivado and any generated board IP remain
+separate dependencies. Their licenses are not overridden here. This
+directory contains no vendor project, executable build outputs, standards
+text, broadcast samples, card components or private provisioning files.

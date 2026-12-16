@@ -22,3 +22,12 @@ The independent Windows desktop adapter under software/windows-adapter uses
 the GPL-3.0-or-later LibreYuriDTV console. See that directory for its license,
 pinned upstream source, and component notices. The adapter does not change the
 license of the receiver/FPGA project and does not bundle TVTest or CAS software.
+
+ST-02 / v0.2.0-rc.1
+For the S and T RTL and tables, see fpga/dfx-st-02/NOTICE, NOTICE.isdb-rs
+and LICENSE.isdb-rs in that directory. The service in software/st02-service
+is original receiver integration. The separate software/st02-windows console
+overlay and Windows integration are GPL-3.0-or-later; see that directory's
+NOTICE.md and LICENSE, including the upstream and SDK boundaries.
+Placement maps summarize the project's own routed results; they contain no
+vendor checkpoint, netlist, programming image or device routing database.

@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>false</PublishSingleFile>
+    <AssemblyName>LibreYuriTuner</AssemblyName>
+    <Product>LibreYuriTuner</Product>
+    <Description>LibreYuriTuner ISDB-S / ISDB-T DFX receiver console for Windows</Description>
+    <DefineConstants>$(DefineConstants);YURI_PORTABLE</DefineConstants>
+    <RootNamespace>GrIsdbtEvalSwitch</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>assets\app-icon\app-icon.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Program.cs" />
+    <Compile Remove="BcasCardProbe.cs" />
+    <Compile Include="..\Runtime\ReceiverBackend.cs" Link="ReceiverBackend.cs" />
+    <Compile Include="..\Runtime\ScanProgressRpc.cs" Link="ScanProgressRpc.cs" />
+    <Compile Include="..\..\receiver\TvTestIpc.cs" Link="TvTestIpc.cs" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3650.58" />
+    <EmbeddedResource Include="ui\scheduler.html" />
+    <EmbeddedResource Include="ui\*.css;ui\*.js;ui\fonts\*.woff2" />
+    <EmbeddedResource Include="ui\assets\*.svg" />
+    <EmbeddedResource Include="..\..\station-reference\carriers.tsv"
+                      Condition="Exists('..\..\station-reference\carriers.tsv')"
+                      LogicalName="LibreYuriDTV.YuriB2.Carriers" />
+    <EmbeddedResource Include="..\..\station-reference\catalog.tsv"
+                      Condition="Exists('..\..\station-reference\catalog.tsv')"
+                      LogicalName="LibreYuriDTV.YuriB2.Catalog" />
+    <EmbeddedResource Include="assets\app-icon\app-icon.ico" LogicalName="LibreYuriDTV.AppIcon" />
+    <None Update="ui\fonts\OFL-*.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\Runtime\live_isdbt_udp.py" Link="live_isdbt_udp.py" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\Runtime\ts_si_merge.py" Link="ts_si_merge.py" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\Runtime\resolve_gr_isdbt.py" Link="resolve_gr_isdbt.py" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\Runtime\Start-LiveChain.ps1" Link="Start-LiveChain.ps1" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\Runtime\receiver_control.py" Link="receiver_control.py" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\Runtime\receiver-backend.json" Link="receiver-backend.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="..\Runtime\japan-regions.json" Link="japan-regions.json" />
+    <None Include="..\BonDriver_LibreSDR\BonDriver_LibreSDR.ini" Link="BonDriver_LibreSDR.ini" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\BonDriver_LibreSDR\Scan-LibreSDR-TVTest.ps1" Link="Scan-LibreSDR-TVTest.ps1" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\BonDriver_LibreSDR\Scan-LibreSDR-TVTest.cmd" Link="Scan-LibreSDR-TVTest.cmd" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\BonDriver_LibreSDR\LibreYuriDTV-terrestrial-service-index.tsv" Link="LibreYuriDTV-terrestrial-service-index.tsv" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\BonDriver_LibreSDR\LibreYuriDTV-terrestrial-service-index-supplement.tsv;..\BonDriver_LibreSDR\LibreYuriDTV-terrestrial-service-index-supplement.metadata.json" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,15 @@
+*.sh text eol=lf
+*.f text eol=lf
+*.mem -text
+*.v -text
+*.sv -text
+# Yosys terminates Verilog escaped identifiers with spaces.
+s/radio.v whitespace=-blank-at-eol
+t/front.v whitespace=-blank-at-eol
+# Keep final routed input bytes (CRLF / signed-off source end markers).
+t/integer_rx.sv whitespace=cr-at-eol
+t/sp_sign.mem whitespace=cr-at-eol
+t/timing.sv whitespace=cr-at-eol
+t/st02_fec.sv whitespace=-blank-at-eof
+t/st02_vit.sv whitespace=-blank-at-eof
+t/tmcc_rx.sv whitespace=-blank-at-eof

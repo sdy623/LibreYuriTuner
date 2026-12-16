@@ -1,0 +1,5 @@
+# Source and license
+
+- The Windows console overlay and Windows integration are GPL-3.0-or-later. The overlay applies after the [Monitor-02 Windows patch](../windows-adapter/libreyuridtv-b2.patch) to LibreYuriDTV commit `5391ac63a98164078606ef97ce2c69d124cabb87`; the first patch and overlay together are the modified console source. See [upstream notices](../windows-adapter/upstream).
+- The BonDriver derives from the repository's [receiver driver](../../tools/isdbs-b2/service/windows/driver.cpp). The public source here uses the upstream SDK headers only at build time. The source-only [BML tap](../windows-adapter/viewer) keeps its existing SDK requirements. The [station reference](../../LibreYuriTuner/station-guide/public/NOTICE.md) is public and separate from the user-provided channel inventory.
+- TVTest, conditional-access middleware, sample broadcasts, site-specific channel caches, device credentials and private build products are not distributed. WebView2 and fonts retain their own licensing; the build copies notices into the new application directory.

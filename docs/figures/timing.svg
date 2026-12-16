@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 308" width="1120" height="308" role="img">
+<title>ISDB-T receiver at 80 MHz: maximum path delay and reported setup slack</title>
+<rect width="1120" height="308" fill="#081321" rx="16"/>
+<g font-family="Segoe UI, sans-serif" font-size="18" fill="#c2d7ef">
+<text x="28" y="42" font-size="22" font-weight="700" fill="#f2f6ff">ISDB-T  /  80 MHz</text>
+<text x="238" y="42">Data path delay (ns)</text><text x="945" y="42">Setup slack</text>
+<g stroke="#24384d"><path d="M192 83v160M372 83v160M552 83v160M732 83v160M912 83v160"/></g>
+<g fill="#8daccc" text-anchor="middle"><text x="192" y="78">0</text><text x="372" y="78">5</text><text x="552" y="78">10</text><text x="732" y="78">15</text><text x="912" y="78">20</text></g>
+<text x="28" y="137">04 · round trip</text><text x="28" y="216">05 · registered</text>
+<path d="M192 107h696.384v46H192Z" fill="#ff997c"/><path d="M192 185h437.76v46H192Z" fill="#60e6c3"/>
+<path d="M192 107h48.456v46H192ZM192 185h13.644v46H192Z" fill="#8abaff"/>
+<g font-size="20" font-weight="700" fill="#0b1a2a"><text x="260" y="137">19.344 ns</text><text x="260" y="216">12.160 ns</text></g>
+<path d="M642 84v164" stroke="#fff" stroke-dasharray="6 5" stroke-width="2"/>
+<g font-size="23" font-weight="700"><text x="945" y="137" fill="#ff997c">−7.414 ns</text><text x="945" y="216" fill="#60e6c3">+0.186 ns</text></g>
+<text x="192" y="282" fill="#8abaff">■ Logic</text><text x="310" y="282">■ Routing</text><text x="642" y="282" text-anchor="middle" fill="#fff">12.5 ns period</text>
+</g></svg>

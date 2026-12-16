@@ -15,7 +15,7 @@ The script tests packet boundaries, stalls and aborts in the FIFO, then independ
 
 ## 2. Make the inputs yourself
 
-Use a disposable, separate source copy of [isdb-rs at 5ddbf99](https://github.com/a1678991/isdb-rs/tree/5ddbf99d1a5a191f7631b427b653cdbf2fb2f23c) and its locked Rust toolchain. The commands below use the [pinned submodule](../README.md#source-and-optional-submodules). No transmitter device, broadcast video or recording is used.
+Use a disposable, separate source copy of [isdb-rs at 5ddbf99](https://github.com/a1678991/isdb-rs/tree/5ddbf99d1a5a191f7631b427b653cdbf2fb2f23c) and its locked Rust toolchain. The commands below use the [pinned submodule](../README.v0.1.md#source-and-optional-submodules). No transmitter device, broadcast video or recording is used.
 
 ```sh
 # With the [optional] vendor/isdb-rs submodule initialized, copy its pinned tree
